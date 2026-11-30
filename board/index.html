@@ -50,12 +50,14 @@ label{display:block;margin:0 0 6px}
 .card{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-left:3px solid var(--c);border-radius:8px;padding:10px 12px;position:relative}
 .card.new{animation:pop .7s ease-out}
 .card .it{font:800 15px/1.3 Inter,sans-serif;color:#fff;overflow-wrap:anywhere}
+.ghead{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}.cnt{flex:none;font:800 10px Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--navy);background:var(--c);border-radius:999px;padding:3px 8px;white-space:nowrap}
 .card .mg{font:600 12px/1.35 Inter,sans-serif;color:#dfe6f0;margin-top:4px;overflow-wrap:anywhere}
-.card .mg::before{content:"+ ";color:var(--c);font-weight:800}
+.card .mg::before{content:"\201C";color:var(--c);font-weight:800;margin-right:2px}.card .mg::after{content:"\201D";color:var(--c);font-weight:800}
 .card ul{margin:6px 0 0;padding:0;list-style:none}
 .card li{font:500 12px/1.35 Inter,sans-serif;color:#9fb2c6;padding-left:12px;position:relative;overflow-wrap:anywhere;margin-top:2px}
 .card li::before{content:"";position:absolute;left:0;top:.5em;width:5px;height:5px;border-radius:50%;background:var(--c)}
 .card.hid{opacity:.45;border-style:dashed}
+.seed{display:inline-block;margin-top:6px;font:800 9px Inter,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--c);border:1px solid color-mix(in srgb,var(--c) 55%,transparent);border-radius:999px;padding:2px 7px}
 .empty{font:500 13px Inter,sans-serif;color:var(--dim);padding:8px 2px}
 .cards[data-d="1"] .it{font-size:13px}.cards[data-d="1"] li,.cards[data-d="1"] .mg{font-size:11px}.cards[data-d="1"] .card{padding:7px 10px}
 .cards[data-d="2"] .it{font-size:12px}.cards[data-d="2"] li,.cards[data-d="2"] .mg{font-size:10px}.cards[data-d="2"] .card{padding:5px 8px}.cards[data-d="2"]{gap:5px}
@@ -94,6 +96,7 @@ label{display:block;margin:0 0 6px}
 .hzb .k{color:var(--c);font:800 11px Inter,sans-serif;letter-spacing:.18em;text-transform:uppercase}
 .hzb .v{font:900 26px Archivo,sans-serif;font-stretch:62%;text-transform:uppercase}
 .hzb.on{background:var(--c);border-color:var(--c);color:var(--navy)}.hzb.on .k{color:var(--navy)}
+.hzb .k em{font-style:normal;margin-left:8px;padding:1px 7px;border-radius:999px;background:var(--c);color:var(--navy);letter-spacing:.08em}.hzb.on .k em{background:var(--navy);color:var(--c)}
 .meta{display:flex;justify-content:space-between;align-items:center;margin-top:10px;gap:10px;color:var(--dim);font-size:13px}
 .toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--h1);color:var(--navy);font-weight:800;padding:12px 18px;border-radius:999px;box-shadow:0 8px 24px rgba(0,0,0,.4);z-index:9}
 .pick{display:grid;gap:8px}
@@ -150,6 +153,12 @@ label{display:block;margin:0 0 6px}
    <div><label class="lt" for="ft">Client or session</label><input id="ft" maxlength="60" value="Simply Business" required></div>
    <div><label class="lt" for="fs">Session theme</label><input id="fs" maxlength="60" value="The Agentic Era"></div>
   </div>
+  <div class="lt" style="margin-top:16px">Starter ideas (optional, one per horizon)</div>
+  <div style="display:grid;gap:8px;margin-top:8px">
+   <input id="fs1" maxlength="140" placeholder="Horizon 1 · The core" aria-label="Horizon 1 starter idea">
+   <input id="fs2" maxlength="140" placeholder="Horizon 2 · Next" aria-label="Horizon 2 starter idea">
+   <input id="fs3" maxlength="140" placeholder="Horizon 3 · Future" aria-label="Horizon 3 starter idea">
+  </div>
   <div style="margin-top:14px"><button class="pri" type="submit">Create board</button></div>
  </form>
  <section id="made" hidden>
@@ -185,10 +194,10 @@ label{display:block;margin:0 0 6px}
  <div class="seg"><button id="t1" type="button">1 · Plot your course</button><button id="t2" type="button">2 · Clear for take-off</button></div>
  <section id="r1">
   <h1 class="H">Plot your <span class="o">course</span></h1>
-  <p class="lead">Pick a horizon, then post your idea. It goes straight to the big screen.</p>
+  <p class="lead">What's the most important idea for each horizon, from your point of view? Post one for each. It goes straight to the big screen.</p>
   <div class="hz" id="hzBtns"></div>
   <label class="lt" for="iT">Your idea</label>
-  <textarea id="iT" maxlength="140" placeholder="One idea, in a sentence"></textarea>
+  <textarea id="iT" maxlength="140" placeholder="Your most important idea, in a sentence"></textarea>
   <div class="meta"><span id="iN">0 / 140</span><button class="pri" id="iGo" type="button" disabled>Post idea</button></div>
   <div class="mine" id="mine" hidden><div class="lt">You've posted</div><ul id="mineL" style="padding-left:18px;margin:6px 0 0"></ul></div>
  </section>
@@ -2563,16 +2572,18 @@ function apply(e,at){
  switch(e.t){
   case 'cfg':S.title=clip(e.title,60);S.sub=clip(e.sub,60);break;
   case 'round':if([0,1,2].includes(e.r))S.round=e.r;break;
-  case 'idea':{const id=String(e.id);if(!S.ideas.has(id)&&HZ[e.h]){const text=clip(e.text,160);if(text){S.ideas.set(id,{id,h:e.h,text,at,hidden:false,into:null,needs:[]});S.order.push(id)}}break}
+  case 'idea':{const id=String(e.id);if(!S.ideas.has(id)&&HZ[e.h]){const text=clip(e.text,160);if(text){S.ideas.set(id,{id,h:e.h,text,at,hidden:false,into:null,needs:[],seed:!!e.seed});S.order.push(id)}}break}
   case 'need':{const i=I(e.idea),text=clip(e.text,160);if(i&&text&&!i.needs.some(n=>n.id===e.id))i.needs.push({id:String(e.id),text,at});break}
   case 'move':{const i=I(e.id);if(i&&HZ[e.h]){i.h=e.h}break}
   case 'hide':{const i=I(e.id);if(i)i.hidden=!!e.v;break}
+  case 'label':{const i=I(e.id);if(i)i.label=clip(e.text,80);break}
   case 'merge':{const i=I(e.id);if(!i)break;if(e.into==null){i.into=null;break}const t=I(e.into);if(t&&t!==i&&root(t)!==i){i.into=t.id;i.h=root(t).h}break}
  }
 }
 /* children merged into a root (any depth) */
 function kids(r){return S.order.map(id=>S.ideas.get(id)).filter(i=>i.into&&i!==r&&root(i)===r)}
-function roots(h,showHidden){return S.order.map(id=>S.ideas.get(id)).filter(i=>!i.into&&i.h===h&&(showHidden||!i.hidden)).reverse()}
+const size=r=>1+kids(r).filter(k=>!k.hidden).length;
+function roots(h,showHidden){const l=S.order.map(id=>S.ideas.get(id)).filter(i=>!i.into&&i.h===h&&(showHidden||!i.hidden)).reverse();return S.round===2?l.sort((a,b)=>size(b)-size(a)):l}
 
 /* ---------- relay (ntfy.sh): poll once, then live stream; outbox with retry ---------- */
 const seen=new Set();let lastId=null,chain=Promise.resolve(),es=null,retry=1500,live=false,onChange=()=>{},onLive=()=>{};
@@ -2619,11 +2630,15 @@ function cardHTML(i,host){
  const ks=kids(i).filter(k=>!k.hidden||host);
  const needs=[...i.needs,...ks.flatMap(k=>k.needs)];
  const isNew=!drawn.has(i.id);drawn.add(i.id);ks.forEach(k=>drawn.add(k.id));
- let h=`<div class="card${isNew&&drawn.size>0&&booted?' new':''}${i.hidden?' hid':''}" data-id="${esc(i.id)}"${host?' draggable="true"':''} style="--c:${HZ[i.h].c}"><div class="it">${esc(i.text)}</div>`;
+ const n=1+ks.filter(k=>!k.hidden).length;
+ let h=`<div class="card${isNew&&drawn.size>0&&booted?' new':''}${i.hidden?' hid':''}" data-id="${esc(i.id)}"${host?' draggable="true"':''} style="--c:${HZ[i.h].c}">`;
+ h+=`<div class="ghead"><div class="it">${esc(i.label||i.text)}</div>${n>1?`<span class="cnt">${n} people</span>`:''}</div>`;
+ if(i.label)h+=`<div class="mg">${esc(i.text)}</div>`;
  ks.forEach(k=>{h+=host?`<div class="mgline"><div class="mg">${esc(k.text)}</div><button data-a="unmerge" data-id="${esc(k.id)}" type="button">Split</button></div>`:`<div class="mg">${esc(k.text)}</div>`});
  if(needs.length)h+='<ul>'+needs.map(n=>`<li>${esc(n.text)}</li>`).join('')+'</ul>';
+ if(i.seed)h+='<div class="seed">Starter idea</div>';
  if(host){h+='<div class="ctl">'+HK.filter(k=>k!==i.h).map(k=>`<button class="mv" style="--mc:${HZ[k].c}" data-a="move" data-h="${k}" data-id="${esc(i.id)}" type="button">To ${k}</button>`).join('')
-  +`<button data-a="merge" data-id="${esc(i.id)}" type="button">Merge</button><button data-a="hide" data-id="${esc(i.id)}" type="button">${i.hidden?'Show':'Hide'}</button></div>`}
+  +(ks.length||i.label?`<button data-a="label" data-id="${esc(i.id)}" type="button">${i.label?'Rename':'Name group'}</button>`:'')+`<button data-a="merge" data-id="${esc(i.id)}" type="button">Merge</button><button data-a="hide" data-id="${esc(i.id)}" type="button">${i.hidden?'Show':'Hide'}</button></div>`}
  return h+'</div>';
 }
 let booted=false;
@@ -2632,8 +2647,8 @@ function colsHTML(host,showHidden){
   return `<section class="col" data-h="${k}" style="--c:${HZ[k].c}"><div class="colh"><span class="lt" style="color:var(--c)">${HZ[k].n}</span><span class="n">${n} IDEA${n===1?'':'S'}</span></div><div class="colt">${HZ[k].t}</div><div class="cards">${list.map(i=>cardHTML(i,host)).join('')||'<div class="empty">Waiting for ideas...</div>'}</div></section>`}).join('');
 }
 const ROUND={0:{k:'Live wall',h:'Your ideas, <span class="o">live</span>',s:'Thank you. Here is what you said.'},
- 1:{k:'Round 1 // Plot your course',h:'Plot your <span class="o">course</span>',s:'Pick a horizon and post your idea, live.'},
- 2:{k:'Round 2 // Clear for take-off',h:'Clear for <span class="o">take-off</span>',s:'What needs to be true for each idea to gain momentum?'}};
+ 1:{k:'Round 1 // Plot your course',h:'Plot your <span class="o">course</span>',s:'Your most important idea for each horizon.'},
+ 2:{k:'Round 2 // Clear for take-off',h:'Clear for <span class="o">take-off</span>',s:'Similar ideas grouped. What needs to be true for each to gain momentum?'}};
 const pill=(el,v)=>{el.classList.toggle('off',!v);el.lastElementChild.textContent=v?'LIVE':'RECONNECTING'};
 
 /* ---------- SCREEN ---------- */
@@ -2660,23 +2675,27 @@ function screen(){
 function phone(){
  $('#phone').hidden=false;
  let tab=0,userTab=false,hz=null,sel=null;
- const mine=ls.get('m_'+TOPIC,[]);
+ const mine=ls.get('m_'+TOPIC,[]);const doneH=new Set(ls.get('mh_'+TOPIC,[]));
+ const tick=()=>document.querySelectorAll('.hzb').forEach(b=>{const k=b.querySelector('.k');k.innerHTML=HZ[b.dataset.h].n+(doneH.has(b.dataset.h)?'<em>Posted</em>':'')});
  $('#hzBtns').innerHTML=HK.map(k=>`<button class="hzb" type="button" data-h="${k}" style="--c:${HZ[k].c}"><span class="k">${HZ[k].n}</span><span class="v">${HZ[k].t}</span></button>`).join('');
+ tick();
  const showMine=()=>{$('#mine').hidden=!mine.length;$('#mineL').innerHTML=mine.slice(-8).map(m=>`<li>${esc(m)}</li>`).join('')};showMine();
  const ok=()=>{$('#iGo').disabled=!(hz&&clip($('#iT').value,140).length>1);$('#iN').textContent=$('#iT').value.length+' / 140'};
  $('#hzBtns').addEventListener('click',e=>{const b=e.target.closest('.hzb');if(!b)return;hz=b.dataset.h;document.querySelectorAll('.hzb').forEach(x=>x.classList.toggle('on',x===b));ok();$('#iT').focus()});
  $('#iT').addEventListener('input',ok);
  $('#iGo').addEventListener('click',()=>{const text=clip($('#iT').value,140);if(!hz||text.length<2)return;
-  send({t:'idea',id:rand(10),h:hz,text});mine.push(text);ls.set('m_'+TOPIC,mine);showMine();$('#iT').value='';ok();toast('Posted to the wall')});
+  send({t:'idea',id:rand(10),h:hz,text});mine.push(text);ls.set('m_'+TOPIC,mine);showMine();doneH.add(hz);ls.set('mh_'+TOPIC,[...doneH]);
+  const next=HK.find(k=>!doneH.has(k));hz=next||hz;document.querySelectorAll('.hzb').forEach(x=>x.classList.toggle('on',x.dataset.h===hz));tick();
+  $('#iT').value='';ok();toast(next?'Posted. Now '+HZ[next].n+': '+HZ[next].t:'Posted. All three horizons done')});
  const nok=()=>{$('#nGo').disabled=!(sel&&clip($('#nT').value,140).length>1);$('#nN').textContent=$('#nT').value.length+' / 140'};
  $('#nT').addEventListener('input',nok);
  $('#pick').addEventListener('click',e=>{const b=e.target.closest('.pi');if(!b)return;sel=b.dataset.id;drawPick();$('#nT').focus()});
  $('#nGo').addEventListener('click',()=>{const text=clip($('#nT').value,140);if(!sel||text.length<2)return;send({t:'need',id:rand(10),idea:sel,text});$('#nT').value='';nok();toast('Added. Pick another idea or add more.')});
  function drawPick(){
-  const list=HK.flatMap(k=>roots(k,false));
+  const list=HK.flatMap(k=>roots(k,false)).sort((a,b)=>size(b)-size(a));
   const comp=$('#comp');document.body.appendChild(comp);comp.hidden=true;
   $('#pick').innerHTML=list.length?list.map(i=>{const n=i.needs.length+kids(i).reduce((a,k)=>a+k.needs.length,0);
-   return `<button class="pi${i.id===sel?' on':''}" type="button" data-id="${esc(i.id)}" style="--c:${HZ[i.h].c}">${esc(i.text)}<small>${HZ[i.h].n} · ${HZ[i.h].t}${n?' · '+n+' added':''}</small></button>`}).join('')
+   const g=size(i);return `<button class="pi${i.id===sel?' on':''}" type="button" data-id="${esc(i.id)}" style="--c:${HZ[i.h].c}">${esc(i.label||i.text)}<small>${HZ[i.h].n} · ${HZ[i.h].t}${g>1?' · '+g+' people':''}${i.seed?' · Starter':''}${n?' · '+n+' added':''}</small></button>`}).join('')
    :'<p class="empty">No ideas on the wall yet. They will appear here.</p>';
   if(sel&&!list.some(i=>i.id===sel)){const r=S.ideas.get(sel);sel=r&&!r.hidden?root(r).id:null}
   const at=sel&&$('#pick').querySelector(`[data-id="${CSS.escape(sel)}"]`);
@@ -2727,6 +2746,7 @@ function host(){
   if(a==='move'){const ev={t:'move',id,h:b.dataset.h};send(ev);apply(ev);draw()}
   if(a==='hide'){const i=S.ideas.get(id);const ev={t:'hide',id,v:!i.hidden};send(ev);apply(ev);draw()}
   if(a==='merge'){mergeFrom=id;draw()}
+  if(a==='label'){const i=S.ideas.get(id);const t=prompt('Group header (everyone\'s wording stays underneath). Leave blank to remove.',i.label||'');if(t===null)return;const ev={t:'label',id,text:t};send(ev);apply(ev);draw()}
   if(a==='unmerge'){const ev={t:'merge',id,into:null};send(ev);apply(ev);draw()}
  });
  $('#hCols').addEventListener('dragstart',e=>{const c=e.target.closest('.card');if(!c)return;drag=c.dataset.id;e.dataTransfer.effectAllowed='move';try{e.dataTransfer.setData('text/plain',drag)}catch(_){}});
@@ -2739,15 +2759,15 @@ function host(){
  const all=()=>S.order.map(id=>S.ideas.get(id));
  const stamp=()=>new Date().toISOString().slice(0,10);
  const slug=()=>(S.title||'board').replace(/[^a-z0-9]+/gi,'-').replace(/^-|-$/g,'');
- const status=i=>i.into?'Merged into: '+(root(i).text):(i.hidden?'Hidden':'On wall');
+ const status=i=>(i.into?'Merged into: '+(root(i).text):(i.hidden?'Hidden':'On wall'))+(i.seed?' (starter)':'');
  $('#xCsv').addEventListener('click',()=>{
   const q=v=>'"'+String(v??'').replace(/"/g,'""')+'"';
-  const rows=[['Horizon','Horizon name','Idea','What needs to be true','Status','Posted (UK time)']];
-  all().forEach(i=>{const h=root(i).h;rows.push([h,HZ[h].t,i.text,i.needs.map(n=>n.text).join(' | '),status(i),new Date(i.at*1000).toLocaleString('en-GB',{timeZone:'Europe/London'})])});
+  const rows=[['Horizon','Horizon name','Group','Idea (their words)','What needs to be true','Status','Posted (UK time)']];
+  all().forEach(i=>{const r=root(i),h=r.h;rows.push([h,HZ[h].t,r.label||r.text,i.text,i.needs.map(n=>n.text).join(' | '),status(i),new Date(i.at*1000).toLocaleString('en-GB',{timeZone:'Europe/London'})])});
   download(`${stamp()} ${slug()} live board.csv`,'text/csv;charset=utf-8','﻿'+rows.map(r=>r.map(q).join(',')).join('\r\n'));msg('CSV downloaded. Opens in Sheets or Excel.')});
  $('#xMd').addEventListener('click',async()=>{
   let t=`${S.title||'Live board'}${S.sub?': '+S.sub:''}\nLive ideas board, ${new Date().toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'})}. ${S.ideas.size} ideas posted.\n`;
-  HK.forEach(k=>{const r=roots(k,false);t+=`\n## ${HZ[k].n}: ${HZ[k].t} (${r.length})\n`;r.forEach(i=>{t+=`- ${i.text}\n`;kids(i).filter(x=>!x.hidden).forEach(x=>t+=`  - Also: ${x.text}\n`);[...i.needs,...kids(i).flatMap(x=>x.needs)].forEach(n=>t+=`  - Needs to be true: ${n.text}\n`)})});
+  HK.forEach(k=>{const r=roots(k,false);t+=`\n## ${HZ[k].n}: ${HZ[k].t} (${r.length})\n`;r.forEach(i=>{const g=size(i);t+=`- ${i.label||i.text}${g>1?` (${g} people)`:''}\n`;if(i.label)t+=`  - "${i.text}"\n`;kids(i).filter(x=>!x.hidden).forEach(x=>t+=`  - "${x.text}"\n`);[...i.needs,...kids(i).flatMap(x=>x.needs)].forEach(n=>t+=`  - Needs to be true: ${n.text}\n`)})});
   const hid=all().filter(i=>i.hidden&&!i.into);if(hid.length){t+=`\n## Parked (${hid.length})\n`;hid.forEach(i=>t+=`- ${i.text}\n`)}
   msg(await copy(t)?'Copied. Paste into Pulse.':'Copy failed')});
  $('#xJson').addEventListener('click',()=>download(`${stamp()} ${slug()} live board.json`,'application/json',JSON.stringify({title:S.title,sub:S.sub,exported:new Date().toISOString(),ideas:all()},null,2)));
@@ -2766,6 +2786,7 @@ function setup(){
   TOPIC='ffldn-'+rand(14);const k=b64u.enc(crypto.getRandomValues(new Uint8Array(16)));await useKey(k);
   const title=clip($('#ft').value,60),sub=clip($('#fs').value,60);
   send({t:'cfg',title,sub});send({t:'round',r:1});
+  HK.forEach((h,n)=>{const text=clip($('#fs'+(n+1)).value,140);if(text.length>1)send({t:'idea',id:rand(10),h,text,seed:true})});
   cur={J:linkFor('j',TOPIC,k),S:linkFor('s',TOPIC,k),H:linkFor('h',TOPIC,k),title};
   [['S','lS','oS'],['H','lH','oH'],['J','lJ','oJ']].forEach(([x,l,o])=>{$('#'+l).textContent=cur[x];$('#'+o).href=cur[x]});
   $('#qrS').innerHTML=qrSvg(cur.J);$('#made').hidden=false;
