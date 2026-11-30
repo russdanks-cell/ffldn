@@ -53,15 +53,17 @@ label{display:block;margin:0 0 6px}
 .ghead{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}.cnt{flex:none;font:800 10px Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--navy);background:var(--c);border-radius:999px;padding:3px 8px;white-space:nowrap}
 .card .mg{font:600 12px/1.35 Inter,sans-serif;color:#dfe6f0;margin-top:4px;overflow-wrap:anywhere}
 .card .mg::before{content:"\201C";color:var(--c);font-weight:800;margin-right:2px}.card .mg::after{content:"\201D";color:var(--c);font-weight:800}
+.who{display:inline-flex;align-items:center;gap:5px;font:700 10px Inter,sans-serif;letter-spacing:.04em;color:#cfd9e6;white-space:nowrap;vertical-align:middle}.who i{width:9px;height:9px;border-radius:50%;flex:none;box-shadow:0 0 6px currentColor}
+.card .by{margin-top:5px}.mg .who,li .who{margin-left:4px;font-size:9px}
 .card ul{margin:6px 0 0;padding:0;list-style:none}
 .card li{font:500 12px/1.35 Inter,sans-serif;color:#9fb2c6;padding-left:12px;position:relative;overflow-wrap:anywhere;margin-top:2px}
-.card li::before{content:"";position:absolute;left:0;top:.5em;width:5px;height:5px;border-radius:50%;background:var(--c)}
+.card li::before{content:"";position:absolute;left:0;top:.5em;width:5px;height:5px;border-radius:50%;background:var(--dc,var(--c))}
 .card.hid{opacity:.45;border-style:dashed}
 .seed{display:inline-block;margin-top:6px;font:800 9px Inter,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--c);border:1px solid color-mix(in srgb,var(--c) 55%,transparent);border-radius:999px;padding:2px 7px}
 .empty{font:500 13px Inter,sans-serif;color:var(--dim);padding:8px 2px}
 .cards[data-d="1"] .it{font-size:13px}.cards[data-d="1"] li,.cards[data-d="1"] .mg{font-size:11px}.cards[data-d="1"] .card{padding:7px 10px}
 .cards[data-d="2"] .it{font-size:12px}.cards[data-d="2"] li,.cards[data-d="2"] .mg{font-size:10px}.cards[data-d="2"] .card{padding:5px 8px}.cards[data-d="2"]{gap:5px}
-.cards[data-d="3"] .it,.cards[data-d="4"] .it{font-size:11px}.cards[data-d="3"] li,.cards[data-d="4"] li{display:none}.cards[data-d="3"] .card,.cards[data-d="4"] .card{padding:4px 8px}.cards[data-d="3"],.cards[data-d="4"]{gap:4px}
+.cards[data-d="3"] .it,.cards[data-d="4"] .it{font-size:11px}.cards[data-d="3"] li,.cards[data-d="4"] li{display:none}.cards[data-d="2"] .who,.cards[data-d="3"] .who{font-size:8px}.cards[data-d="3"] .card,.cards[data-d="4"] .card{padding:4px 8px}.cards[data-d="3"],.cards[data-d="4"]{gap:4px}
 .cards[data-d="4"]{display:grid;grid-template-columns:1fr 1fr;align-content:start}.cards[data-d="4"] .mg{display:none}
 
 /* ---------- SCREEN: fixed 1280x720 stage scaled to fit ---------- */
@@ -103,7 +105,7 @@ label{display:block;margin:0 0 6px}
 .pick{display:grid;gap:8px}
 .pi{display:block;width:100%;text-align:left;border-radius:10px;border:1px solid rgba(255,255,255,.14);border-left:4px solid var(--c);background:rgba(255,255,255,.05);padding:12px 14px;font:700 15px/1.3 Inter,sans-serif;min-height:48px}
 .pi small{display:block;color:var(--dim);font:600 12px Inter,sans-serif;margin-top:3px}
-.pi.on{background:rgba(255,255,255,.14);border-color:#fff;border-left-color:var(--c)}
+.pi.sel{background:rgba(255,255,255,.14);border-color:#fff;border-left-color:var(--c);color:#fff}
 .compose{margin:4px 0 10px;padding:12px;border-radius:12px;background:rgba(0,15,31,.55);border:1px solid rgba(255,255,255,.14)}
 .mine{margin-top:22px}.mine li{color:var(--mute);margin:4px 0}
 .status{margin-top:26px;text-align:center;color:var(--dim);font-size:12px}
@@ -191,11 +193,12 @@ label{display:block;margin:0 0 6px}
 
 <!-- PHONE -->
 <main id="phone" class="phone" hidden>
- <div class="ptop"><span class="F"></span><span class="fw">Future Factory</span><span class="ses" id="pSes"></span></div>
+ <div class="ptop"><span class="F"></span><span class="fw">Future Factory</span><span class="livepill off" id="pLive" style="margin-left:auto;padding:5px 12px;font-size:11px;gap:7px"><span class="livedot" style="width:8px;height:8px"></span><span>LIVE</span></span></div>
  <div class="seg"><button id="t1" type="button">1 · Plot your course</button><button id="t2" type="button">2 · Clear for take-off</button></div>
+ <div class="panel" id="meBox" style="padding:12px 14px;margin-bottom:16px"><label class="lt" for="myN">Your name</label><div style="display:flex;gap:10px;align-items:center"><span id="myDot" style="width:16px;height:16px;border-radius:50%;flex:none;background:#8FA3BF"></span><input id="myN" maxlength="24" placeholder="First name" autocomplete="given-name"></div></div>
  <section id="r1">
   <h1 class="H">Plot your <span class="o">course</span></h1>
-  <ol class="steps"><li>Pick one horizon</li><li>Post your most important idea</li><li>One idea per horizon</li></ol><p class="lead" style="margin-top:0">It goes straight to the big screen.</p>
+  <ol class="steps"><li>Pick one horizon</li><li>Post your most important idea</li><li>One idea per horizon</li></ol>
   <div class="hz" id="hzBtns"></div>
   <label class="lt" for="iT">Your idea</label>
   <textarea id="iT" maxlength="140" placeholder="Your most important idea, in a sentence"></textarea>
@@ -2566,7 +2569,10 @@ async function seal(o){const iv=crypto.getRandomValues(new Uint8Array(12));const
 async function unseal(s){if(typeof s!=='string'||!s.startsWith('f1.'))return null;try{const a=b64u.dec(s.slice(3));return JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:a.slice(0,12)},KEY,a.slice(12))))}catch(e){return null}}
 
 /* ---------- state ---------- */
-const S={title:'',sub:'',round:1,ideas:new Map(),order:[]};
+const S={title:'',sub:'',round:1,ideas:new Map(),order:[],people:new Map()};
+const PAL=['#38BDF8','#A78BFA','#FACC15','#2DD4BF','#F472B6','#60A5FA','#FB923C','#E879F9','#A3E635','#F87171','#C4B5FD','#67E8F9','#FDE68A','#FDA4AF','#5EEAD4','#BEF264'];
+function person(by){if(!by||typeof by.u!=='string')return null;const u=by.u.slice(0,24);let p=S.people.get(u);if(!p){p={u,n:'',c:PAL[S.people.size%PAL.length]};S.people.set(u,p)}const n=clip(by.n,24);if(n)p.n=n;return p}
+const who=p=>p?`<span class="who"><i style="background:${p.c}"></i>${esc(p.n||'Guest')}</span>`:'';
 const posted=()=>[...S.ideas.values()].filter(i=>!i.seed).length;
 function root(i){let n=0;while(i&&i.into&&n<30){const p=S.ideas.get(i.into);if(!p)break;i=p;n++}return i}
 function apply(e,at){
@@ -2574,8 +2580,8 @@ function apply(e,at){
  switch(e.t){
   case 'cfg':S.title=clip(e.title,60);S.sub=clip(e.sub,60);break;
   case 'round':if([0,1,2].includes(e.r))S.round=e.r;break;
-  case 'idea':{const id=String(e.id);if(!S.ideas.has(id)&&HZ[e.h]){const text=clip(e.text,160);if(text){S.ideas.set(id,{id,h:e.h,text,at,hidden:false,into:null,needs:[],seed:!!e.seed});S.order.push(id)}}break}
-  case 'need':{const i=I(e.idea),text=clip(e.text,160);if(i&&text&&!i.needs.some(n=>n.id===e.id))i.needs.push({id:String(e.id),text,at});break}
+  case 'idea':{const id=String(e.id);if(!S.ideas.has(id)&&HZ[e.h]){const text=clip(e.text,160);if(text){S.ideas.set(id,{id,h:e.h,text,at,hidden:false,into:null,needs:[],seed:!!e.seed,by:person(e.by)});S.order.push(id)}}break}
+  case 'need':{const i=I(e.idea),text=clip(e.text,160);if(i&&text&&!i.needs.some(n=>n.id===e.id))i.needs.push({id:String(e.id),text,at,by:person(e.by)});break}
   case 'move':{const i=I(e.id);if(i&&HZ[e.h]){i.h=e.h}break}
   case 'hide':{const i=I(e.id);if(i)i.hidden=!!e.v;break}
   case 'label':{const i=I(e.id);if(i)i.label=clip(e.text,80);break}
@@ -2635,9 +2641,10 @@ function cardHTML(i,host){
  const n=size(i);
  let h=`<div class="card${isNew&&drawn.size>0&&booted?' new':''}${i.hidden?' hid':''}" data-id="${esc(i.id)}"${host?' draggable="true"':''} style="--c:${HZ[i.h].c}">`;
  h+=`<div class="ghead"><div class="it">${esc(i.label||i.text)}</div>${n>1?`<span class="cnt">${n} people</span>`:''}</div>`;
- if(i.label)h+=`<div class="mg">${esc(i.text)}</div>`;
- ks.forEach(k=>{h+=host?`<div class="mgline"><div class="mg">${esc(k.text)}</div><button data-a="unmerge" data-id="${esc(k.id)}" type="button">Split</button></div>`:`<div class="mg">${esc(k.text)}</div>`});
- if(needs.length)h+='<ul>'+needs.map(n=>`<li>${esc(n.text)}</li>`).join('')+'</ul>';
+ if(!i.label&&i.by)h+=`<div class="by">${who(i.by)}</div>`;
+ if(i.label)h+=`<div class="mg">${esc(i.text)} ${who(i.by)}</div>`;
+ ks.forEach(k=>{h+=host?`<div class="mgline"><div class="mg">${esc(k.text)} ${who(k.by)}</div><button data-a="unmerge" data-id="${esc(k.id)}" type="button">Split</button></div>`:`<div class="mg">${esc(k.text)} ${who(k.by)}</div>`});
+ if(needs.length)h+='<ul>'+needs.map(n=>`<li${n.by?` style="--dc:${n.by.c}"`:''}>${esc(n.text)} ${who(n.by)}</li>`).join('')+'</ul>';
  if(i.seed)h+='<div class="seed">Starter idea</div>';
  if(host){h+='<div class="ctl">'+HK.filter(k=>k!==i.h).map(k=>`<button class="mv" style="--mc:${HZ[k].c}" data-a="move" data-h="${k}" data-id="${esc(i.id)}" type="button">To ${k}</button>`).join('')
   +(ks.length||i.label?`<button data-a="label" data-id="${esc(i.id)}" type="button">${i.label?'Rename':'Name group'}</button>`:'')+`<button data-a="merge" data-id="${esc(i.id)}" type="button">Merge</button><button data-a="hide" data-id="${esc(i.id)}" type="button">${i.hidden?'Show':'Hide'}</button></div>`}
@@ -2677,27 +2684,31 @@ function screen(){
 function phone(){
  $('#phone').hidden=false;
  let tab=0,userTab=false,hz=null,sel=null;
+ const me={u:ls.get('u_'+TOPIC,null)||rand(12)};ls.set('u_'+TOPIC,me.u);$('#myN').value=ls.get('n_'+TOPIC,'');
+ const myName=()=>clip($('#myN').value,24);
+ const dot=()=>{const p=S.people.get(me.u);$('#myDot').style.background=p?p.c:'#8FA3BF'};
+ $('#myN').addEventListener('input',()=>{ls.set('n_'+TOPIC,$('#myN').value);ok();nok()});
  const mine=ls.get('m_'+TOPIC,[]);const doneH=new Set(ls.get('mh_'+TOPIC,[]));
  const tick=()=>document.querySelectorAll('.hzb').forEach(b=>{const k=b.querySelector('.k');k.innerHTML=HZ[b.dataset.h].n+(doneH.has(b.dataset.h)?'<em>Posted</em>':'')});
  $('#hzBtns').innerHTML=HK.map(k=>`<button class="hzb" type="button" data-h="${k}" style="--c:${HZ[k].c}"><span class="k">${HZ[k].n}</span><span class="v">${HZ[k].t}</span></button>`).join('');
  tick();
  const showMine=()=>{$('#mine').hidden=!mine.length;$('#mineL').innerHTML=mine.slice(-8).map(m=>`<li>${esc(m)}</li>`).join('')};showMine();
- const ok=()=>{$('#iGo').disabled=!(hz&&clip($('#iT').value,140).length>1);$('#iN').textContent=$('#iT').value.length+' / 140'};
+ const ok=()=>{$('#iGo').disabled=!(hz&&myName()&&clip($('#iT').value,140).length>1);$('#iGo').textContent=myName()?'Post idea':'Add your name first';$('#iN').textContent=$('#iT').value.length+' / 140'};
  $('#hzBtns').addEventListener('click',e=>{const b=e.target.closest('.hzb');if(!b)return;hz=b.dataset.h;document.querySelectorAll('.hzb').forEach(x=>x.classList.toggle('on',x===b));ok();$('#iT').focus()});
  $('#iT').addEventListener('input',ok);
  $('#iGo').addEventListener('click',()=>{const text=clip($('#iT').value,140);if(!hz||text.length<2)return;
-  send({t:'idea',id:rand(10),h:hz,text});mine.push(text);ls.set('m_'+TOPIC,mine);showMine();doneH.add(hz);ls.set('mh_'+TOPIC,[...doneH]);
+  send({t:'idea',id:rand(10),h:hz,text,by:{u:me.u,n:myName()}});mine.push(text);ls.set('m_'+TOPIC,mine);showMine();doneH.add(hz);ls.set('mh_'+TOPIC,[...doneH]);
   const next=HK.find(k=>!doneH.has(k));hz=next||hz;document.querySelectorAll('.hzb').forEach(x=>x.classList.toggle('on',x.dataset.h===hz));tick();
   $('#iT').value='';ok();toast(next?'Posted. Now '+HZ[next].n+': '+HZ[next].t:'Posted. All three horizons done')});
- const nok=()=>{$('#nGo').disabled=!(sel&&clip($('#nT').value,140).length>1);$('#nN').textContent=$('#nT').value.length+' / 140'};
+ const nok=()=>{$('#nGo').disabled=!(sel&&myName()&&clip($('#nT').value,140).length>1);$('#nGo').textContent=myName()?'Post':'Add your name first';$('#nN').textContent=$('#nT').value.length+' / 140'};
  $('#nT').addEventListener('input',nok);
  $('#pick').addEventListener('click',e=>{const b=e.target.closest('.pi');if(!b)return;sel=b.dataset.id;drawPick();$('#nT').focus()});
- $('#nGo').addEventListener('click',()=>{const text=clip($('#nT').value,140);if(!sel||text.length<2)return;send({t:'need',id:rand(10),idea:sel,text});$('#nT').value='';nok();toast('Added. Pick another idea or add more.')});
+ $('#nGo').addEventListener('click',()=>{const text=clip($('#nT').value,140);if(!sel||text.length<2)return;send({t:'need',id:rand(10),idea:sel,text,by:{u:me.u,n:myName()}});$('#nT').value='';nok();toast('Added. Pick another idea or add more.')});
  function drawPick(){
   const list=HK.flatMap(k=>roots(k,false)).sort((a,b)=>size(b)-size(a));
   const comp=$('#comp');document.body.appendChild(comp);comp.hidden=true;
   $('#pick').innerHTML=list.length?list.map(i=>{const n=i.needs.length+kids(i).reduce((a,k)=>a+k.needs.length,0);
-   const g=size(i);return `<button class="pi${i.id===sel?' on':''}" type="button" data-id="${esc(i.id)}" style="--c:${HZ[i.h].c}">${esc(i.label||i.text)}<small>${HZ[i.h].n} · ${HZ[i.h].t}${g>1?' · '+g+' people':''}${i.seed?' · Starter':''}${n?' · '+n+' added':''}</small></button>`}).join('')
+   const g=size(i);return `<button class="pi${i.id===sel?' sel':''}" type="button" data-id="${esc(i.id)}" style="--c:${HZ[i.h].c}">${esc(i.label||i.text)}<small>${HZ[i.h].n} · ${HZ[i.h].t}${g>1?' · '+g+' people':''}${i.seed?' · Starter':''}${n?' · '+n+' added':''}</small></button>`}).join('')
    :'<p class="empty">No ideas on the wall yet. They will appear here.</p>';
   if(sel&&!list.some(i=>i.id===sel)){const r=S.ideas.get(sel);sel=r&&!r.hidden?root(r).id:null}
   const at=sel&&$('#pick').querySelector(`[data-id="${CSS.escape(sel)}"]`);
@@ -2707,9 +2718,9 @@ function phone(){
  $('#t1').addEventListener('click',()=>{userTab=true;setTab(1)});$('#t2').addEventListener('click',()=>{userTab=true;setTab(2);drawPick()});
  let lastRound=null;
  const stat=(retrying)=>{$('#pStat').textContent=outbox.length?(retrying?`Waiting for signal. ${outbox.length} to send, will retry.`:'Sending...'):(live?'Connected. Live on screen.':'Reconnecting...')};
- onOut=stat;onLive=()=>stat();
+ onOut=stat;onLive=v=>{stat();pill($('#pLive'),v)};
  onChange=()=>{
-  $('#pSes').textContent=S.title||'';
+  dot();
   if(S.round!==lastRound){lastRound=S.round;if(S.round===1||S.round===2){setTab(S.round);userTab=false}}
   if(!tab)setTab(1);
   if(tab===2&&document.activeElement!==$('#nT'))drawPick();
@@ -2764,8 +2775,8 @@ function host(){
  const status=i=>(i.into?'Merged into: '+(root(i).text):(i.hidden?'Hidden':'On wall'))+(i.seed?' (starter)':'');
  $('#xCsv').addEventListener('click',()=>{
   const q=v=>'"'+String(v??'').replace(/"/g,'""')+'"';
-  const rows=[['Horizon','Horizon name','Group','Idea (their words)','What needs to be true','Status','Posted (UK time)']];
-  all().forEach(i=>{const r=root(i),h=r.h;rows.push([h,HZ[h].t,r.label||r.text,i.text,i.needs.map(n=>n.text).join(' | '),status(i),new Date(i.at*1000).toLocaleString('en-GB',{timeZone:'Europe/London'})])});
+  const rows=[['Horizon','Horizon name','Group','Idea (their words)','Posted by','What needs to be true','Status','Posted (UK time)']];
+  all().forEach(i=>{const r=root(i),h=r.h;rows.push([h,HZ[h].t,r.label||r.text,i.text,i.by?.n||'',i.needs.map(n=>n.text+(n.by?.n?' ('+n.by.n+')':'')).join(' | '),status(i),new Date(i.at*1000).toLocaleString('en-GB',{timeZone:'Europe/London'})])});
   download(`${stamp()} ${slug()} live board.csv`,'text/csv;charset=utf-8','﻿'+rows.map(r=>r.map(q).join(',')).join('\r\n'));msg('CSV downloaded. Opens in Sheets or Excel.')});
  $('#xMd').addEventListener('click',async()=>{
   let t=`${S.title||'Live board'}${S.sub?': '+S.sub:''}\nLive ideas board, ${new Date().toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'})}. ${posted()} ideas posted.\n`;
