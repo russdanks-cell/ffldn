@@ -2556,7 +2556,8 @@ const ls={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}
 const b64u={enc(u8){let s='';u8.forEach(b=>s+=String.fromCharCode(b));return btoa(s).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')},
  dec(s){s=s.replace(/-/g,'+').replace(/_/g,'/');while(s.length%4)s+='=';return Uint8Array.from(atob(s),c=>c.charCodeAt(0))}};
 const base=location.href.split('#')[0];
-const linkFor=(m,t,k)=>base+'#'+m+'.'+t+'.'+k;
+const tag=(t,u)=>t?'.'+b64u.enc(new TextEncoder().encode(JSON.stringify([t,u||'']))):'';
+const linkFor=(m,t,k,ti,su)=>base+'#'+m+'.'+t+'.'+k+(m==='j'?'':tag(ti,su));
 function toast(t){const e=$('#toast');e.textContent=t;e.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(()=>e.hidden=true,2200)}
 function qrSvg(text){const q=qrcode(0,'M');q.addData(text);q.make();return q.createSvgTag({cellSize:4,margin:2,scalable:true})}
 function download(name,type,data){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([data],{type}));a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500)}
@@ -2732,7 +2733,7 @@ function phone(){
 function host(){
  $('#host').hidden=false;
  let showHidden=false,mergeFrom=null,drag=null;
- $('#hScr').href=linkFor('s',TOPIC,RAWKEY);
+ $('#hScr').href=linkFor('s',TOPIC,RAWKEY,S.title,S.sub);
  const J=linkFor('j',TOPIC,RAWKEY);
  const msg=t=>{$('#hMsg').textContent=t;clearTimeout(msg.t);msg.t=setTimeout(()=>$('#hMsg').textContent='',4000)};
  onLive=v=>pill($('#hLive'),v);
@@ -2792,7 +2793,7 @@ function host(){
 function setup(){
  $('#setup').hidden=false;
  const rec=ls.get('boards',[]);
- const showRec=()=>{$('#recent').hidden=!rec.length;$('#recentL').innerHTML=rec.slice(-6).reverse().map(r=>`<div class="panel link"><div><div class="lt" style="color:var(--or)">${esc(r.title)} · ${esc(r.made)}</div></div><div class="tools"><a class="btn" target="_blank" rel="noopener" href="${esc(linkFor('h',r.t,r.k))}">Host</a><a class="btn" target="_blank" rel="noopener" href="${esc(linkFor('s',r.t,r.k))}">Screen</a></div></div>`).join('')};showRec();
+ const showRec=()=>{$('#recent').hidden=!rec.length;$('#recentL').innerHTML=rec.slice(-6).reverse().map(r=>`<div class="panel link"><div><div class="lt" style="color:var(--or)">${esc(r.title)} · ${esc(r.made)}</div></div><div class="tools"><a class="btn" target="_blank" rel="noopener" href="${esc(linkFor('h',r.t,r.k,r.title,r.sub))}">Host</a><a class="btn" target="_blank" rel="noopener" href="${esc(linkFor('s',r.t,r.k,r.title,r.sub))}">Screen</a></div></div>`).join('')};showRec();
  let cur=null;
  $('#newf').addEventListener('submit',async e=>{e.preventDefault();
   const btn=e.submitter||$('#newf button');btn.disabled=true;btn.textContent='Creating...';
@@ -2800,10 +2801,10 @@ function setup(){
   const title=clip($('#ft').value,60),sub=clip($('#fs').value,60);
   send({t:'cfg',title,sub});send({t:'round',r:1});
   HK.forEach((h,n)=>{const text=clip($('#fs'+(n+1)).value,140);if(text.length>1)send({t:'idea',id:rand(10),h,text,seed:true})});
-  cur={J:linkFor('j',TOPIC,k),S:linkFor('s',TOPIC,k),H:linkFor('h',TOPIC,k),title};
+  cur={J:linkFor('j',TOPIC,k),S:linkFor('s',TOPIC,k,title,sub),H:linkFor('h',TOPIC,k,title,sub),title};
   [['S','lS','oS'],['H','lH','oH'],['J','lJ','oJ']].forEach(([x,l,o])=>{$('#'+l).textContent=cur[x];$('#'+o).href=cur[x]});
   $('#qrS').innerHTML=qrSvg(cur.J);$('#made').hidden=false;
-  rec.push({t:TOPIC,k,title,made:new Date().toLocaleDateString('en-GB')});ls.set('boards',rec);showRec();
+  rec.push({t:TOPIC,k,title,sub,made:new Date().toLocaleDateString('en-GB')});ls.set('boards',rec);showRec();
   btn.disabled=false;btn.textContent='Create another board';
   $('#made').scrollIntoView({behavior:'smooth'});
  });
@@ -2813,9 +2814,10 @@ function setup(){
 
 /* ---------- route ---------- */
 (async()=>{
- const m=/^#([jsh])\.([a-z0-9-]{8,64})\.([A-Za-z0-9_-]{20,})$/.exec(location.hash);
+ const m=/^#([jsh])\.([a-z0-9-]{8,64})\.([A-Za-z0-9_-]{20,})(?:\.([A-Za-z0-9_-]{2,400}))?$/.exec(location.hash);
  if(!m){setup();return}
  TOPIC=m[2];await useKey(m[3]);
+ if(m[4])try{const [t,u]=JSON.parse(new TextDecoder().decode(b64u.dec(m[4])));apply({t:'cfg',title:t,sub:u})}catch(e){}
  ({j:phone,s:screen,h:host})[m[1]]();
 })();
 addEventListener('hashchange',()=>location.reload());
