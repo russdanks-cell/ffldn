@@ -194,7 +194,7 @@ label{display:block;margin:0 0 6px}
  <div class="seg"><button id="t1" type="button">1 · Plot your course</button><button id="t2" type="button">2 · Clear for take-off</button></div>
  <section id="r1">
   <h1 class="H">Plot your <span class="o">course</span></h1>
-  <p class="lead">What's the most important idea for each horizon, from your point of view? Post one for each. It goes straight to the big screen.</p>
+  <p class="lead">Pick one horizon, then post your most important idea for it. One idea per horizon. It goes straight to the big screen.</p>
   <div class="hz" id="hzBtns"></div>
   <label class="lt" for="iT">Your idea</label>
   <textarea id="iT" maxlength="140" placeholder="Your most important idea, in a sentence"></textarea>
@@ -2647,7 +2647,7 @@ function colsHTML(host,showHidden){
   return `<section class="col" data-h="${k}" style="--c:${HZ[k].c}"><div class="colh"><span class="lt" style="color:var(--c)">${HZ[k].n}</span><span class="n">${n} IDEA${n===1?'':'S'}</span></div><div class="colt">${HZ[k].t}</div><div class="cards">${list.map(i=>cardHTML(i,host)).join('')||'<div class="empty">Waiting for ideas...</div>'}</div></section>`}).join('');
 }
 const ROUND={0:{k:'Live wall',h:'Your ideas, <span class="o">live</span>',s:'Thank you. Here is what you said.'},
- 1:{k:'Round 1 // Plot your course',h:'Plot your <span class="o">course</span>',s:'Your most important idea for each horizon.'},
+ 1:{k:'Round 1 // Plot your course',h:'Plot your <span class="o">course</span>',s:'Pick one horizon. Post your most important idea. One per horizon.'},
  2:{k:'Round 2 // Clear for take-off',h:'Clear for <span class="o">take-off</span>',s:'Similar ideas grouped. What needs to be true for each to gain momentum?'}};
 const pill=(el,v)=>{el.classList.toggle('off',!v);el.lastElementChild.textContent=v?'LIVE':'RECONNECTING'};
 
