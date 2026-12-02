@@ -3323,10 +3323,10 @@ function setup(){
 /* ---------- route ---------- */
 let HOSTPASS='';
 (async()=>{
- const m=/^#([jsh])\.([a-z0-9-]{8,64})\.([A-Za-z0-9_-]{20,})(?:\.([A-Za-z0-9_-]{2,400}))?$/.exec(location.hash);
+ const m=/^#([jsh])\.([a-z0-9-]{8,64})\.([A-Za-z0-9_-]{20,})(?:\.([A-Za-z0-9_-]{2,800}))?$/.exec(location.hash);
  if(!m){setup();return}
  TOPIC=m[2];await useKey(m[3]);
- if(m[4])try{const [t,u,p]=JSON.parse(new TextDecoder().decode(b64u.dec(m[4])));apply({t:'cfg',title:t,sub:u});if(m[1]==='h'&&p)HOSTPASS=clip(p,40)}catch(e){}
+ if(m[4])try{const [t,u,p,v]=JSON.parse(new TextDecoder().decode(b64u.dec(m[4])));apply({t:'cfg',title:t,sub:u});if(m[1]==='h'&&p)HOSTPASS=clip(p,40);if(m[1]==='h'&&typeof v==='string'&&/^https?:\/\//i.test(v))ls.set(SRV_KEY,clip(v,200).replace(/\/+$/,'')) /* Pulse Sessions passes the Smithers server address in the host link */}catch(e){}
  ({j:phone,s:screen,h:host})[m[1]]();
 })();
 addEventListener('hashchange',()=>location.reload());

@@ -15,7 +15,7 @@ A live horizons wall for workshops. People scan a QR code and post ideas from th
 
 ### Smithers server (optional)
 
-Set the address on the host page (or when creating a board). Until it is set, or if it can't be reached, Smithers uses rules (stars first, then group size, then most "we need" lines) and says so on screen.
+Set the address in Pulse > Sessions (copied host links carry it to the board), on the host page, or when creating a board. Until it is set, or if it can't be reached, Smithers uses rules (stars first, then group size, then most "we need" lines) and says so on screen.
 
 The board calls two endpoints with JSON:
 
