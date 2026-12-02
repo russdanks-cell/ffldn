@@ -461,7 +461,7 @@ label{display:block;margin:0 0 6px}
   <div class="pprog" id="r2P"><span class="lt" style="color:#7FD4E8">You've helped</span><div class="bar"><i id="r2Bar"></i></div><b id="r2N">0 of 3</b></div>
   <div id="xPhone"></div>
  </section>
- <section id="pClosed" hidden style="margin-top:28px"><h1 class="H">Board <span class="o">closed</span></h1><p class="lead" style="margin:10px 0 0">Thanks for taking part. Posting has finished and your ideas are safe on the board.</p></section>
+ <section id="pClosed" hidden style="margin-top:28px"><div class="lt" id="pClT" style="color:#7FD4E8"></div><h1 class="H">Board <span class="o">closed</span></h1><p class="lead" id="pClM" style="margin:10px 0 0"></p></section>
  <p class="status" id="pStat">Connecting...</p>
  <div class="beta pbeta"><i></i><span class="F bF"></span><span class="bw">LIVEBOARDS</span><span class="bp">BETA</span><i></i></div>
 </main>
@@ -3510,15 +3510,17 @@ function phone(){
     setTimeout(()=>{const m=mineOn(openX);if(m.s&&m.b){const nx=forwardItems().find(x=>{const q=mineOn(x.key);return !(q.s&&q.b)});if(nx)openX=nx.key}drawR2()},400)})}
  }
  $('#xPhone').addEventListener('click',e=>{const f=e.target.closest('.xf');if(f){openX=f.dataset.x;drawR2();return}const a=e.target.closest('[data-all]');if(a){const k=a.dataset.all;seeAll.has(k)?seeAll.delete(k):seeAll.add(k);drawR2()}});
- function drawAll(){const c=S.closed;$('#pClosed').hidden=!c;$('#phone .seg').hidden=c;
-  if(c){['#r1','#r2','#meBox','#meLine'].forEach(x=>$(x).hidden=true);return}
+ function drawAll(){const c=S.closed;$('#pClosed').hidden=!c;$('#phone .seg').hidden=c;stat();
+  if(c){const mine=Object.keys(myH).length>0||[...S.ideas.values()].some(i=>alive(i)&&(i.by?.u===me.u||i.needs.some(n=>n.by?.u===me.u)));
+   $('#pClT').textContent=[S.title,S.sub].filter(Boolean).join(' // ');$('#pClT').hidden=!S.title;
+   $('#pClM').textContent=mine?'Thanks for taking part. Posting has finished and your ideas are on the board.':'Thanks for coming. Posting for this session has finished.';['#r1','#r2','#meBox','#meLine'].forEach(x=>$(x).hidden=true);return}
   drawMe();if(tab===1&&!typing())drawR1();if(tab===2&&!typing())drawR2()}
  const setTab=t=>{tab=t;$('#t1').classList.toggle('on',t===1);$('#t2').classList.toggle('on',t===2);$('#r1').hidden=t!==1;$('#r2').hidden=t!==2;drawAll()};
  $('#t1').addEventListener('click',()=>setTab(1));$('#t2').addEventListener('click',()=>setTab(2));
  document.addEventListener('focusout',()=>setTimeout(()=>{if(!typing())drawAll()},300));
  let lastKey=null;
- const stat=(retrying)=>{$('#pStat').textContent=outbox.length?(retrying?`Waiting for signal. ${outbox.length} to send, will retry.`:'Sending...'):(live?'Connected. Your posts appear on the big screen with your name.':'Reconnecting...')};
- onOut=stat;onLive=v=>{stat();pill($('#pLive'),v)};
+ const stat=(retrying)=>{$('#pStat').hidden=S.closed;if(S.closed){$('#pLive').classList.add('off');$('#pLive').lastElementChild.textContent='CLOSED';return}pill($('#pLive'),live);$('#pStat').textContent=outbox.length?(retrying?`Waiting for signal. ${outbox.length} to send, will retry.`:'Sending...'):(live?'Connected. Your posts appear on the big screen with your name.':'Reconnecting...')};
+ onOut=stat;onLive=v=>{pill($('#pLive'),v);stat()};
  onChange=()=>{const key=S.round+'|'+S.stage;if(key!==lastKey){lastKey=key;if(S.round===2||S.stage===3)tab=2;else if(S.round===1)tab=1}if(!tab)tab=1;setTab(tab)};
  setTab(1);start();
 }
