@@ -223,7 +223,10 @@ label{display:block;margin:0 0 6px}
 .t3.fwd.star{box-shadow:0 0 0 2px var(--or),0 0 18px rgba(243,147,37,.45),0 0 22px rgba(255,46,136,.4)}
 .t3 .ttag{display:inline-flex;margin-top:6px;font:800 9px Inter,sans-serif;letter-spacing:.14em;text-transform:uppercase;border-radius:999px;padding:3px 8px;color:#9FB2C6;border:1px solid rgba(255,255,255,.2)}
 .t3.fwd .ttag{color:var(--or);border-color:rgba(243,147,37,.6)}
-.t3 .tctl{display:flex;gap:6px;margin-top:8px}
+.t3 .tctl{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.t3 .wds{border-top:1px dashed rgba(255,255,255,.25);margin-top:6px;padding-top:5px;display:grid;gap:3px}
+.t3 .wd{font:500 12px/1.3 Inter,sans-serif;color:var(--mute)}.t3 .wd em{font-style:normal;color:var(--dim);font-weight:700;font-size:11px}
+.smg{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.smg button{min-height:32px;padding:2px 10px;font-size:11px;border-width:1px}
 .t3 .tctl button{min-height:28px;padding:0 10px;font-size:10px;border-width:1px}
 .swapb{margin-top:auto;min-height:32px;border-radius:999px;border:1px dashed rgba(255,255,255,.3);background:transparent;color:var(--mute);font:700 12px Inter,sans-serif}
 .swapl{position:absolute;left:12px;right:12px;bottom:50px;max-height:250px;overflow:auto;border-radius:12px;padding:10px;background:rgba(0,26,51,.97);border:1px solid rgba(255,255,255,.25);box-shadow:0 10px 30px rgba(0,0,0,.5);display:grid;gap:6px;z-index:4}
@@ -3098,6 +3101,19 @@ async function smithersSort(signal){
  return e;
 }
 
+/* group a top 3 item into the one above it: merges the ideas (host page and exports follow) and joins the two cards */
+async function groupTop3(h,i){
+ if(!S.top3||i<1)return false;const H={};HK.forEach(k=>H[k]=(S.top3.h[k]||[]).map(it=>({...it,ids:[...(it.ids||[])]})));
+ const l=H[h],src=l[i],dst=l[i-1];if(!src||!dst)return false;
+ const tgt=S.ideas.get(dst.ids[0]);if(!tgt)return false;const tr=root(tgt);
+ src.ids.map(id=>S.ideas.get(id)).filter(x=>x&&alive(x)).map(root).filter((x,k,a)=>a.indexOf(x)===k&&x!==tr).forEach(r=>{const e={t:'merge',id:r.id,into:tr.id};send(e);apply(e)});
+ dst.ids=[...new Set(dst.ids.concat(src.ids))];dst.f=dst.f||src.f;dst.s=dst.s||src.s;l.splice(i,1);
+ const e=await top3Event(H,S.top3.src,S.top3.note);e.n=S.top3.n;send(e);apply(e);return true;
+}
+/* other wordings in a grouped top 3 item */
+function wordings(it){const lead=S.ideas.get(it.ids[0]);const seen=new Set([lead&&(lead.label||lead.text).toLowerCase()]);
+ return it.ids.slice(1).map(id=>S.ideas.get(id)).filter(x=>x&&alive(x)&&!x.seed).filter(x=>{const t=x.text.toLowerCase();if(seen.has(t))return false;seen.add(t);return true})}
+
 /* ---------- SCREEN (big screen; host-only Smithers card when signed in) ---------- */
 function screen(){
  $('#screen').hidden=false;
@@ -3169,8 +3185,9 @@ function screen(){
    $('#t3Note').textContent=S.top3&&S.top3.src==='rules'?`Sorted by rules (stars, group size, we-need lines)${S.top3.note?': '+S.top3.note:''}.`:'';
    $('#t3Cols').innerHTML=HK.map(h=>{const l=v[h]||[];const tot=roots(h,false).filter(i=>!i.seed).length;
     const cards=l.map((it,r)=>{const tg=it.f?(it.sp?'Smithers pick · going forward':'Your pick · going forward'):(it.sp?'Smithers pick':'');
-     const ctl=host&&!it.f?`<div class="tctl hostonly"><button type="button" data-t="fwd" data-h="${h}" data-i="${r}">Send this forward</button>${r>0?`<button type="button" data-t="up" data-h="${h}" data-i="${r}">Up</button>`:''}</div>`:'';
-     return `<div class="t3${it.star?' star':''}${it.f?' fwd':''}"><span class="rk">${r+1}</span><div>${esc(it.x)}${it.nm?`<span class="by">${esc(it.nm)}</span>`:''}${tg?`<span class="ttag">${tg}</span>`:''}${ctl}</div></div>`}).join('');
+     const ctl=host&&(!it.f||r>0)?`<div class="tctl hostonly">${!it.f?`<button type="button" data-t="fwd" data-h="${h}" data-i="${r}">Send this forward</button>`:''}${r>0?`<button type="button" data-t="up" data-h="${h}" data-i="${r}">Up</button><button type="button" data-t="grp" data-h="${h}" data-i="${r}" title="Merge with the idea above">Group with &uarr;</button>`:''}</div>`:'';
+     const wd=wordings(it),wl=wd.slice(0,2).map(x=>`<span class="wd">${esc(x.text)} <em>· ${esc(x.by?.n||'Guest')}</em></span>`).join('')+(wd.length>2?`<span class="wd"><em>+ ${wd.length-2} more</em></span>`:'');
+     return `<div class="t3${it.star?' star':''}${it.f?' fwd':''}"><span class="rk">${r+1}</span><div style="min-width:0">${esc(it.x)}${it.nm?`<span class="by">${esc(it.nm)}</span>`:''}${wl?`<div class="wds">${wl}</div>`:''}${tg?`<span class="ttag">${tg}</span>`:''}${ctl}</div></div>`}).join('');
     let sw='';
     if(host&&swapH===h){const inT=new Set(l.flatMap(x=>x.ids));const opts=HK.flatMap(k=>roots(k,false).filter(r=>!r.seed&&!inT.has(r.id)).map(r=>({r,k}))).sort((a,b)=>(a.k===h?0:1)-(b.k===h?0:1));
      sw=`<div class="swapl hostonly"><span class="lt" style="color:#7FD4E8;font-size:10px">Swap in, and send it forward</span>${opts.map(({r,k})=>`<button type="button" data-t="swapin" data-h="${h}" data-id="${esc(r.id)}">${esc(oneLine(r.label||r.text,70))}<span>· ${esc(r.by?.n||'')}${k!==h?' · '+k:''}</span></button>`).join('')||'<span class="lnone">No other ideas to swap in.</span>'}</div>`}
@@ -3356,6 +3373,7 @@ function screen(){
   if(t==='swap'){swapH=swapH===h?null:h;draw();return}
   if(t==='fwd')editTop3(H=>H[h].forEach((it,k)=>it.f=k===i));
   if(t==='up')editTop3(H=>{const l=H[h];if(i>0){const x=l[i];l[i]=l[i-1];l[i-1]=x}});
+  if(t==='grp'){groupTop3(h,i).then(ok=>{draw();if(ok)toast('Grouped. Both wordings now sit on one card.')})}
   if(t==='swapin'){const r=S.ideas.get(b.dataset.id);if(!r)return;swapH=null;editTop3(H=>{const l=H[h];l.forEach(it=>it.f=false);const it={x:oneLine(r.label||r.text),ids:groupIds(r),f:true,sp:false};let k=l.length-1;while(k>=0&&l[k].sp)k--;if(l.length<3)l.push(it);else l[k<0?l.length-1:k]=it})}});
  $('#goBar').addEventListener('click',e=>{if(host&&e.target.closest('[data-t=lock]')&&!job)goStage(3)});
  $('#xCards').addEventListener('click',e=>{if(!host||!picking)return;const l=e.target.closest('.ln');if(!l)return;setPicking(false);ev({t:'spot',id:l.dataset.line})});
@@ -3537,7 +3555,7 @@ function host(){
   if(S.stage===3&&S.sorted)h+=B('sort','Sort again','pri')+B('live','Back to live lines')+B('pulse','Export to Pulse');
   $('#smAct').innerHTML=h;
   const v=top3View();
-  $('#smT3').innerHTML=S.stage===2&&v?'<div class="smt3">'+HK.map(k=>{const l=v[k]||[];return `<label style="--c:${HZ[k].c}"><span class="lt" style="color:var(--c)">${HZ[k].n} going forward</span><select data-fh="${k}"${l.length?'':' disabled'}>${l.map((it,i)=>`<option value="${i}"${it.f?' selected':''}>${i+1}. ${esc(oneLine(it.x,60))}${it.sp?' (Smithers pick)':''}</option>`).join('')||'<option>No ideas</option>'}</select></label>`}).join('')+'</div>':'';
+  $('#smT3').innerHTML=S.stage===2&&v?'<div class="smt3">'+HK.map(k=>{const l=v[k]||[];return `<label style="--c:${HZ[k].c}"><span class="lt" style="color:var(--c)">${HZ[k].n} going forward</span><select data-fh="${k}"${l.length?'':' disabled'}>${l.map((it,i)=>`<option value="${i}"${it.f?' selected':''}>${i+1}. ${esc(oneLine(it.x,60))}${it.sp?' (Smithers pick)':''}${wordings(it).length?' +'+wordings(it).length+' grouped':''}</option>`).join('')||'<option>No ideas</option>'}</select>${l.length>1?`<div class="smg">${l.slice(1).map((it,r)=>`<button type="button" data-gh="${k}" data-gi="${r+1}">Group ${r+2} with ${r+1}</button>`).join('')}</div>`:''}</label>`}).join('')+'</div>':'';
  }
  const hev=e=>{send(e);apply(e);draw()};
  async function goSt(n){
@@ -3558,6 +3576,7 @@ function host(){
   if(a==='live')hev({t:'sorted',v:false});
   if(a==='reset'){const o=ls.get('t3o_'+TOPIC,null);if(o&&o.h){hev(o);smMsg('Back to Smithers\' picks')}else run('top3')}
   if(a==='pulse')$('#xMd').click()});
+ $('#smT3').addEventListener('click',async e=>{const b=e.target.closest('[data-gh]');if(!b||busy)return;e.preventDefault();if(await groupTop3(b.dataset.gh,+b.dataset.gi)){draw();smMsg('Grouped on the big screen')}});
  $('#smT3').addEventListener('change',async e=>{const s=e.target.closest('[data-fh]');if(!s||!S.top3)return;const h=s.dataset.fh,i=+s.value;
   const H={};HK.forEach(k=>H[k]=(S.top3.h[k]||[]).map(it=>({...it,ids:[...(it.ids||[])]})));H[h].forEach((it,k)=>it.f=k===i);const ev=await top3Event(H,S.top3.src,S.top3.note);ev.n=S.top3.n;hev(ev);smMsg(HZ[h].n+' pick updated on the big screen')});
  onChange=draw;
