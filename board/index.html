@@ -8,12 +8,12 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,500..900&family=Inter:wght@500;600;800&display=swap" rel="stylesheet">
 <style>
-/* FFLDN Neon: navy base, condensed Archivo heads, Inter body, horizon greens and amber, pink LIVE */
+/* FFLDN Neon: navy base, purple glow, condensed Archivo heads, Inter body, horizon greens and amber, pink LIVE */
 :root{--navy:#001A33;--ink:#fff;--mute:#C6CBDE;--dim:#8FA3BF;--or:#F39325;--pink:#FF2E88;--h1:#22C55E;--h2:#86EFAC;--h3:#F59E0B;color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0;height:100%}
 body{background:#000F1F;color:var(--ink);font:500 16px/1.45 Inter,system-ui,sans-serif;overflow-x:clip;
- background:radial-gradient(circle at 0% 30%,rgba(21,78,123,.55),transparent 45%),radial-gradient(circle at 100% 80%,rgba(21,78,123,.4),transparent 40%),linear-gradient(180deg,#003865 0,#001A33 70%,#000F1F 100%) fixed}
+ background:radial-gradient(ellipse 48% 90% at 0% 30%,rgba(205,100,170,.62),transparent 100%),radial-gradient(ellipse 48% 60% at 100% 80%,rgba(160,70,120,.65),transparent 100%),linear-gradient(180deg,#003865 0,#001A33 70%,#000F1F 100%) fixed}
 [hidden]{display:none!important}
 .H{font-family:Archivo,Impact,sans-serif;font-stretch:62%;font-weight:900;text-transform:uppercase;line-height:.9;margin:0;letter-spacing:.5px}
 .H .o,.o{color:var(--or)}
@@ -68,20 +68,118 @@ label{display:block;margin:0 0 6px}
 
 /* ---------- SCREEN: fixed 1280x720 stage scaled to fit ---------- */
 #screen{position:fixed;inset:0;display:grid;place-items:center;overflow:hidden;background:#000}
-.stage{width:1280px;height:720px;flex:none;position:relative;padding:48px 72px 0;transform-origin:center;
- background:radial-gradient(circle at 0% 30%,rgba(21,78,123,.55),transparent 45%),radial-gradient(circle at 100% 80%,rgba(21,78,123,.4),transparent 40%),linear-gradient(180deg,#003865 0,#001A33 70%,#000F1F 100%)}
-.stage .tr{position:absolute;right:72px;top:24px;font:600 11px Inter,sans-serif;letter-spacing:.22em;text-transform:uppercase;color:var(--dim)}
-.stage .tr b{color:#fff;font-weight:800}
-.stage .top{display:flex;align-items:flex-end;justify-content:space-between;gap:20px}
-.stage .H{font-size:64px}
-.stage .sub{font:500 17px Inter,sans-serif;color:var(--mute);margin:8px 0 0}
-.stage .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) 196px;gap:14px;margin-top:18px;height:420px}
-.stage .col{height:420px}
+.stage{width:1280px;height:720px;flex:none;position:relative;overflow:hidden;padding:48px 72px 0;transform-origin:center;
+ background:radial-gradient(ellipse 48% 90% at 0% 30%,rgba(205,100,170,.62),transparent 100%),radial-gradient(ellipse 48% 60% at 100% 80%,rgba(160,70,120,.65),transparent 100%),linear-gradient(180deg,#003865 0,#001A33 70%,#000F1F 100%)}
+.stage .view{display:none}.stage[data-v="1"] .v1,.stage[data-v="2"] .v2,.stage[data-v="3"] .v3{display:block}
+.stage .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) 196px;gap:14px;margin-top:8px}
+.stage .v1 .col{height:470px}
+.stage .col{background:rgba(255,255,255,.04);padding:12px}
+.stage .card{background:rgba(0,26,51,.6);border:1px solid rgba(255,255,255,.12);border-radius:10px;padding:10px 12px}
+.stage .card .it{font:600 13px/1.35 Inter,sans-serif}
+.stage .cards[data-d="0"] .it{font-size:14px}
+.card.star,.t3.star{border-color:var(--pink)!important;box-shadow:0 0 0 1px var(--pink),0 0 22px rgba(255,46,136,.55)}
+.host .card.star{border-left:3px solid var(--pink)}
+.stage .card.hasic .ghead{padding-right:52px}
+.ic{position:absolute;top:6px;right:6px;display:flex;gap:2px}
+.ic button{width:26px;height:26px;min-height:0;border:0;background:transparent;border-radius:6px;padding:0;display:grid;place-items:center;color:var(--dim)}
+.ic button:hover{background:rgba(255,255,255,.1);color:#fff}
+.ic button.on{color:var(--pink);background:transparent}
 .rail{display:flex;flex-direction:column;gap:12px}
-.qrbox{background:#fff;border-radius:10px;padding:8px;width:164px;height:164px;margin:0 auto}
+.rail .livepill{justify-content:center;height:38px;padding:0 12px}
+.qrbox{background:#fff;border-radius:10px;padding:7px;width:150px;height:150px;margin:0 auto}
 .qrbox svg{width:100%;height:100%;display:block}
 .count{font:900 58px Archivo,sans-serif;font-stretch:62%;color:var(--or);line-height:1}
-.stage .foot{position:absolute;left:72px;right:72px;bottom:24px}
+.first{text-align:center;padding:12px;border-radius:14px;background:rgba(243,147,37,.1);border:1.5px solid rgba(243,147,37,.6);box-shadow:0 0 16px rgba(243,147,37,.3)}
+.first .nm{font:900 34px Archivo,sans-serif;font-stretch:62%;text-transform:uppercase;line-height:1;margin-top:6px;overflow-wrap:anywhere}
+.first .nm.wait{font-size:22px;color:var(--dim)}
+/* progress bar */
+.prog{position:absolute;left:72px;top:14px;width:1136px;height:28px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.prog .st{display:flex;align-items:center;justify-content:center;gap:8px;border-radius:999px;border:1.5px solid color-mix(in srgb,var(--sc) 40%,transparent);background:transparent;color:var(--dim);font:800 11px Inter,sans-serif;letter-spacing:.16em;text-transform:uppercase;padding:0;min-height:0;cursor:default}
+.prog .st b{color:var(--sc);font-weight:800}.prog .st span{font-weight:600;letter-spacing:.06em;text-transform:none;font-size:12px}
+.prog .st.on{border-color:var(--sc);background:color-mix(in srgb,var(--sc) 18%,transparent);box-shadow:0 0 16px color-mix(in srgb,var(--sc) 60%,transparent);color:#fff}.prog .st.on b{color:#fff}
+.prog button.st{cursor:pointer}.prog button.st:hover{color:#fff}
+/* footer */
+.sfoot{position:absolute;left:72px;bottom:26px;font:600 11px Inter,sans-serif;letter-spacing:.22em;text-transform:uppercase;color:var(--dim)}
+.sfoot b{color:#fff;font-weight:800}
+.ffmark{position:absolute;right:72px;bottom:20px;display:flex;align-items:center;gap:10px}
+.isHost .ffmark{display:none}
+/* view 2 + 3 headers */
+.vhead{display:flex;justify-content:space-between;align-items:flex-end;gap:20px}
+.vk{font:800 13px Inter,sans-serif;letter-spacing:.22em;text-transform:uppercase;color:var(--or);margin-bottom:10px}
+.vsub{margin:8px 0 0;font:500 17px Inter,sans-serif;color:var(--mute)}
+.rnote{font:600 12px Inter,sans-serif;color:var(--dim);margin-left:10px}
+.stage .v2 .col{height:360px}
+.t3{display:flex;gap:10px;align-items:flex-start;border-radius:10px;padding:10px 12px;background:rgba(0,26,51,.6);border:1px solid rgba(255,255,255,.12);font:700 14px/1.3 Inter,sans-serif;color:#fff}
+.t3 .rk{flex:none;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font:900 14px Inter,sans-serif;color:#001A33;background:var(--c)}
+.t3 .by{display:block;margin-top:5px;font:700 11px Inter,sans-serif;color:#9FB2C6}
+.stage .v2 .cards{gap:8px;overflow:hidden}
+/* view 3 */
+.ncards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-top:20px}
+.nc{position:relative;border-radius:16px;padding:22px 24px;height:410px;background:rgba(0,26,51,.62);border:1px solid color-mix(in srgb,var(--c) 60%,transparent);display:flex;flex-direction:column;gap:14px;overflow:hidden}
+.nc .nh{display:flex;align-items:center;gap:12px}.nc .num{font:700 13px Inter,sans-serif;letter-spacing:.14em;color:var(--c)}
+.nc .tt{font-family:Archivo,Impact,sans-serif;font-stretch:62%;font-weight:900;text-transform:uppercase;font-size:22px;line-height:1.05;overflow-wrap:anywhere}
+.nl{display:flex;gap:10px;align-items:flex-start;font:500 14px/1.35 Inter,sans-serif}
+.nl .tag{flex:none;width:92px;text-align:center;font:800 10px Inter,sans-serif;letter-spacing:.14em;text-transform:uppercase;border-radius:999px;padding:4px 0;color:var(--tc);background:color-mix(in srgb,var(--tc) 13%,transparent);border:1px solid color-mix(in srgb,var(--tc) 40%,transparent)}
+.nl.miss{opacity:.75}.nl.miss .tag{background:transparent;border:1.5px dashed var(--tc)}.nl.miss .tx{font-weight:600;font-size:13px;color:var(--mute)}
+.nl .tx{overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.flags{margin-top:auto;display:grid;gap:5px}.flags div{display:flex;align-items:center;gap:8px;font:500 13px Inter,sans-serif;color:#E6ECF5}
+.nstep{display:flex;align-items:center;gap:8px;white-space:nowrap;border-top:1px solid rgba(255,255,255,.12);padding-top:8px}
+.nstep .pr{font:700 13px Archivo,sans-serif;font-stretch:62%;text-transform:uppercase;letter-spacing:.06em}.nstep .pt{font:600 11px Inter,sans-serif;color:#9FB2C6}
+.dx{position:absolute;left:72px;bottom:22px;width:770px;padding:12px 16px;border-radius:14px;background:rgba(243,147,37,.12);border:1px solid rgba(243,147,37,.6);font:600 14px/1.4 Inter,sans-serif}
+.dx .lt{color:var(--or);display:flex;align-items:center;gap:8px;margin-bottom:5px;font-weight:700}
+.stage[data-v="3"] .sfoot{display:none}
+.v3empty{margin-top:40px;color:var(--mute);font:500 18px Inter,sans-serif}
+/* Smithers corner card (host only) */
+.smc{position:absolute;right:40px;bottom:16px;width:372px;transform:scale(.7);transform-origin:bottom right;padding:12px 14px 14px;border-radius:16px;background:rgba(0,26,51,.82);border:1px solid rgba(255,255,255,.18);box-shadow:0 0 28px rgba(243,147,37,.25);z-index:5}
+.smc .hd{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+.sm{width:26px;height:26px;border-radius:8px;background:var(--or);display:inline-grid;place-items:center;font:900 16px Archivo,sans-serif;color:#1a0d00;box-shadow:0 0 10px rgba(243,147,37,.8);flex:none}
+.smn{font:900 20px Archivo,sans-serif;font-stretch:62%;letter-spacing:.08em;text-transform:uppercase}
+.smc .bt{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.fb{display:flex;align-items:center;justify-content:center;gap:8px;height:40px;min-height:0;padding:0 12px;font-size:12px;border-radius:999px;white-space:nowrap}
+.fb.pri{background:var(--or);border-color:var(--or);color:#1a0d00}
+.fb.wh{background:#fff;border-color:#fff;color:var(--navy)}
+.fb.or{border-color:var(--or);color:var(--or)}
+.fb.pk{border-color:var(--pink);color:#FF8FBF}
+.hostin{position:absolute;right:8px;bottom:6px;min-height:0;padding:4px 10px;font-size:10px;letter-spacing:.14em;text-transform:uppercase;opacity:.18;border-color:transparent;background:transparent;z-index:4}
+.hostin:hover,.hostin:focus-visible{opacity:1}
+.isHost .hostin{display:none}
+/* overlays inside the stage */
+.dim{position:absolute;inset:0;background:rgba(0,15,31,.62);z-index:10}
+.ovl{position:absolute;z-index:11;color:#fff}
+.work{left:380px;top:150px;width:520px;padding:28px;border-radius:20px;background:rgba(0,26,51,.95);border:2px solid var(--or);box-shadow:0 0 36px rgba(243,147,37,.45)}
+.work .sm{width:34px;height:34px;border-radius:10px;font-size:22px}
+.work .wt{font:900 40px Archivo,sans-serif;font-stretch:62%;text-transform:uppercase;line-height:.9}
+.bar{height:10px;border-radius:999px;background:rgba(255,255,255,.14);margin-top:8px;overflow:hidden}.bar i{display:block;height:100%;width:0;border-radius:999px;background:var(--or);box-shadow:0 0 12px var(--or);transition:width .4s linear}
+.wsteps{display:grid;gap:12px;margin-top:22px}.wsteps div{display:flex;align-items:center;gap:12px;font:600 15px Inter,sans-serif;color:var(--dim)}
+.wsteps .d{color:var(--mute)}.wsteps .a{color:#fff}
+.wsteps i{width:20px;height:20px;border-radius:50%;border:2px solid rgba(255,255,255,.3);flex:none;display:grid;place-items:center}
+.wsteps .d i{background:var(--h1);border-color:var(--h1)}
+.wsteps .a i{border:3px solid var(--or);border-top-color:transparent;animation:spin 1s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.modal{left:50%;top:50%;transform:translate(-50%,-50%);width:430px;padding:24px;border-radius:18px;background:rgba(0,26,51,.96);border:1px solid rgba(255,46,136,.5);box-shadow:0 0 28px rgba(255,46,136,.25)}
+.modal .pv{border-radius:10px;padding:12px 14px;background:rgba(0,26,51,.8);border:1px solid rgba(255,255,255,.14);font:600 14px/1.35 Inter,sans-serif;margin-top:12px}
+.modal .pv small{display:block;margin-top:6px;font:800 10px Inter,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--dim)}
+.modal p,.modal ul{margin:12px 0 0;font:500 15px/1.5 Inter,sans-serif;color:var(--mute)}.modal ul{padding-left:18px}
+.mb{display:flex;gap:10px;margin-top:22px}.mb button{flex:1;min-height:46px}
+.mb .del{background:var(--pink);border-color:var(--pink);color:#1a0010}
+.spot{left:160px;top:110px;width:960px;height:470px;padding:30px 34px;border-radius:18px;background:rgba(0,26,51,.94);border:1px solid var(--pink);box-shadow:0 0 0 1px var(--pink),0 0 28px rgba(255,46,136,.5);display:flex;flex-direction:column}
+.spot .tx{flex:1;display:flex;align-items:center;font:900 64px/1 Archivo,sans-serif;font-stretch:62%;text-transform:uppercase;overflow-wrap:anywhere}
+.spot .nm{font:800 15px Inter,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#9FB2C6}
+.spot .mg{font:600 15px/1.4 Inter,sans-serif;color:var(--mute);margin-top:8px}
+.utoast{position:absolute;left:50%;bottom:70px;transform:translateX(-50%);z-index:12;display:flex;align-items:center;gap:14px;background:#001A33;border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:8px 8px 8px 18px;font:700 14px Inter,sans-serif;box-shadow:0 8px 24px rgba(0,0,0,.5)}
+.utoast button{min-height:34px;padding:4px 14px;font-size:12px;background:#fff;color:var(--navy);border-color:#fff}
+.stoast{position:absolute;left:50%;top:56px;transform:translateX(-50%);z-index:12;background:var(--h1);color:var(--navy);font:800 14px Inter,sans-serif;padding:10px 18px;border-radius:999px;box-shadow:0 8px 24px rgba(0,0,0,.4);white-space:nowrap}
+.pickbar{position:absolute;left:50%;top:50px;transform:translateX(-50%);z-index:9;display:flex;gap:12px;align-items:center;background:var(--or);color:#1a0d00;font:800 14px Inter,sans-serif;border-radius:999px;padding:6px 6px 6px 18px}
+.pickbar button{min-height:32px;padding:2px 12px;font-size:12px;background:#1a0d00;border-color:#1a0d00}
+.picking .v1 .card{cursor:pointer}.picking .v1 .card:hover{outline:2px solid var(--or)}
+/* host sign in */
+.login{position:absolute;inset:0;z-index:20;display:grid;place-items:center;background:radial-gradient(ellipse 48% 90% at 0% 30%,rgba(205,100,170,.62),transparent 100%),radial-gradient(ellipse 48% 60% at 100% 80%,rgba(160,70,120,.65),transparent 100%),linear-gradient(180deg,#003865 0,#001A33 70%,#000F1F 100%)}
+.login form{width:440px;padding:32px;border-radius:18px;background:rgba(0,26,51,.6);border:1px solid rgba(255,255,255,.14);box-shadow:0 0 40px rgba(255,46,136,.18)}
+.login .H{font-size:52px}
+.login .lk{display:flex;justify-content:space-between;margin-top:16px;font:600 13px Inter,sans-serif}
+.login a,.login .lnk{color:#7FD4E8;background:none;border:0;padding:0;min-height:0;font:600 13px Inter,sans-serif;letter-spacing:0;cursor:pointer;text-decoration:underline}
+.login .err{color:#FF8FBF;font:700 13px Inter,sans-serif;margin-top:10px;min-height:18px}
+.snap .hostonly,.snap .hostin,.snap .smc,.snap .pickbar,.snap .utoast,.snap .stoast{display:none!important}
 
 /* ---------- PHONE ---------- */
 .phone{max-width:560px;margin:0 auto;padding:18px 18px 40px}
@@ -154,7 +252,9 @@ label{display:block;margin:0 0 6px}
  <form id="newf" class="panel" style="margin-top:22px">
   <div class="two">
    <div><label class="lt" for="ft">Client or session</label><input id="ft" maxlength="60" value="Simply Business" required></div>
-   <div><label class="lt" for="fs">Session theme</label><input id="fs" maxlength="60" value="The Agentic Era"></div>
+   <div><label class="lt" for="fs">Session theme (exports only, never on screen)</label><input id="fs" maxlength="60" value="The Agentic Era"></div>
+   <div><label class="lt" for="fp">Host passcode</label><input id="fp" maxlength="40" required autocomplete="off"></div>
+   <div><label class="lt" for="fv">Smithers server address (optional)</label><input id="fv" maxlength="200" placeholder="Not set up yet" inputmode="url"></div>
   </div>
   <div class="lt" style="margin-top:16px">Starter ideas (optional, one per horizon)</div>
   <div style="display:grid;gap:8px;margin-top:8px">
@@ -167,27 +267,49 @@ label{display:block;margin:0 0 6px}
  <section id="made" hidden>
   <div class="links">
    <div class="panel link"><div><div class="lt" style="color:var(--or)">Big screen</div><code id="lS"></code></div><a class="btn" id="oS" target="_blank" rel="noopener">Open</a></div>
-   <div class="panel link"><div><div class="lt" style="color:var(--or)">Host controls (keep private)</div><code id="lH"></code></div><a class="btn" id="oH" target="_blank" rel="noopener">Open</a></div>
+   <div class="panel link"><div><div class="lt" style="color:var(--or)">Host controls, signs this device in (keep private)</div><code id="lH"></code></div><a class="btn" id="oH" target="_blank" rel="noopener">Open</a></div>
    <div class="panel link"><div><div class="lt" style="color:var(--or)">Phone join link (in the QR)</div><code id="lJ"></code></div><a class="btn" id="oJ" target="_blank" rel="noopener">Open</a></div>
   </div>
-  <div class="panel" style="display:flex;gap:18px;align-items:center;margin-top:12px;flex-wrap:wrap"><div class="qrbig" id="qrS"></div><div><p style="margin:0 0 10px">Save all three links somewhere safe. The board lives in these links.</p><button type="button" id="cpAll">Copy all links</button> <button type="button" id="dlQ">Download QR (SVG)</button></div></div>
+  <div class="panel" style="display:flex;gap:18px;align-items:center;margin-top:12px;flex-wrap:wrap"><div class="qrbig" id="qrS"></div><div><p style="margin:0 0 10px">Save all three links somewhere safe. The board lives in these links. Host passcode: <b id="mPass"></b></p><button type="button" id="cpAll">Copy all links</button> <button type="button" id="dlQ">Download QR (SVG)</button></div></div>
  </section>
  <section id="recent" hidden style="margin-top:28px"><div class="lt">Boards made on this device</div><div id="recentL" class="links"></div></section>
 </main>
 
 <!-- SCREEN -->
 <div id="screen" hidden>
- <div class="stage" id="stage">
-  <div class="tr" id="sTr"></div>
-  <div class="kick" id="sKick">Live wall</div>
-  <div class="top"><div><h1 class="H" id="sH"></h1><p class="sub" id="sSub"></p></div><span class="livepill off" id="sLive"><span class="livedot"></span><span>LIVE</span></span></div>
-  <div class="grid"><div id="sCols" style="display:contents"></div>
-   <div class="rail">
-    <div class="panel" style="text-align:center;padding:12px"><div class="qrbox" id="sQr"></div><div class="lt" style="color:var(--or);margin-top:10px">Scan to join</div></div>
-    <div class="panel" style="text-align:center;padding:14px"><div class="count" id="sCount">0</div><div class="lt" style="margin-top:4px">Ideas posted</div></div>
+ <div class="stage" id="stage" data-v="1">
+  <nav class="prog" id="sProg" aria-label="Session progress"></nav>
+  <div class="view v1">
+   <div class="grid"><div id="sCols" style="display:contents"></div>
+    <div class="rail">
+     <span class="livepill off js-live"><span class="livedot"></span><span>LIVE</span></span>
+     <div class="panel" style="text-align:center;padding:12px"><div class="qrbox js-qr"></div><div class="lt" style="color:var(--or);margin-top:10px">Scan to join</div></div>
+     <div class="panel" style="text-align:center;padding:14px"><div class="count js-count">0</div><div class="lt" style="margin-top:4px">Ideas posted</div></div>
+     <div class="first"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#F39325" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Rocket"><path d="M12 2c3 2.5 5 6 5 10l-2.5 3h-5L7 12c0-4 2-7.5 5-10z"/><circle cx="12" cy="9" r="1.6"/><path d="M7 12l-3 3v3l3-2M17 12l3 3v3l-3-2M10 19l2 3 2-3"/></svg><div class="nm" id="sFirst"></div><div class="lt" style="margin-top:6px;color:var(--or);font-size:10px">First on the board</div></div>
+    </div>
    </div>
   </div>
-  <div class="foot"><span>Human-led strategy. <b>AI empowered.</b></span><span class="fl"><span class="F"></span><span class="fw" style="color:#fff">Future Factory</span></span></div>
+  <div class="view v2">
+   <div class="vhead"><div><div class="vk">Top 3 per horizon</div><p class="vsub"><span id="t3Sub"></span><span class="rnote" id="t3Note"></span></p></div><span class="livepill off js-live"><span class="livedot"></span><span>LIVE</span></span></div>
+   <div class="grid" style="margin-top:18px"><div id="t3Cols" style="display:contents"></div>
+    <div class="rail">
+     <div class="panel" style="text-align:center;padding:12px"><div class="qrbox js-qr"></div><div class="lt" style="color:var(--or);margin-top:10px">Scan to join</div></div>
+     <div class="panel" style="text-align:center;padding:14px"><div class="count js-count">0</div><div class="lt" style="margin-top:4px">Ideas posted</div></div>
+    </div>
+   </div>
+  </div>
+  <div class="view v3">
+   <div class="vhead"><div><h1 class="H" style="font-size:46px">What needs to be <span class="o">true</span></h1>
+    <p style="margin:8px 0 0;display:flex;align-items:center;gap:18px"><span style="font:700 16px Archivo,sans-serif;font-stretch:62%;text-transform:uppercase;letter-spacing:.04em">Idea <span style="color:var(--dim)">&times;</span> <span class="o">Execution</span> <span style="color:var(--dim)">&times;</span> <span class="o">Handover</span> <span style="color:var(--dim)">=</span> Innovation</span><span style="font:500 15px Inter,sans-serif;color:var(--mute)">The room has picked the ideas. Now what has to hold for each?</span></p></div>
+    <span class="livepill off js-live"><span class="livedot"></span><span>LIVE</span></span></div>
+   <div class="ncards" id="nCards"></div>
+   <div class="dx" id="dx" hidden><span class="lt"><svg width="14" height="14" viewBox="0 0 24 24" fill="#F39325" stroke="#F39325" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></svg>AI Empowered // Quick Diagnosis <i style="font-weight:600;letter-spacing:.1em">(Beta)</i></span><span id="dxT"></span></div>
+  </div>
+  <div class="sfoot" id="sFoot"></div>
+  <div class="ffmark"><span class="F"></span><span class="fw" style="color:#fff">Future Factory</span></div>
+  <aside class="smc" id="smc" aria-label="Smithers facilitator" hidden></aside>
+  <button class="hostin" id="hostIn" type="button">Host sign in</button>
+  <div id="ovs"></div>
  </div>
 </div>
 
@@ -229,7 +351,7 @@ label{display:block;margin:0 0 6px}
  <div class="tools panel" style="margin-bottom:12px">
   <span class="lab">Round</span><button data-r="1" type="button">1 · Plot your course</button><button data-r="2" type="button">2 · Clear for take-off</button><button data-r="0" type="button">Pause</button>
   <span style="flex:1"></span>
-  <a class="btn" id="hScr" target="_blank" rel="noopener">Open big screen</a>
+  <a class="btn" id="hScr" target="_blank" rel="noopener">Open big screen (signed in)</a>
   <button id="hCp" type="button">Copy phone link</button>
   <button id="hShow" type="button">Show hidden</button>
  </div>
@@ -237,8 +359,13 @@ label{display:block;margin:0 0 6px}
   <span class="lab">Export</span><button id="xCsv" type="button">Spreadsheet (CSV)</button><button id="xMd" type="button">Copy for Pulse</button><button id="xJson" type="button">Backup (JSON)</button><button id="xQr" type="button">QR (SVG)</button>
   <span class="note" id="hMsg" style="margin-left:6px"></span>
  </div>
+ <div class="tools panel" style="margin-bottom:12px">
+  <span class="lab">Smithers</span>
+  <label class="note" for="hSrv" style="margin:0">Server address</label><input id="hSrv" maxlength="200" placeholder="Not set up yet: Smithers uses rules" style="width:min(340px,100%);padding:8px 12px" inputmode="url"><button id="hSrvSave" type="button">Save</button>
+  <span style="flex:1"></span><span class="note" id="hPass"></span><button id="hOut" type="button">Sign this device out</button>
+ </div>
  <div class="banner" id="mBan" hidden><span>Merge: tap the idea to merge into</span><button type="button" id="mX">Cancel</button></div>
- <p class="note" style="margin:0 0 10px">Drag a card to another column to move it, or onto another card to merge. Buttons do the same on a phone.</p>
+ <p class="note" style="margin:0 0 10px">Drag a card to another column to move it, or onto another card to merge. Buttons do the same on a phone. Starred ideas go to the top and weigh most with Smithers.</p>
  <div class="hgrid" id="hCols"></div>
 </main>
 
@@ -2556,9 +2683,11 @@ const ls={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}
 const b64u={enc(u8){let s='';u8.forEach(b=>s+=String.fromCharCode(b));return btoa(s).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')},
  dec(s){s=s.replace(/-/g,'+').replace(/_/g,'/');while(s.length%4)s+='=';return Uint8Array.from(atob(s),c=>c.charCodeAt(0))}};
 const base=location.href.split('#')[0];
-const tag=(t,u)=>t?'.'+b64u.enc(new TextEncoder().encode(JSON.stringify([t,u||'']))):'';
-const linkFor=(m,t,k,ti,su)=>base+'#'+m+'.'+t+'.'+k+(m==='j'?'':tag(ti,su));
-function toast(t){const e=$('#toast');e.textContent=t;e.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(()=>e.hidden=true,2200)}
+const tag=(t,u,p)=>(t||p)?'.'+b64u.enc(new TextEncoder().encode(JSON.stringify(p?[t||'',u||'',p]:[t,u||'']))):'';
+/* host link carries the passcode; screen link never does; phone link carries neither */
+const linkFor=(m,t,k,ti,su,pw)=>base+'#'+m+'.'+t+'.'+k+(m==='j'?'':tag(ti,su,m==='h'?pw:''));
+function toast(t){const st=$('#screen');if(st&&!st.hidden){stoast(t);return}const e=$('#toast');e.textContent=t;e.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(()=>e.hidden=true,2600)}
+function stoast(t){let e=$('#stoast');if(!e){e=document.createElement('div');e.id='stoast';e.className='stoast';e.setAttribute('role','status');$('#stage').appendChild(e)}e.textContent=t;e.hidden=false;clearTimeout(stoast.t);stoast.t=setTimeout(()=>e.hidden=true,3200)}
 function qrSvg(text){const q=qrcode(0,'M');q.addData(text);q.make();return q.createSvgTag({cellSize:4,margin:2,scalable:true})}
 function download(name,type,data){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([data],{type}));a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500)}
 async function copy(t){try{await navigator.clipboard.writeText(t);return true}catch(e){const x=document.createElement('textarea');x.value=t;document.body.appendChild(x);x.select();let ok=false;try{ok=document.execCommand('copy')}catch(_){}x.remove();return ok}}
@@ -2569,30 +2698,48 @@ async function useKey(k){RAWKEY=k;KEY=await crypto.subtle.importKey('raw',b64u.d
 async function seal(o){const iv=crypto.getRandomValues(new Uint8Array(12));const ct=new Uint8Array(await crypto.subtle.encrypt({name:'AES-GCM',iv},KEY,new TextEncoder().encode(JSON.stringify(o))));const a=new Uint8Array(12+ct.length);a.set(iv);a.set(ct,12);return 'f1.'+b64u.enc(a)}
 async function unseal(s){if(typeof s!=='string'||!s.startsWith('f1.'))return null;try{const a=b64u.dec(s.slice(3));return JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:a.slice(0,12)},KEY,a.slice(12))))}catch(e){return null}}
 
+
 /* ---------- state ---------- */
-const S={title:'',sub:'',round:1,ideas:new Map(),order:[],people:new Map()};
+const S={title:'',sub:'',ph:'',round:1,stage:1,ideas:new Map(),order:[],people:new Map(),top3:null,dx:null,spot:null,clearAt:0};
 const PAL=['#38BDF8','#A78BFA','#FACC15','#2DD4BF','#F472B6','#60A5FA','#FB923C','#E879F9','#A3E635','#F87171','#C4B5FD','#67E8F9','#FDE68A','#FDA4AF','#5EEAD4','#BEF264'];
 function person(by){if(!by||typeof by.u!=='string')return null;const u=by.u.slice(0,24);let p=S.people.get(u);if(!p){p={u,n:'',c:PAL[S.people.size%PAL.length]};S.people.set(u,p)}const n=clip(by.n,24);if(n)p.n=n;return p}
 const who=p=>p?`<span class="who"><i style="background:${p.c}"></i>${esc(p.n||'Guest')}</span>`:'';
-const posted=()=>[...S.ideas.values()].filter(i=>!i.seed).length;
 function root(i){let n=0;while(i&&i.into&&n<30){const p=S.ideas.get(i.into);if(!p)break;i=p;n++}return i}
+const alive=i=>!!i&&!i.del&&!root(i).del;
+const posted=()=>[...S.ideas.values()].filter(i=>!i.seed&&alive(i)).length;
+let onClear=()=>{};
 function apply(e,at){
  const I=id=>S.ideas.get(String(id));
+ if(S.clearAt&&at&&at<S.clearAt&&e.t!=='cfg'&&e.t!=='clear')return; /* cleared marker: older messages never come back */
  switch(e.t){
-  case 'cfg':S.title=clip(e.title,60);S.sub=clip(e.sub,60);break;
+  case 'cfg':S.title=clip(e.title,60);S.sub=clip(e.sub,60);if(typeof e.ph==='string'&&/^[0-9a-f]{64}$/.test(e.ph))S.ph=e.ph;break;
   case 'round':if([0,1,2].includes(e.r))S.round=e.r;break;
-  case 'idea':{const id=String(e.id);if(!S.ideas.has(id)&&HZ[e.h]){const text=clip(e.text,160);if(text){S.ideas.set(id,{id,h:e.h,text,at,hidden:false,into:null,needs:[],seed:!!e.seed,by:person(e.by)});S.order.push(id)}}break}
+  case 'stage':if([1,2,3].includes(e.s))S.stage=e.s;break;
+  case 'idea':{const id=String(e.id);if(!S.ideas.has(id)&&HZ[e.h]){const text=clip(e.text,160);if(text){S.ideas.set(id,{id,h:e.h,text,at,hidden:false,into:null,needs:[],seed:!!e.seed,star:false,del:false,by:person(e.by)});S.order.push(id)}}break}
   case 'need':{const i=I(e.idea),text=clip(e.text,160);if(i&&text&&!i.needs.some(n=>n.id===e.id))i.needs.push({id:String(e.id),text,at,by:person(e.by)});break}
   case 'move':{const i=I(e.id);if(i&&HZ[e.h]){i.h=e.h}break}
   case 'hide':{const i=I(e.id);if(i)i.hidden=!!e.v;break}
+  case 'star':{const i=I(e.id);if(i)i.star=!!e.v;break}
+  case 'del':{const i=I(e.id);if(i)i.del=true;if(S.spot===String(e.id))S.spot=null;break}
+  case 'undel':{const i=I(e.id);if(i)i.del=false;break}
   case 'label':{const i=I(e.id);if(i)i.label=clip(e.text,80);break}
   case 'merge':{const i=I(e.id);if(!i)break;if(e.into==null){i.into=null;break}const t=I(e.into);if(t&&t!==i&&root(t)!==i){i.into=t.id;i.h=root(t).h}break}
+  case 'top3':if(e.h&&typeof e.h==='object')S.top3={h:e.h,n:+e.n||0,src:e.src==='server'?'server':'rules',note:clip(e.note,80),at};break;
+  case 'dx':S.dx={read:clip(e.read,400),src:e.src==='server'?'server':'rules',cards:Array.isArray(e.cards)?e.cards.slice(0,3):null,at};break;
+  case 'spot':S.spot=e.id?String(e.id):null;break;
+  case 'clear':S.ideas.clear();S.order=[];S.top3=null;S.dx=null;S.spot=null;S.stage=1;S.clearAt=Math.max(S.clearAt,at||0);if(TOPIC)ls.set('clr_'+TOPIC,S.clearAt);onClear();break;
  }
 }
 /* children merged into a root (any depth) */
-function kids(r){return S.order.map(id=>S.ideas.get(id)).filter(i=>i.into&&i!==r&&root(i)===r)}
+function kids(r){return S.order.map(id=>S.ideas.get(id)).filter(i=>i.into&&i!==r&&!i.del&&root(i)===r)}
 const size=r=>(r.seed?0:1)+kids(r).filter(k=>!k.hidden&&!k.seed).length;
-function roots(h,showHidden){const l=S.order.map(id=>S.ideas.get(id)).filter(i=>!i.into&&i.h===h&&(showHidden||!i.hidden)).reverse();return S.round===2?l.sort((a,b)=>size(b)-size(a)):l}
+const starred=r=>r.star||kids(r).some(k=>k.star);
+function roots(h,showHidden){const l=S.order.map(id=>S.ideas.get(id)).filter(i=>!i.into&&!i.del&&i.h===h&&(showHidden||!i.hidden)).reverse();
+ if(S.round===2)l.sort((a,b)=>size(b)-size(a));
+ return l.sort((a,b)=>(starred(b)?1:0)-(starred(a)?1:0))}
+const allNeeds=r=>[...r.needs,...kids(r).flatMap(k=>k.needs)];
+function namesOf(ids){const seen=new Set(),out=[];ids.forEach(id=>{const i=S.ideas.get(id);if(!i||!alive(i))return;const n=i.by&&i.by.n;if(n&&!seen.has(n.toLowerCase())){seen.add(n.toLowerCase());out.push(n)}});return out}
+function nameLine(ns){if(!ns.length)return '';if(ns.length<=2)return ns.join(', ');const r=ns.length-2;return ns.slice(0,2).join(', ')+' + '+r+' other'+(r===1?'':'s')}
 
 /* ---------- relay (ntfy.sh): poll once, then live stream; outbox with retry ---------- */
 const seen=new Set();let lastId=null,chain=Promise.resolve(),es=null,retry=1500,live=false,onChange=()=>{},onLive=()=>{};
@@ -2600,7 +2747,7 @@ let cache=[];
 function ingest(m){
  if(!m||m.event!=='message'||!m.id||seen.has(m.id))return;
  seen.add(m.id);lastId=m.id;
- chain=chain.then(async()=>{const e=await unseal(m.message);if(e&&e.t){apply(e,m.time||Date.now()/1000);cache.push({id:m.id,time:m.time,event:'message',message:m.message});if(cache.length%5===0||e.t!=='idea')ls.set('c_'+TOPIC,cache.slice(-600));sched()}});
+ chain=chain.then(async()=>{const e=await unseal(m.message);if(e&&e.t){apply(e,m.time||Date.now()/1000);const rec={id:m.id,time:m.time,event:'message',message:m.message};if(e.t==='clear')cache=[];cache.push(rec);if(cache.length%5===0||e.t!=='idea')ls.set('c_'+TOPIC,cache.slice(-600));sched()}});
 }
 let raf=0;function sched(){if(!raf)raf=setTimeout(()=>{raf=0;onChange()},40)}
 async function poll(){
@@ -2627,60 +2774,413 @@ async function flush(){
  flushing=false;onOut();
 }
 async function start(){
+ S.clearAt=ls.get('clr_'+TOPIC,0);
  cache=ls.get('c_'+TOPIC,[]);const old=cache;cache=[];old.forEach(ingest);
  outbox=ls.get('o_'+TOPIC,[]);if(outbox.length)flush();
- await poll();connect();
+ await poll();await chain;connect();
  window.addEventListener('online',()=>{flush();if(!live)connect()});
 }
+/* the relay caps a message at 4 KB: shrink big Smithers results before sending */
+async function fits(e){return (await seal(e)).length<3800}
+
+/* ---------- icons ---------- */
+const IC={
+ star:on=>`<svg width="16" height="16" viewBox="0 0 24 24" fill="${on?'#FF2E88':'none'}" stroke="${on?'#FF2E88':'currentColor'}" stroke-width="${on?1.5:2}" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></svg>`,
+ sstar:(c,s)=>`<svg width="${s||13}" height="${s||13}" viewBox="0 0 24 24" fill="${c}" stroke="${c}" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true" style="flex:none"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></svg>`,
+ bin:`<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg>`,
+ spark:`<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/></svg>`,
+ spot:`<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/></svg>`,
+ ref:`<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 10-2 6M20 4v7h-7"/></svg>`,
+ dl:`<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>`,
+ tick:`<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#001A33" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>`
+};
 
 /* ---------- board rendering (screen + host) ---------- */
 const drawn=new Set();
-function cardHTML(i,host){
- const ks=kids(i).filter(k=>!k.hidden||host);
+/* mode: 'host' = host controls page, 'big' = signed-in big screen (star + bin), false = room view */
+function cardHTML(i,mode){
+ const host=mode==='host',ks=kids(i).filter(k=>!k.hidden||host);
  const needs=[...i.needs,...ks.flatMap(k=>k.needs)];
  const isNew=!drawn.has(i.id);drawn.add(i.id);ks.forEach(k=>drawn.add(k.id));
- const n=size(i);
- let h=`<div class="card${isNew&&drawn.size>0&&booted?' new':''}${i.hidden?' hid':''}" data-id="${esc(i.id)}"${host?' draggable="true"':''} style="--c:${HZ[i.h].c}">`;
+ const n=size(i),st=starred(i);
+ let h=`<div class="card${isNew&&drawn.size>0&&booted?' new':''}${i.hidden?' hid':''}${st?' star':''}${mode==='big'?' hasic':''}" data-id="${esc(i.id)}"${host?' draggable="true"':''} style="--c:${HZ[i.h].c}">`;
+ if(mode==='big')h+=`<div class="ic"><button type="button" data-a="star" data-id="${esc(i.id)}" class="${st?'on':''}" aria-label="${st?'Unstar idea':'Star idea'}">${IC.star(st)}</button><button type="button" data-a="bin" data-id="${esc(i.id)}" aria-label="Delete idea">${IC.bin}</button></div>`;
  h+=`<div class="ghead"><div class="it">${esc(i.label||i.text)}</div>${n>1?`<span class="cnt">${n} people</span>`:''}</div>`;
  if(!i.label&&i.by)h+=`<div class="by">${who(i.by)}</div>`;
  if(i.label)h+=`<div class="mg"><span class="q">${esc(i.text)}</span> ${who(i.by)}</div>`;
  ks.forEach(k=>{h+=host?`<div class="mgline"><div class="mg"><span class="q">${esc(k.text)}</span> ${who(k.by)}</div><button data-a="unmerge" data-id="${esc(k.id)}" type="button">Split</button></div>`:`<div class="mg"><span class="q">${esc(k.text)}</span> ${who(k.by)}</div>`});
  if(needs.length)h+='<ul>'+needs.map(n=>`<li${n.by?` style="--dc:${n.by.c}"`:''}>${esc(n.text)} ${who(n.by)}</li>`).join('')+'</ul>';
  if(i.seed)h+='<div class="seed">Starter idea</div>';
- if(host){h+='<div class="ctl">'+HK.filter(k=>k!==i.h).map(k=>`<button class="mv" style="--mc:${HZ[k].c}" data-a="move" data-h="${k}" data-id="${esc(i.id)}" type="button">To ${k}</button>`).join('')
-  +(ks.length||i.label?`<button data-a="label" data-id="${esc(i.id)}" type="button">${i.label?'Rename':'Name group'}</button>`:'')+`<button data-a="merge" data-id="${esc(i.id)}" type="button">Merge</button><button data-a="hide" data-id="${esc(i.id)}" type="button">${i.hidden?'Show':'Hide'}</button></div>`}
+ if(host){h+='<div class="ctl">'+`<button data-a="star" data-id="${esc(i.id)}" type="button"${st?' style="border-color:var(--pink);color:#FF8FBF"':''}>${st?'Starred':'Star'}</button>`+HK.filter(k=>k!==i.h).map(k=>`<button class="mv" style="--mc:${HZ[k].c}" data-a="move" data-h="${k}" data-id="${esc(i.id)}" type="button">To ${k}</button>`).join('')
+  +(ks.length||i.label?`<button data-a="label" data-id="${esc(i.id)}" type="button">${i.label?'Rename':'Name group'}</button>`:'')+`<button data-a="merge" data-id="${esc(i.id)}" type="button">Merge</button><button data-a="hide" data-id="${esc(i.id)}" type="button">${i.hidden?'Show':'Hide'}</button><button data-a="bin" data-id="${esc(i.id)}" type="button">Delete</button></div>`}
  return h+'</div>';
 }
 let booted=false;
-function colsHTML(host,showHidden){
+function colsHTML(mode,showHidden){
  return HK.map(k=>{const list=roots(k,showHidden);const n=list.filter(i=>!i.hidden&&!i.seed).length;
-  return `<section class="col" data-h="${k}" style="--c:${HZ[k].c}"><div class="colh"><span class="lt" style="color:var(--c)">${HZ[k].n}</span><span class="n">${n} IDEA${n===1?'':'S'}</span></div><div class="colt">${HZ[k].t}</div><div class="cards">${list.map(i=>cardHTML(i,host)).join('')||'<div class="empty">Waiting for ideas...</div>'}</div></section>`}).join('');
+  return `<section class="col" data-h="${k}" style="--c:${HZ[k].c}"><div class="colh"><span class="lt" style="color:var(--c)">${HZ[k].n}</span><span class="n">${n} IDEA${n===1?'':'S'}</span></div><div class="colt">${HZ[k].t}</div><div class="cards">${list.map(i=>cardHTML(i,mode)).join('')||'<div class="empty">Waiting for ideas...</div>'}</div></section>`}).join('');
 }
-const ROUND={0:{k:'Live wall',h:'Your ideas, <span class="o">live</span>',s:'Thank you. Here is what you said.'},
- 1:{k:'Round 1 // Plot your course',h:'Plot your <span class="o">course</span>',s:'Pick one horizon. Post your most important idea. One per horizon.'},
- 2:{k:'Round 2 // Clear for take-off',h:'Clear for <span class="o">take-off</span>',s:'Similar ideas grouped. What needs to be true for each to gain momentum?'}};
 const pill=(el,v)=>{el.classList.toggle('off',!v);el.lastElementChild.textContent=v?'LIVE':'RECONNECTING'};
+async function passHash(p){const d=await crypto.subtle.digest('SHA-256',new TextEncoder().encode('ffldn-board:'+TOPIC+':'+String(p).trim()));return [...new Uint8Array(d)].map(b=>b.toString(16).padStart(2,'0')).join('')}
+const isAuthed=()=>!!ls.get('auth_'+TOPIC,false);
+const stamp=()=>new Date().toISOString().slice(0,10);
+const slug=()=>(S.title||'board').replace(/[^a-z0-9]+/gi,'-').replace(/^-|-$/g,'');
+function backupJSON(){return JSON.stringify({title:S.title,sub:S.sub,exported:new Date().toISOString(),top3:S.top3,diagnosis:S.dx,ideas:S.order.map(id=>S.ideas.get(id))},null,2)}
 
-/* ---------- SCREEN ---------- */
+/* ---------- Smithers: server first, rules as the fallback ---------- */
+const SRV_KEY='ffldn_smithers_server';
+const smithersServer=()=>clip(ls.get(SRV_KEY,''),200).replace(/\/+$/,'');
+const STOP=new Set('the a an and or but for with from into onto that this these those our your their its it is are be been was were will would can could should we us you they them to of in on at by as so if not no more less than then very just also make making made get getting use using new way ways all any every each per via about across over under up out own'.split(' '));
+const words=t=>new Set(String(t).toLowerCase().replace(/[^a-z0-9\s]/g,' ').split(/\s+/).filter(w=>w.length>2&&!STOP.has(w)).map(w=>w.replace(/(ing|ers|er|es|s|ed|ly)$/,'')).filter(w=>w.length>2));
+function similar(a,b){const A=words(a),B=words(b);if(!A.size||!B.size)return false;let n=0;A.forEach(w=>{if(B.has(w))n++});return n/(A.size+B.size-n)>=0.5||(n>=3&&n>=Math.min(A.size,B.size)-1)}
+function oneLine(t,n=90){t=String(t).replace(/\s+/g,' ').trim();const s=t.split(/(?<=[.!?])\s/)[0];t=s.length>=20?s:t;t=t.replace(/[.!]+$/,'');if(t.length<=n)return t;const c=t.slice(0,n);return c.slice(0,c.lastIndexOf(' ')>40?c.lastIndexOf(' '):n).replace(/[,;:\s]+$/,'')+'...'}
+const groupIds=r=>[r.id,...kids(r).map(k=>k.id)];
+/* rules: stars first, then group size, then most "we need" lines */
+function rulesTop3(){
+ const out={};
+ HK.forEach(h=>{
+  let rs=roots(h,false);const real=rs.filter(r=>!r.seed);if(real.length)rs=real;
+  const groups=[];
+  rs.forEach(r=>{const g=groups.find(g=>g.rs.some(x=>similar(x.label||x.text,r.label||r.text)));g?g.rs.push(r):groups.push({rs:[r]})});
+  groups.forEach(g=>{g.star=g.rs.some(starred);g.size=g.rs.reduce((a,r)=>a+size(r),0);g.needs=g.rs.reduce((a,r)=>a+allNeeds(r).length,0);g.at=Math.min(...g.rs.map(r=>r.at||0));
+   const lead=g.rs.find(starred)||[...g.rs].sort((a,b)=>size(b)-size(a))[0];g.lead=lead;
+   g.ids=[...g.rs.filter(starred),...g.rs.filter(r=>!starred(r))].flatMap(groupIds)});
+  groups.sort((a,b)=>(b.star-a.star)||(b.size-a.size)||(b.needs-a.needs)||(a.at-b.at));
+  out[h]=groups.slice(0,3).map(g=>({x:oneLine(g.lead.label||g.lead.text),ids:g.ids}));
+ });
+ return out;
+}
+/* turn a result into the shared event, trimmed to fit the relay */
+async function top3Event(h,src,note){
+ const N=posted();
+ const items=lim=>{const o={};HK.forEach(k=>{o[k]=(h[k]||[]).slice(0,3).map(it=>{const ids=(it.ids||[]).map(String).filter(id=>S.ideas.has(id));return {x:oneLine(it.x||it.text||'',lim.x),nm:nameLine(namesOf(ids)),s:ids.some(id=>S.ideas.get(id)?.star),ids:ids.slice(0,lim.ids)}})});return o};
+ for(const lim of [{x:90,ids:12},{x:90,ids:4},{x:80,ids:1},{x:60,ids:0}]){const e={t:'top3',src,note,n:N,h:items(lim)};if(await fits(e))return e}
+ return {t:'top3',src,note,n:N,h:items({x:40,ids:0})};
+}
+/* live view of the stored top 3: drop deleted ideas, refresh names and stars */
+function top3View(){
+ if(!S.top3)return null;const o={};
+ HK.forEach(h=>{o[h]=(S.top3.h[h]||[]).map(it=>{const ids=(it.ids||[]).filter(id=>S.ideas.has(id));const live=ids.filter(id=>alive(S.ideas.get(id)));
+  if(ids.length&&!live.length)return null;
+  const st=live.length?live.some(id=>{const i=S.ideas.get(id);return i.star||starred(root(i))}):!!it.s;
+  return {x:it.x,ids:live,star:st,nm:live.length?nameLine(namesOf(live)):(it.nm||'')}}).filter(Boolean).slice(0,3)});
+ return o;
+}
+
+/* ---------- What needs to be true ---------- */
+const CAT=[
+ {k:'F',n:'Funding',c:'#F39325',miss:'Nobody has named the money or an owner yet',re:/\b(fund|funded|funding|budget|money|invest|investment|cost|costs|spend|cash|finance|£|\$|resourc|headcount|people|team|hire|owner|own it|sponsor|time|capacity|ring[- ]?fenced|pay|business case|roi)/i},
+ {k:'A',n:'Alignment',c:'#22D3EE',miss:'Nobody has said who needs to agree yet',re:/\b(agree|align|aligned|alignment|buy[- ]?in|sign[- ]?off|signoff|approv|leader|leadership|exec|board|ceo|cfo|cto|priority|prioriti|mandate|support|legal|compliance|regulat|risk appetite|consensus|together|everyone|culture|trust|permission)/i},
+ {k:'H',n:'Handover',c:'#FF2E88',miss:'Nobody has said who takes it into the core yet',re:/\b(handover|hand over|hand it|handed|core|bau|business as usual|day to day|day-to-day|operations|ops|embed|integrat|system|systems|scale|roll ?out|rollout|adopt|process|platform|data|tech|training|train|takes? it|run it|runs it|land|landing)/i}];
+const FLAGS={1:{t:'Too many ideas, no focus',p:['Blueprint'],ph:'too many ideas pull focus'},2:{t:'Leaders not aligned',p:['Blueprint'],ph:'leaders pull in different directions'},
+ 3:{t:'Ideas die in committee',p:['Blueprint','Pulse'],ph:'ideas die in committee'},4:{t:"Organ rejection: the core won't take it in",p:['Pulse'],ph:'the core rejects them'},
+ 5:{t:'No funding or owner named',p:['Pulse'],ph:'nobody funds or owns them'},6:{t:'Untested bet, no proof yet',p:['LabX'],ph:'big bets go untested'},
+ 7:{t:'Starts well, then stalls',p:['Pulse'],ph:'they start well, then stall'},8:{t:'AI risk with no steering',p:['Control Tower.AI'],ph:'the AI moves faster than the steering'},
+ 9:{t:'Too few ideas, thin pipeline',p:['LabX'],ph:'the pipeline runs thin'},10:{t:'No clear why now',p:['Blueprint'],ph:'nobody can say why now'}};
+const PROD={'Blueprint':{c:'#22D3EE',t:'put it on the plan'},'Pulse':{c:'#FF9F1C',t:'keeps it moving'},'LabX':{c:'#A3FF12',t:'6 to 8 week sprint'},'Control Tower.AI':{c:'#FF2E88',t:'steer the AI safely'}};
+function pickNeedsItems(v){
+ const all=[];HK.forEach(h=>(v[h]||[]).forEach((it,r)=>all.push({...it,h,r})));
+ const chosen=[];const add=it=>{if(it&&chosen.length<3&&!chosen.includes(it))chosen.push(it)};
+ all.filter(i=>i.star).sort((a,b)=>(a.r-b.r)||(HK.indexOf(a.h)-HK.indexOf(b.h))).forEach(add);
+ HK.forEach(h=>{if(!chosen.some(c=>c.h===h))add(all.find(i=>i.h===h&&i.r===0))});
+ all.sort((a,b)=>a.r-b.r).forEach(add);
+ return chosen.sort((a,b)=>HK.indexOf(a.h)-HK.indexOf(b.h));
+}
+function needsOf(ids){const out=[],seen=new Set();ids.forEach(id=>{const i=S.ideas.get(id);if(!i||!alive(i))return;[i,...(i.into?[]:kids(i))].forEach(x=>x.needs.forEach(n=>{if(!seen.has(n.id)){seen.add(n.id);out.push(n)}}))});return out}
+function sortNeeds(needs){
+ const slot={};const sc=n=>CAT.map(c=>(n.text.match(new RegExp(c.re.source,'gi'))||[]).length);
+ const scored=needs.map(n=>({n,s:sc(n)}));
+ CAT.forEach((c,ci)=>{const best=scored.filter(x=>x.s[ci]>0&&x.s[ci]>=Math.max(...x.s)&&!Object.values(slot).includes(x.n)).sort((a,b)=>b.s[ci]-a.s[ci])[0];if(best)slot[c.k]=best.n});
+ return slot;
+}
+function flagsFor(card,used){
+ const s={},t=card.x+' '+card.needs.map(n=>n.text).join(' '),N=posted(),ppl=namesOf(card.ids).length,nn=card.needs.length;
+ const add=(f,v)=>s[f]=(s[f]||0)+v;
+ if(!card.slot.F)add(5,5);if(!card.slot.A)add(2,5);if(!card.slot.H)add(4,card.h==='H1'?3:5);
+ if(ppl>=4&&nn<2)add(3,4);if(/committee|sign[- ]?off|approv|governance/i.test(t))add(3,2);
+ if(card.h!=='H1')add(6,2);if(/\b(pilot|test|trial|prove|proof|experiment)/i.test(t))add(6,-3);
+ if(/\b(ai|agent|agents|agentic|automat\w*|model|models|bot|bots|llm|machine learning)\b/i.test(t))add(8,card.slot.A?3:5);
+ if(nn<=1)add(7,3);if(N>40)add(1,2);if(N<10)add(9,2);if(card.h==='H3')add(10,2);if(!nn)add(10,1);
+ return Object.entries(s).map(([f,v])=>({f:+f,v:v-(used.has(+f)?1.5:0)})).filter(x=>x.v>0).sort((a,b)=>(b.v-a.v)||(a.f-b.f)).slice(0,2).map(x=>x.f);
+}
+function needsModel(){
+ const v=top3View();if(!v)return [];
+ const used=new Set();
+ return pickNeedsItems(v).map((it,ix)=>{
+  const needs=needsOf(it.ids);const card={...it,needs,slot:sortNeeds(needs)};
+  const o=S.dx&&S.dx.cards&&S.dx.cards[ix];
+  if(o&&o.key===it.ids[0]){const byId=id=>needs.find(n=>n.id===id);['F','A','H'].forEach(k=>{if(o[k]!==undefined)card.slot[k]=o[k]?byId(o[k])||(typeof o[k]==='object'&&o[k].text?o[k]:null):null});if(Array.isArray(o.f))card.flags=o.f.filter(f=>FLAGS[f]).slice(0,2)}
+  if(!card.flags||!card.flags.length)card.flags=flagsFor(card,used);card.flags.forEach(f=>used.add(f));
+  card.prod=FLAGS[card.flags[0]]?FLAGS[card.flags[0]].p:['Blueprint'];
+  return card});
+}
+function rulesRead(cards){
+ if(!cards.length)return 'Not enough on the board yet for a read. Indicative only: a starting point for the conversation.';
+ const miss=CAT.map(c=>({c,n:cards.filter(k=>!k.slot[c.k]).length})).sort((a,b)=>b.n-a.n);
+ const cnt={};cards.forEach(k=>k.flags.forEach((f,i)=>cnt[f]=(cnt[f]||0)+(i?1:1.5)));
+ const top=Object.entries(cnt).sort((a,b)=>b[1]-a[1]).map(x=>+x[0]);
+ let lead=miss[0].n?`Strong ideas, thin ${miss[0].c.n.toLowerCase()}.`:'Strong ideas with the groundwork named.';
+ const p=top.slice(0,2).map(f=>FLAGS[f].ph);
+ const pat=p.length===2?` The likely pattern: ${p[0]}, then ${p[1]}.`:p.length?` The likely risk: ${p[0]}.`:'';
+ return lead+pat+' Indicative only: a starting point for the conversation.';
+}
+async function callServer(task,body,signal){
+ const r=await fetch(smithersServer()+'/live-board/'+task,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(body),signal});
+ if(!r.ok)throw new Error('HTTP '+r.status);return r.json();
+}
+
+/* ---------- SCREEN (big screen; host-only Smithers card when signed in) ---------- */
 function screen(){
  $('#screen').hidden=false;
- const fit=()=>{const s=Math.min(innerWidth/1280,innerHeight/720);$('#stage').style.transform=`scale(${s})`};fit();addEventListener('resize',fit);
- $('#sQr').innerHTML=qrSvg(linkFor('j',TOPIC,RAWKEY));
- onLive=v=>pill($('#sLive'),v);
- onChange=()=>{
-  $('#sTr').innerHTML=S.title?`${esc(S.title)}${S.sub?' <span class="o">//</span> <b>'+esc(S.sub)+'</b>':''}`:'';
-  const R=ROUND[S.round]||ROUND[1];$('#sKick').textContent=R.k;$('#sH').innerHTML=R.h;$('#sSub').textContent=R.s;
-  $('#sCols').innerHTML=colsHTML(false,false);
-  $('#sCount').textContent=posted();
-  document.querySelectorAll('#sCols .cards').forEach(c=>{for(let d=0;d<=3;d++){c.dataset.d=d;if(c.scrollHeight<=c.clientHeight+1)break}});
- };
- onChange();document.title=(S.title||'Live')+' · Board';
- addEventListener('keydown',e=>{if(e.key==='f'){document.documentElement.requestFullscreen?.().catch(()=>{})}});
- $('#stage').addEventListener('dblclick',()=>document.documentElement.requestFullscreen?.().catch(()=>{}));
- let tick=0;setInterval(()=>{tick++;document.querySelectorAll('#sCols .cards').forEach(c=>{const max=c.scrollHeight-c.clientHeight;if(max<=2){c.scrollTop=0;return}const cyc=tick%(max+160);c.scrollTop=cyc<60?0:Math.min(cyc-60,max)})},60);
- start().then(()=>setTimeout(()=>booted=true,800));
+ const stage=$('#stage'),ovs=$('#ovs');
+ const fit=()=>{const s=Math.min(innerWidth/1280,innerHeight/720);stage.style.transform=`scale(${s})`};fit();addEventListener('resize',fit);
+ const qr=qrSvg(linkFor('j',TOPIC,RAWKEY));document.querySelectorAll('.js-qr').forEach(e=>e.innerHTML=qr);
+ let host=isAuthed(),job=null,picking=false,pend=null;
+ onLive=v=>document.querySelectorAll('.js-live').forEach(el=>pill(el,v));
+ const STG=[{n:'Agitate',s:'Post ideas',c:'#F39325'},{n:'Innovate',s:'Pick the top 3',c:'#22D3EE'},{n:'Excite',s:'What needs to be true',c:'#FF2E88'}];
+ const ev=e=>{send(e);apply(e);draw()};
+
+ /* overlays */
+ const ov=(html,cls)=>{const d=document.createElement('div');d.className='ovl '+cls;d.innerHTML=html;ovs.appendChild(d);return d};
+ const dim=(x='')=>{const d=document.createElement('div');d.className='dim '+x;ovs.appendChild(d);return d};
+ function closeAll(){ovs.querySelectorAll('.mdim,.modal').forEach(x=>x.remove())}
+
+ function drawSpot(){
+  ovs.querySelectorAll('.spot,.spotdim').forEach(x=>x.remove());
+  const i=S.spot&&S.ideas.get(S.spot);if(!i||!alive(i))return;
+  const r=root(i);const ids=groupIds(r);const ks=kids(r).filter(k=>!k.hidden);
+  const d=dim('spotdim');
+  const o=ov(`<div style="display:flex;justify-content:space-between"><span class="lt" style="color:#7FD4E8">Spotlight</span><span class="lt" style="color:${HZ[r.h].c}">${HZ[r.h].n} · ${HZ[r.h].t}</span></div>
+   <div class="tx">${esc(r.label||r.text)}</div>
+   ${ks.length?`<div class="mg">${ks.slice(0,3).map(k=>`&ldquo;${esc(k.text)}&rdquo;`).join(' &nbsp; ')}</div>`:''}
+   <div class="nm" style="margin-top:12px">${esc(nameLine(namesOf(ids)))}</div>
+   ${host?'<div class="mb hostonly" style="margin-top:18px"><button type="button" data-x="close">Close spotlight</button></div>':''}`,'spot');
+  const t=o.querySelector('.tx');for(let fs=64;fs>30&&t.scrollHeight>t.clientHeight+2;fs-=4)t.style.fontSize=fs+'px';
+  o.querySelector('[data-x=close]')?.addEventListener('click',()=>ev({t:'spot',id:null}));
+ }
+
+ /* Smithers corner card */
+ function drawCard(){
+  const c=$('#smc');c.hidden=!host;stage.classList.toggle('isHost',host);if(!host)return;
+  const v=S.stage,run=job?`${IC.spark}Running, ${job.left}s left`:null;
+  const B=(a,label,cls='')=>`<button class="fb ${cls}" type="button" data-s="${a}">${label}</button>`;
+  let lab='Host only',bt='';
+  if(v===1)bt=B('top3',run||IC.spark+'Smithers: top 3','pri')+B('spot',IC.spot+(picking?'Pick an idea':'Spotlight'))+B('refresh',IC.ref+'Refresh')+B('delall',IC.bin+'Delete all','pk');
+  if(v===2){lab='Smithers view';bt=B('wall','Back to all ideas','wh')+B('top3',run||'Run Smithers again')+B('drive',IC.dl+'Save to Drive','or')+B('delall','Delete all','pk')}
+  if(v===3){lab='Round 2';bt=B('dx',run||'Quick diagnosis','pri')+B('back3','Back to top 3')+B('pulse','Export to Pulse')+B('drive',IC.dl+'Save to Drive','or')}
+  c.innerHTML=`<div class="hd"><div style="display:flex;align-items:center;gap:8px"><span class="sm" aria-hidden="true">S</span><span class="smn">Smithers</span></div><span class="lt" style="color:${v===1?'var(--dim)':'var(--or)'};letter-spacing:.1em">${lab}</span></div><div class="bt">${bt}</div>`;
+ }
+
+ function draw(){
+  stage.dataset.v=S.stage;
+  $('#sProg').innerHTML=STG.map((s,i)=>{const tg=host?'button':'div';return `<${tg} class="st${S.stage===i+1?' on':''}"${host?` type="button" data-stage="${i+1}" aria-label="Go to ${s.n}"`:''} style="--sc:${s.c}"><b>${s.n}</b><span>// ${s.s}</span></${tg}>`}).join('');
+  $('#sFoot').innerHTML=S.stage===1?`${S.title?esc(S.title)+' &nbsp;//&nbsp; ':''}Human-led strategy. <b>AI empowered.</b>`:esc(S.title);
+  document.querySelectorAll('.js-count').forEach(e=>e.textContent=posted());
+  const first=[...S.ideas.values()].filter(i=>!i.seed&&alive(i)&&i.by&&i.by.n).sort((a,b)=>(a.at||0)-(b.at||0))[0];
+  $('#sFirst').textContent=first?first.by.n:"Who's first?";$('#sFirst').classList.toggle('wait',!first);
+  if(S.stage===1){
+   $('#sCols').innerHTML=colsHTML(host?'big':false,false);
+   document.querySelectorAll('#sCols .cards').forEach(c=>{for(let d=0;d<=3;d++){c.dataset.d=d;if(c.scrollHeight<=c.clientHeight+1)break}});
+  }
+  if(S.stage===2){
+   const v=top3View()||{};
+   $('#t3Sub').textContent=`Condensed from ${S.top3?S.top3.n:posted()} idea${(S.top3?S.top3.n:posted())===1?'':'s'}.`;
+   $('#t3Note').textContent=S.top3&&S.top3.src==='rules'?`Sorted by rules (stars, group size, we-need lines)${S.top3.note?': '+S.top3.note:''}.`:'';
+   $('#t3Cols').innerHTML=HK.map(h=>{const l=v[h]||[];const tot=roots(h,false).filter(i=>!i.seed).length;
+    return `<section class="col" style="--c:${HZ[h].c}"><div class="colh"><span class="lt" style="color:var(--c)">${HZ[h].n}</span><span class="n">TOP ${l.length} OF ${Math.max(tot,l.length)}</span></div><div class="colt">${HZ[h].t}</div><div class="cards">${l.map((it,r)=>`<div class="t3${it.star?' star':''}"><span class="rk">${r+1}</span><div>${esc(it.x)}${it.nm?`<span class="by">${esc(it.nm)}</span>`:''}</div></div>`).join('')||'<div class="empty">No ideas here yet.</div>'}</div></section>`}).join('');
+  }
+  if(S.stage===3){
+   const cards=needsModel();
+   $('#nCards').innerHTML=cards.length?cards.map((k,ix)=>`<section class="nc" style="--c:${HZ[k.h].c}">
+    <div class="nh"><span class="num">0${ix+1}</span><span class="lt" style="color:var(--c)">${HZ[k.h].n} // ${HZ[k.h].t}</span>${k.star?`<span style="margin-left:auto;line-height:0" title="Starred">${IC.sstar('#FF2E88',18)}</span>`:''}</div>
+    <div class="tt">${esc(k.x)}</div>
+    ${CAT.map(c=>{const n=k.slot[c.k];return n?`<div class="nl" style="--tc:${c.c}"><span class="tag">${c.n}</span><span class="tx">${esc(n.text)}</span></div>`:`<div class="nl miss" style="--tc:${c.c}"><span class="tag">${c.n}</span><span class="tx">${c.miss}</span></div>`}).join('')}
+    <div class="flags">${k.flags.map(f=>`<div>${IC.sstar('#F39325')}${esc(FLAGS[f].t.replace(/\s*\(.*\)$/,''))}</div>`).join('')}</div>
+    ${host?`<div class="nstep hostonly"><span class="lt" style="color:var(--dim);font-size:9px">Next step (host only)</span>${k.prod.map(p=>`<span class="pr" style="color:${PROD[p].c}">${p}</span>`).join('<span class="pt">+</span>')}<span class="pt">${k.prod.length>1?'agree it, then keep it moving':PROD[k.prod[0]].t}</span></div>`:''}
+   </section>`).join(''):'<p class="v3empty">Run Smithers: top 3 first, then the three picks show here.</p>';
+   $('#dx').hidden=!S.dx;if(S.dx)$('#dxT').textContent=S.dx.read;
+  }
+  drawCard();drawSpot();
+  stage.classList.toggle('picking',picking);
+ }
+ onChange=draw;
+
+ /* stage jumps: host only */
+ async function goStage(n){
+  if(n===1){ev({t:'stage',s:1});if(S.round!==1)ev({t:'round',r:1});return}
+  if(n===2){if(!S.top3)return runTop3();ev({t:'stage',s:2});return}
+  if(n===3){if(!S.top3){const e=await top3Event(rulesTop3(),'rules',smithersServer()?'':'Smithers server not set up');send(e);apply(e)}ev({t:'stage',s:3});if(S.round!==2)ev({t:'round',r:2})}
+ }
+
+ /* Smithers working card with ETA */
+ function working(title,steps,eta){
+  const d=dim();const o=ov(`<div style="display:flex;align-items:center;gap:12px"><span class="sm" aria-hidden="true">S</span><span class="wt">Smithers is working</span></div>
+   <div style="display:flex;justify-content:space-between;align-items:baseline;margin-top:22px"><span class="lt" style="color:var(--or)">${title}</span><span style="font:800 14px Inter,sans-serif" class="eta"></span></div>
+   <div class="bar"><i></i></div><div class="wsteps">${steps.map(s=>`<div><i></i>${s}</div>`).join('')}</div>
+   <div style="display:flex;justify-content:space-between;align-items:center;margin-top:24px"><span style="font:500 13px Inter,sans-serif;color:#9FB2C6">New ideas keep arriving and join the next run.</span><button type="button" class="fb" data-x="cancel">Cancel</button></div>`,'work');
+  o.setAttribute('role','status');
+  const t0=Date.now(),ac=new AbortController();
+  const J={ac,left:eta,cancelled:false,tick:null,close(){clearInterval(J.tick);d.remove();o.remove();job=null;drawCard()}};
+  const upd=()=>{const el=(Date.now()-t0)/1000,f=Math.min(el/eta,.97);J.left=Math.max(1,Math.ceil(eta-el));
+   o.querySelector('.bar i').style.width=(f*100)+'%';
+   o.querySelector('.eta').textContent=el>eta?'Nearly there':J.left<=10?`About ${J.left} second${J.left===1?'':'s'} left`:`About ${Math.round(J.left/5)*5} seconds left`;
+   const k=Math.min(steps.length-1,Math.floor(f*steps.length));o.querySelectorAll('.wsteps div').forEach((s,i)=>{s.className=i<k?'d':i===k?'a':'';s.firstElementChild.innerHTML=i<k?IC.tick:''});
+   const b=$('#smc [data-s=top3],#smc [data-s=dx]');if(b)b.innerHTML=`${IC.spark}Running, ${J.left}s left`};
+  J.done=()=>{o.querySelectorAll('.wsteps div').forEach(s=>{s.className='d';s.firstElementChild.innerHTML=IC.tick});o.querySelector('.bar i').style.width='100%'};
+  o.querySelector('[data-x=cancel]').addEventListener('click',()=>{J.cancelled=true;ac.abort();J.close();toast('Smithers stopped. Nothing changed.')});
+  job=J;J.tick=setInterval(upd,250);upd();drawCard();return J;
+ }
+ const etaFor=n=>Math.max(8,Math.min(90,Math.round(6+n*0.9)));
+ async function runSmithers(task,steps,title,serverBody,rules,minRules){
+  if(job)return null;
+  const srv=smithersServer(),N=posted();
+  const J=working(title,steps,srv?etaFor(N):minRules);
+  let res=null,src='rules',note='';
+  if(srv){const to=setTimeout(()=>J.ac.abort(),Math.max(45,etaFor(N)*3)*1000);
+   try{res=await callServer(task,serverBody(),J.ac.signal);src='server'}catch(e){if(J.cancelled)return null;note='Smithers server not reachable'}clearTimeout(to)}
+  else{note='Smithers server not set up';await sleep(minRules*1000)}
+  if(J.cancelled)return null;
+  if(!res)res=rules();
+  J.done();await sleep(400);if(J.cancelled)return null;J.close();
+  return {res,src,note};
+ }
+ async function runTop3(){
+  const body=()=>({board:S.title,ideas:[...S.ideas.values()].filter(i=>alive(i)&&!i.into&&!i.hidden).map(r=>({id:r.id,h:r.h,text:r.label||r.text,star:starred(r),group:groupIds(r),people:size(r),names:namesOf(groupIds(r)),needs:allNeeds(r).map(n=>n.text),merged:kids(r).map(k=>k.text)}))});
+  const out=await runSmithers('top3',['Grouping similar ideas','Picking the top 3 per horizon','Writing the short versions','Adding the names'],'Top 3 per horizon',body,rulesTop3,3);
+  if(!out)return;
+  let h=out.res&&out.res.h?out.res.h:out.res;if(out.src==='server'&&!(h&&HK.some(k=>Array.isArray(h[k])))){h=rulesTop3();out.src='rules';out.note='Smithers server sent an unexpected answer'}
+  const e=await top3Event(h,out.src,out.note);send(e);apply(e);ev({t:'stage',s:2});
+ }
+ async function runDx(){
+  const cards=needsModel();
+  const body=()=>({board:S.title,ideas:posted(),cards:cards.map(k=>({key:k.ids[0],h:k.h,title:k.x,needs:k.needs.map(n=>({id:n.id,text:n.text}))})),flags:Object.fromEntries(Object.entries(FLAGS).map(([k,v])=>[k,v.t]))});
+  const out=await runSmithers('diagnose',['Reading the we-need lines','Sorting funding, alignment, handover','Picking two flags per idea','Writing the quick diagnosis'],'Quick diagnosis',body,()=>({read:rulesRead(cards)}),3);
+  if(!out)return;
+  const r=out.res||{};let e={t:'dx',src:out.src,read:clip(r.read||rulesRead(cards),400)};
+  if(!/Indicative only/i.test(e.read))e.read=clip(e.read.replace(/\s*$/,'')+' Indicative only: a starting point for the conversation.',400);
+  if(out.src==='server'&&Array.isArray(r.cards))e.cards=r.cards.slice(0,3).map((c,ix)=>({key:cards[ix]?.ids[0],F:c.funding??c.F,A:c.alignment??c.A,H:c.handover??c.H,f:(c.flags||c.f||[]).map(Number)}));
+  if(!(await fits(e)))delete e.cards;
+  send(e);apply(e);draw();
+ }
+
+ /* delete one, with a 5 second undo */
+ function askDelete(id){
+  const i=S.ideas.get(id);if(!i)return;const r=root(i);
+  const d=dim('mdim');const o=ov(`<div class="lt" style="color:#7FD4E8">Delete one idea</div><div class="pv">${esc(r.label||r.text)}<small>${esc(r.by?.n||'Guest')} · ${HZ[r.h].n}</small></div>
+   <div class="H" style="font-size:34px;line-height:1;margin-top:22px">Delete this <span style="color:var(--pink)">idea?</span></div>
+   <p>It disappears from the big screen and every phone. This can't be undone.</p>
+   <div class="mb"><button type="button" data-x="keep">Keep it</button><button type="button" class="del" data-x="go">Delete idea</button></div>`,'modal');
+  const close=()=>{d.remove();o.remove()};
+  o.querySelector('[data-x=keep]').addEventListener('click',close);d.addEventListener('click',close);
+  o.querySelector('[data-x=go]').addEventListener('click',()=>{close();ev({t:'del',id:r.id});undoToast(r.id)});
+  o.querySelector('[data-x=keep]').focus();
+ }
+ function undoToast(id){
+  ovs.querySelectorAll('.utoast').forEach(x=>x.remove());
+  const u=document.createElement('div');u.className='utoast';u.setAttribute('role','status');u.innerHTML='<span>Idea deleted</span><button type="button">Undo</button>';ovs.appendChild(u);
+  const t=setTimeout(()=>u.remove(),5000);
+  u.querySelector('button').addEventListener('click',()=>{clearTimeout(t);u.remove();ev({t:'undel',id});toast('Idea is back')});
+ }
+ function askDeleteAll(){
+  const n=posted();
+  const d=dim('mdim');const o=ov(`<div class="lt" style="color:#7FD4E8">Delete all</div>
+   <div class="H" style="font-size:44px;line-height:.95;margin-top:14px">Delete all <span style="color:var(--pink)">${n} idea${n===1?'':'s'}?</span></div>
+   <ul><li>A backup downloads first, so nothing is lost</li><li>The big screen and every phone clear at once</li><li>Starred ideas go too</li></ul>
+   <div class="mb"><button type="button" data-x="keep">Cancel</button><button type="button" class="del" data-x="go">Back up and delete</button></div>`,'modal');
+  const close=()=>{d.remove();o.remove()};
+  o.querySelector('[data-x=keep]').addEventListener('click',close);d.addEventListener('click',close);
+  o.querySelector('[data-x=go]').addEventListener('click',async()=>{download(`${stamp()} ${slug()} live board backup.json`,'application/json',backupJSON());await sleep(600);close();ev({t:'clear'});drawn.clear();toast('Backup saved. Board cleared.')});
+  o.querySelector('[data-x=keep]').focus();
+ }
+
+ /* Save to Drive: PNG snapshot of screen 2 or 3 */
+ async function saveDrive(){
+  const name=`${stamp()} ${slug()} ${S.stage===3?'what needs to be true':'top 3'}.png`;
+  let dir=null;
+  try{dir=await driveFolder()}catch(e){if(e&&e.name==='AbortError'){toast('Save cancelled');return}}
+  toast('Taking the snapshot...');
+  try{
+   const lib=await loadSnap();
+   stage.classList.add('snap');const tf=stage.style.transform;stage.style.transform='none';
+   let blob;try{blob=await lib.toBlob(stage,{width:1280,height:720,pixelRatio:2,cacheBust:true,filter:n=>!(n.classList&&(n.classList.contains('hostonly')||n.classList.contains('smc')||n.classList.contains('hostin')||n.classList.contains('utoast')||n.classList.contains('stoast')||n.classList.contains('pickbar')))})}
+   finally{stage.style.transform=tf;stage.classList.remove('snap')}
+   if(!blob)throw new Error('no image');
+   if(dir){const fh=await dir.getFileHandle(name,{create:true});const w=await fh.createWritable();await w.write(blob);await w.close();toast('Saved to your Drive folder: '+name)}
+   else{download(name,'image/png',blob);toast('Downloaded: '+name)}
+  }catch(e){console.warn(e);toast('Snapshot failed. Try again.')}
+ }
+
+ /* Export to Pulse (screen 3) */
+ async function exportPulse(){
+  const cards=needsModel();
+  let t=`${S.title||'Live board'}: what needs to be true\n${new Date().toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'})}. ${posted()} ideas posted.\n`;
+  cards.forEach((k,ix)=>{t+=`\n0${ix+1} ${k.x} (${HZ[k.h].n}: ${HZ[k.h].t})${k.star?' [starred]':''}\n`;CAT.forEach(c=>t+=`- ${c.n}: ${k.slot[c.k]?k.slot[c.k].text:'MISSING. '+c.miss}\n`);t+=`- Smithers flags: ${k.flags.map(f=>FLAGS[f].t).join('; ')}\n- Next step: ${k.prod.join(' + ')}\n`});
+  if(S.dx)t+=`\nQuick diagnosis (beta): ${S.dx.read}\n`;
+  const v=top3View();if(v){t+='\nTop 3 per horizon\n';HK.forEach(h=>{t+=`${HZ[h].n}: ${HZ[h].t}\n`;(v[h]||[]).forEach((it,r)=>t+=`${r+1}. ${it.x}${it.nm?' ('+it.nm+')':''}\n`)})}
+  toast(await copy(t)?'Copied. Paste into Pulse.':'Copy failed');
+ }
+
+ function setPicking(v){picking=v;ovs.querySelectorAll('.pickbar').forEach(x=>x.remove());
+  if(v){const p=document.createElement('div');p.className='pickbar';p.innerHTML='<span>Tap an idea to spotlight it</span><button type="button">Cancel</button>';ovs.appendChild(p);p.querySelector('button').addEventListener('click',()=>setPicking(false))}
+  draw()}
+
+ $('#smc').addEventListener('click',e=>{const b=e.target.closest('[data-s]');if(!b)return;const a=b.dataset.s;
+  if(job&&(a==='top3'||a==='dx'))return;
+  ({top3:runTop3,dx:runDx,spot:()=>setPicking(!picking),refresh:()=>{flush();location.reload()},delall:askDeleteAll,wall:()=>goStage(1),back3:()=>goStage(2),drive:saveDrive,pulse:exportPulse})[a]?.()});
+ $('#sProg').addEventListener('click',e=>{const b=e.target.closest('[data-stage]');if(b&&host&&!job)goStage(+b.dataset.stage)});
+ $('#sCols').addEventListener('click',e=>{if(!host)return;
+  const b=e.target.closest('button[data-a]');
+  if(b){const id=b.dataset.id;if(b.dataset.a==='star'){const i=S.ideas.get(id);if(starred(i)){[i,...kids(i)].forEach(k=>k.star&&ev({t:'star',id:k.id,v:false}))}else ev({t:'star',id,v:true})}
+   if(b.dataset.a==='bin')askDelete(id);return}
+  const c=e.target.closest('.card');if(picking&&c){setPicking(false);ev({t:'spot',id:c.dataset.id})}});
+
+ /* host sign in */
+ function login(){
+  if(host)return;
+  const o=document.createElement('div');o.className='login';
+  o.innerHTML=`<div style="position:absolute;left:72px;top:48px;display:flex;align-items:center;gap:10px"><span class="F"></span><span class="fw">Future Factory</span></div>
+   <form><div class="kick">FFLDN Facilitator</div><h1 class="H">Host <span class="o">sign in</span></h1>
+   <p style="margin:12px 0 22px;font:500 15px/1.45 Inter,sans-serif;color:var(--mute)">Unlocks Smithers, starring and delete on this screen. Phones join by QR with no sign in.</p>
+   <label class="lt" for="lgP">Passcode</label><input id="lgP" type="password" autocomplete="current-password" placeholder="Your host passcode">
+   <div class="err" id="lgE" role="alert"></div>
+   <button class="pri" type="submit" style="width:100%;margin-top:8px;min-height:48px">Sign in</button>
+   <div class="lk"><button type="button" class="lnk" data-x="skip">Skip: view big screen only</button><span style="color:var(--dim)">Passcode is in your host link</span></div></form>
+   <div class="sfoot">Human-led strategy. <b>AI empowered.</b></div>`;
+  stage.appendChild(o);o.querySelector('#lgP').focus();
+  o.querySelector('[data-x=skip]').addEventListener('click',()=>o.remove());
+  o.querySelector('form').addEventListener('submit',async e=>{e.preventDefault();const p=o.querySelector('#lgP').value;
+   if(!S.ph){$('#lgE').textContent='This board has no passcode. Open your host link on this device to sign in.';return}
+   if(p&&await passHash(p)===S.ph){ls.set('auth_'+TOPIC,true);host=true;o.remove();draw();toast('Signed in. Smithers is ready.')}
+   else $('#lgE').textContent='That passcode does not match. Try again.'});
+ }
+ $('#hostIn').addEventListener('click',login);
+ addEventListener('storage',e=>{if(e.key==='auth_'+TOPIC){host=isAuthed();draw()}});
+ onClear=()=>{drawn.clear()};
+
+ draw();document.title=(S.title||'Live')+' · Board';
+ addEventListener('keydown',e=>{if(e.target.closest&&e.target.closest('input,textarea'))return;
+  if(e.key==='f')document.documentElement.requestFullscreen?.().catch(()=>{});
+  if(e.key==='h'&&!host)login();
+  if(e.key==='Escape'){if(picking)setPicking(false);else closeAll()}});
+ stage.addEventListener('dblclick',e=>{if(e.target.closest('button,aside,.ovl,.login,input'))return;document.documentElement.requestFullscreen?.().catch(()=>{})});
+ let tick=0;setInterval(()=>{if(S.stage!==1)return;tick++;document.querySelectorAll('#sCols .cards').forEach(c=>{const max=c.scrollHeight-c.clientHeight;if(max<=2){c.scrollTop=0;return}const cyc=tick%(max+160);c.scrollTop=cyc<60?0:Math.min(cyc-60,max)})},60);
+ start().then(()=>{draw();setTimeout(()=>booted=true,800)});
 }
 
+/* html-to-image, loaded only when a snapshot is taken */
+function loadSnap(){if(window.htmlToImage)return Promise.resolve(window.htmlToImage);return loadSnap.p||(loadSnap.p=new Promise((ok,no)=>{const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/html-to-image@1.11.11/dist/html-to-image.js';s.onload=()=>ok(window.htmlToImage);s.onerror=()=>{loadSnap.p=null;no(new Error('snapshot tool did not load'))};document.head.appendChild(s)}))}
+/* remember the laptop's synced FFLDN Drive folder (Chrome / Edge); other browsers download instead */
+const idb={open(){return new Promise((ok,no)=>{const r=indexedDB.open('ffldn-board',1);r.onupgradeneeded=()=>r.result.createObjectStore('kv');r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)})},
+ async get(k){const d=await this.open();return new Promise(ok=>{const q=d.transaction('kv').objectStore('kv').get(k);q.onsuccess=()=>ok(q.result);q.onerror=()=>ok(null)})},
+ async set(k,v){const d=await this.open();return new Promise(ok=>{const t=d.transaction('kv','readwrite');t.objectStore('kv').put(v,k);t.oncomplete=()=>ok();t.onerror=()=>ok()})}};
+async function driveFolder(){
+ if(!window.showDirectoryPicker)return null;
+ let h=null;try{h=await idb.get('drive')}catch(e){}
+ if(h){try{if(await h.queryPermission({mode:'readwrite'})==='granted'||await h.requestPermission({mode:'readwrite'})==='granted')return h}catch(e){}}
+ h=await window.showDirectoryPicker({id:'ffldn-drive',mode:'readwrite'});
+ try{await idb.set('drive',h)}catch(e){}
+ return h;
+}
 /* ---------- PHONE ---------- */
 function phone(){
  $('#phone').hidden=false;
@@ -2690,6 +3190,7 @@ function phone(){
  const dot=()=>{const p=S.people.get(me.u);$('#myDot').style.background=p?p.c:'#8FA3BF'};
  $('#myN').addEventListener('input',()=>{ls.set('n_'+TOPIC,$('#myN').value);ok();nok()});
  const mine=ls.get('m_'+TOPIC,[]);const doneH=new Set(ls.get('mh_'+TOPIC,[]));
+ onClear=()=>{mine.length=0;ls.set('m_'+TOPIC,mine);doneH.clear();ls.set('mh_'+TOPIC,[]);outbox=outbox.filter(e=>e.t!=='idea'&&e.t!=='need');ls.set('o_'+TOPIC,outbox);sel=null;setTimeout(()=>{showMine();tick()},0)};
  const tick=()=>document.querySelectorAll('.hzb').forEach(b=>{const k=b.querySelector('.k');k.innerHTML=HZ[b.dataset.h].n+(doneH.has(b.dataset.h)?'<em>Posted</em>':'')});
  $('#hzBtns').innerHTML=HK.map(k=>`<button class="hzb" type="button" data-h="${k}" style="--c:${HZ[k].c}"><span class="k">${HZ[k].n}</span><span class="v">${HZ[k].t}</span></button>`).join('');
  tick();
@@ -2733,7 +3234,12 @@ function phone(){
 function host(){
  $('#host').hidden=false;
  let showHidden=false,mergeFrom=null,drag=null;
+ ls.set('auth_'+TOPIC,true); /* the host link signs this device in for the big screen */
  $('#hScr').href=linkFor('s',TOPIC,RAWKEY,S.title,S.sub);
+ $('#hPass').textContent=HOSTPASS?'Host passcode: '+HOSTPASS:'';
+ $('#hSrv').value=smithersServer();
+ $('#hSrvSave').addEventListener('click',()=>{const v=clip($('#hSrv').value,200);if(v&&!/^https?:\/\//i.test(v)){msg('Server address must start with https://');return}ls.set(SRV_KEY,v);msg(v?'Smithers server saved on this device':'Smithers server cleared: rules will be used')});
+ $('#hOut').addEventListener('click',()=>{try{localStorage.removeItem('auth_'+TOPIC)}catch(e){}msg('Signed out. Opening the host link again signs back in.')});
  const J=linkFor('j',TOPIC,RAWKEY);
  const msg=t=>{$('#hMsg').textContent=t;clearTimeout(msg.t);msg.t=setTimeout(()=>$('#hMsg').textContent='',4000)};
  onLive=v=>pill($('#hLive'),v);
@@ -2742,7 +3248,7 @@ function host(){
   $('#hSes').textContent=[S.title,S.sub].filter(Boolean).join(' // ');
   document.querySelectorAll('[data-r]').forEach(b=>b.classList.toggle('on',+b.dataset.r===S.round));
   $('#hCount').textContent=posted();
-  $('#hCols').innerHTML=colsHTML(true,showHidden);
+  $('#hCols').innerHTML=colsHTML('host',showHidden);
   $('#mBan').hidden=!mergeFrom;
   if(mergeFrom)document.querySelectorAll('#hCols .card').forEach(c=>{if(c.dataset.id!==mergeFrom)c.classList.add('pickme')});
  };
@@ -2759,6 +3265,8 @@ function host(){
   const id=b.dataset.id,a=b.dataset.a;
   if(a==='move'){const ev={t:'move',id,h:b.dataset.h};send(ev);apply(ev);draw()}
   if(a==='hide'){const i=S.ideas.get(id);const ev={t:'hide',id,v:!i.hidden};send(ev);apply(ev);draw()}
+  if(a==='star'){const i=S.ideas.get(id);const l=starred(i)?[i,...kids(i)].filter(k=>k.star).map(k=>({t:'star',id:k.id,v:false})):[{t:'star',id,v:true}];l.forEach(ev=>{send(ev);apply(ev)});draw()}
+  if(a==='bin'){const i=S.ideas.get(id);if(!confirm('Delete this idea? This can\'t be undone.\n\n'+(i.label||i.text)))return;const ev={t:'del',id};send(ev);apply(ev);draw();msg('Idea deleted.');}
   if(a==='merge'){mergeFrom=id;draw()}
   if(a==='label'){const i=S.ideas.get(id);const t=prompt('Group header (everyone\'s wording stays underneath). Leave blank to remove.',i.label||'');if(t===null)return;const ev={t:'label',id,text:t};send(ev);apply(ev);draw()}
   if(a==='unmerge'){const ev={t:'merge',id,into:null};send(ev);apply(ev);draw()}
@@ -2770,10 +3278,8 @@ function host(){
   const col=e.target.closest('.col');if(col&&S.ideas.get(d)?.h!==col.dataset.h){const ev={t:'move',id:d,h:col.dataset.h};send(ev);apply(ev);draw()}});
  $('#hCols').addEventListener('dragend',()=>{drag=null;document.querySelectorAll('.drop').forEach(x=>x.classList.remove('drop'))});
  /* exports */
- const all=()=>S.order.map(id=>S.ideas.get(id));
- const stamp=()=>new Date().toISOString().slice(0,10);
- const slug=()=>(S.title||'board').replace(/[^a-z0-9]+/gi,'-').replace(/^-|-$/g,'');
- const status=i=>(i.into?'Merged into: '+(root(i).text):(i.hidden?'Hidden':'On wall'))+(i.seed?' (starter)':'');
+ const all=()=>S.order.map(id=>S.ideas.get(id)).filter(alive);
+ const status=i=>(i.into?'Merged into: '+(root(i).text):(i.hidden?'Hidden':'On wall'))+(i.star?' (starred)':'')+(i.seed?' (starter)':'');
  $('#xCsv').addEventListener('click',()=>{
   const q=v=>'"'+String(v??'').replace(/"/g,'""')+'"';
   const rows=[['Horizon','Horizon name','Group','Idea (their words)','Posted by','What needs to be true','Status','Posted (UK time)']];
@@ -2781,10 +3287,10 @@ function host(){
   download(`${stamp()} ${slug()} live board.csv`,'text/csv;charset=utf-8','﻿'+rows.map(r=>r.map(q).join(',')).join('\r\n'));msg('CSV downloaded. Opens in Sheets or Excel.')});
  $('#xMd').addEventListener('click',async()=>{
   let t=`${S.title||'Live board'}${S.sub?': '+S.sub:''}\nLive ideas board, ${new Date().toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'})}. ${posted()} ideas posted.\n`;
-  HK.forEach(k=>{const r=roots(k,false);t+=`\n## ${HZ[k].n}: ${HZ[k].t} (${r.length})\n`;r.forEach(i=>{const g=size(i);t+=`- ${i.label||i.text}${g>1?` (${g} people)`:''}\n`;if(i.label)t+=`  - "${i.text}"\n`;kids(i).filter(x=>!x.hidden).forEach(x=>t+=`  - "${x.text}"\n`);[...i.needs,...kids(i).flatMap(x=>x.needs)].forEach(n=>t+=`  - Needs to be true: ${n.text}\n`)})});
+  HK.forEach(k=>{const r=roots(k,false);t+=`\n## ${HZ[k].n}: ${HZ[k].t} (${r.length})\n`;r.forEach(i=>{const g=size(i);t+=`- ${starred(i)?'[starred] ':''}${i.label||i.text}${g>1?` (${g} people)`:''}\n`;if(i.label)t+=`  - "${i.text}"\n`;kids(i).filter(x=>!x.hidden).forEach(x=>t+=`  - "${x.text}"\n`);[...i.needs,...kids(i).flatMap(x=>x.needs)].forEach(n=>t+=`  - Needs to be true: ${n.text}\n`)})});
   const hid=all().filter(i=>i.hidden&&!i.into);if(hid.length){t+=`\n## Parked (${hid.length})\n`;hid.forEach(i=>t+=`- ${i.text}\n`)}
   msg(await copy(t)?'Copied. Paste into Pulse.':'Copy failed')});
- $('#xJson').addEventListener('click',()=>download(`${stamp()} ${slug()} live board.json`,'application/json',JSON.stringify({title:S.title,sub:S.sub,exported:new Date().toISOString(),ideas:all()},null,2)));
+ $('#xJson').addEventListener('click',()=>download(`${stamp()} ${slug()} live board.json`,'application/json',backupJSON()));
  $('#xQr').addEventListener('click',()=>download(`${slug()} join QR.svg`,'image/svg+xml',qrSvg(J)));
  draw();start().then(()=>setTimeout(()=>booted=true,800));
 }
@@ -2793,31 +3299,34 @@ function host(){
 function setup(){
  $('#setup').hidden=false;
  const rec=ls.get('boards',[]);
- const showRec=()=>{$('#recent').hidden=!rec.length;$('#recentL').innerHTML=rec.slice(-6).reverse().map(r=>`<div class="panel link"><div><div class="lt" style="color:var(--or)">${esc(r.title)} · ${esc(r.made)}</div></div><div class="tools"><a class="btn" target="_blank" rel="noopener" href="${esc(linkFor('h',r.t,r.k,r.title,r.sub))}">Host</a><a class="btn" target="_blank" rel="noopener" href="${esc(linkFor('s',r.t,r.k,r.title,r.sub))}">Screen</a></div></div>`).join('')};showRec();
+ const showRec=()=>{$('#recent').hidden=!rec.length;$('#recentL').innerHTML=rec.slice(-6).reverse().map(r=>`<div class="panel link"><div><div class="lt" style="color:var(--or)">${esc(r.title)} · ${esc(r.made)}</div></div><div class="tools"><a class="btn" target="_blank" rel="noopener" href="${esc(linkFor('h',r.t,r.k,r.title,r.sub,r.p))}">Host</a><a class="btn" target="_blank" rel="noopener" href="${esc(linkFor('s',r.t,r.k,r.title,r.sub))}">Screen</a></div></div>`).join('')};showRec();
  let cur=null;
+ $('#fp').value=rand(4)+'-'+rand(4);$('#fv').value=smithersServer();
  $('#newf').addEventListener('submit',async e=>{e.preventDefault();
   const btn=e.submitter||$('#newf button');btn.disabled=true;btn.textContent='Creating...';
   TOPIC='ffldn-'+rand(14);const k=b64u.enc(crypto.getRandomValues(new Uint8Array(16)));await useKey(k);
-  const title=clip($('#ft').value,60),sub=clip($('#fs').value,60);
-  send({t:'cfg',title,sub});send({t:'round',r:1});
+  const title=clip($('#ft').value,60),sub=clip($('#fs').value,60),pw=clip($('#fp').value,40);
+  const srv=clip($('#fv').value,200);if(srv&&/^https?:\/\//i.test(srv))ls.set(SRV_KEY,srv);
+  send({t:'cfg',title,sub,ph:await passHash(pw)});send({t:'round',r:1});send({t:'stage',s:1});
   HK.forEach((h,n)=>{const text=clip($('#fs'+(n+1)).value,140);if(text.length>1)send({t:'idea',id:rand(10),h,text,seed:true})});
-  cur={J:linkFor('j',TOPIC,k),S:linkFor('s',TOPIC,k,title,sub),H:linkFor('h',TOPIC,k,title,sub),title};
+  cur={J:linkFor('j',TOPIC,k),S:linkFor('s',TOPIC,k,title,sub),H:linkFor('h',TOPIC,k,title,sub,pw),title,pw};$('#mPass').textContent=pw;
   [['S','lS','oS'],['H','lH','oH'],['J','lJ','oJ']].forEach(([x,l,o])=>{$('#'+l).textContent=cur[x];$('#'+o).href=cur[x]});
   $('#qrS').innerHTML=qrSvg(cur.J);$('#made').hidden=false;
-  rec.push({t:TOPIC,k,title,sub,made:new Date().toLocaleDateString('en-GB')});ls.set('boards',rec);showRec();
+  rec.push({t:TOPIC,k,title,sub,p:pw,made:new Date().toLocaleDateString('en-GB')});ls.set('boards',rec);showRec();
   btn.disabled=false;btn.textContent='Create another board';
   $('#made').scrollIntoView({behavior:'smooth'});
  });
- $('#cpAll').addEventListener('click',async()=>{if(cur)toast(await copy(`${cur.title} live board\nBig screen: ${cur.S}\nHost: ${cur.H}\nPhone join: ${cur.J}`)?'Links copied':'Copy failed')});
+ $('#cpAll').addEventListener('click',async()=>{if(cur)toast(await copy(`${cur.title} live board\nBig screen: ${cur.S}\nHost (signs in): ${cur.H}\nHost passcode: ${cur.pw}\nPhone join: ${cur.J}`)?'Links copied':'Copy failed')});
  $('#dlQ').addEventListener('click',()=>cur&&download('join QR.svg','image/svg+xml',qrSvg(cur.J)));
 }
 
 /* ---------- route ---------- */
+let HOSTPASS='';
 (async()=>{
  const m=/^#([jsh])\.([a-z0-9-]{8,64})\.([A-Za-z0-9_-]{20,})(?:\.([A-Za-z0-9_-]{2,400}))?$/.exec(location.hash);
  if(!m){setup();return}
  TOPIC=m[2];await useKey(m[3]);
- if(m[4])try{const [t,u]=JSON.parse(new TextDecoder().decode(b64u.dec(m[4])));apply({t:'cfg',title:t,sub:u})}catch(e){}
+ if(m[4])try{const [t,u,p]=JSON.parse(new TextDecoder().decode(b64u.dec(m[4])));apply({t:'cfg',title:t,sub:u});if(m[1]==='h'&&p)HOSTPASS=clip(p,40)}catch(e){}
  ({j:phone,s:screen,h:host})[m[1]]();
 })();
 addEventListener('hashchange',()=>location.reload());
