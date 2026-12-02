@@ -461,6 +461,7 @@ label{display:block;margin:0 0 6px}
   <div class="pprog" id="r2P"><span class="lt" style="color:#7FD4E8">You've helped</span><div class="bar"><i id="r2Bar"></i></div><b id="r2N">0 of 3</b></div>
   <div id="xPhone"></div>
  </section>
+ <section id="pClosed" hidden style="margin-top:28px"><h1 class="H">Board <span class="o">closed</span></h1><p class="lead" style="margin:10px 0 0">Thanks for taking part. Posting has finished and your ideas are safe on the board.</p></section>
  <p class="status" id="pStat">Connecting...</p>
  <div class="beta pbeta"><i></i><span class="F bF"></span><span class="bw">LIVEBOARDS</span><span class="bp">BETA</span><i></i></div>
 </main>
@@ -474,7 +475,7 @@ label{display:block;margin:0 0 6px}
   <div class="panel" style="padding:8px 14px;text-align:center"><div class="count" id="hCount" style="font-size:34px">0</div><div class="lt" style="font-size:9px">Ideas</div></div>
  </div>
  <div class="tools panel" style="margin-bottom:12px">
-  <span class="lab">Round</span><button data-r="1" type="button">1 · Plot your course</button><button data-r="2" type="button">2 · Clear for take-off</button><button data-r="0" type="button">Pause</button>
+  <span class="lab">Round</span><button data-r="1" type="button">1 · Plot your course</button><button data-r="2" type="button">2 · Clear for take-off</button><button data-r="0" type="button">Pause</button><button id="hClose" type="button">Close board</button>
   <span style="flex:1"></span>
   <a class="btn" id="hScr" target="_blank" rel="noopener">Open big screen (signed in)</a>
   <button id="hCp" type="button">Copy phone link</button>
@@ -2840,7 +2841,7 @@ async function unseal(s){if(typeof s!=='string'||!s.startsWith('f1.'))return nul
 
 
 /* ---------- state ---------- */
-const S={title:'',sub:'',ph:'',round:1,stage:1,sorted:false,sort:null,ideas:new Map(),order:[],people:new Map(),top3:null,dx:null,spot:null,clearAt:0};
+const S={title:'',sub:'',ph:'',round:1,stage:1,sorted:false,sort:null,ideas:new Map(),order:[],people:new Map(),top3:null,dx:null,spot:null,clearAt:0,closed:false};
 const PAL=['#38BDF8','#A78BFA','#FACC15','#2DD4BF','#F472B6','#60A5FA','#FB923C','#E879F9','#A3E635','#F87171','#C4B5FD','#67E8F9','#FDE68A','#FDA4AF','#5EEAD4','#BEF264'];
 function person(by){if(!by||typeof by.u!=='string')return null;const u=by.u.slice(0,24);let p=S.people.get(u);if(!p){p={u,n:'',c:PAL[S.people.size%PAL.length]};S.people.set(u,p)}const n=clip(by.n,24);if(n)p.n=n;return p}
 const who=p=>p?`<span class="who"><i style="background:${p.c}"></i>${esc(p.n||'Guest')}</span>`:'';
@@ -2851,6 +2852,7 @@ let onClear=()=>{};
 function apply(e,at){
  const I=id=>S.ideas.get(String(id));
  if(S.clearAt&&at&&at<S.clearAt&&e.t!=='cfg'&&e.t!=='clear')return; /* cleared marker: older messages never come back */
+ if(S.closed&&(e.t==='idea'||e.t==='need'))return; /* closed board: nothing new from phones */
  switch(e.t){
   case 'cfg':S.title=clip(e.title,60);S.sub=clip(e.sub,60);if(typeof e.ph==='string'&&/^[0-9a-f]{64}$/.test(e.ph))S.ph=e.ph;break;
   case 'round':if([0,1,2].includes(e.r))S.round=e.r;break;
@@ -2868,6 +2870,7 @@ function apply(e,at){
   case 'dx':S.dx={read:clip(e.read,400),src:e.src==='server'?'server':'rules',cards:Array.isArray(e.cards)?e.cards.slice(0,3):null,at};break;
   case 'spot':S.spot=e.id?String(e.id):null;break;
   case 'sorted':S.sorted=!!e.v;break;
+  case 'closed':S.closed=!!e.v;break;
   case 'sort':S.sort={src:e.src==='server'?'server':'rules',cards:Array.isArray(e.cards)?e.cards.slice(0,3):null,at};break;
   case 'clear':S.ideas.clear();S.order=[];S.top3=null;S.dx=null;S.spot=null;S.stage=1;S.round=1;S.sorted=false;S.sort=null;S.clearAt=Math.max(S.clearAt,at||0);if(TOPIC)ls.set('clr_'+TOPIC,S.clearAt);onClear(e,at);break;
  }
@@ -3468,7 +3471,7 @@ function phone(){
    return `<button type="button" class="hc fold${d?' done':''}" data-h="${k}" style="--c:${c}"><span class="fx"><span class="lt">${HZ[k].n} // ${HZ[k].t}</span><span class="fs">${d?esc(myH[k]):esc(P.t+': '+P.p)}</span></span>${d?`<svg width="20" height="20" viewBox="0 0 24 24" aria-label="Posted"><circle cx="12" cy="12" r="10" fill="#22C55E"/><path d="M7 12l3.5 3.5L17 9" stroke="#001A33" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>`:'<span class="nx">Next</span>'}</button>`}).join('')
    +(hz?'':'<p class="lead" style="margin:4px 0 12px;color:#86EFAC;font-weight:700">All three posted. Tap a horizon to add another idea.</p>');
   const t=$('#iT');if(t){t.value=keep;const ok=()=>{$('#iN').textContent=t.value.length+' / 140'};t.addEventListener('input',ok);ok();
-   $('#iGo').addEventListener('click',()=>{if(needName())return;const text=clip(t.value,140);if(text.length<2){t.focus();return}
+   $('#iGo').addEventListener('click',()=>{if(S.closed){drawAll();return}if(needName())return;const text=clip(t.value,140);if(text.length<2){t.focus();return}
     send({t:'idea',id:rand(10),h:hz,text,by:{u:me.u,n:myName()}});myH[hz]=text;ls.set('mh2_'+TOPIC,myH);t.value='';drawR1.reopen=false;
     const next=HK.find(k=>!myH[k]);ptoast('Posted','On the big screen now, with your name.',next?'Next: '+HZ[next].t:'All 3 done');hz=null;drawR1()})}
   const ideas=[...S.ideas.values()].filter(i=>alive(i)&&!i.seed&&!i.hidden&&!i.into&&i.by?.u!==me.u).sort((a,b)=>(b.at||0)-(a.at||0));
@@ -3500,14 +3503,16 @@ function phone(){
    const lines=needsOf(it.ids),ns=lines.filter(n=>n.k!=='b').length,nb=lines.length-ns,done=m.s&&m.b;
    return `<button type="button" class="xf${done?' done':''}" data-x="${esc(it.key)}" style="--c:${c}"><span class="num">0${ix+1}</span><span class="fx"><span class="ft">${esc(it.x)}</span><span class="fs">${done?'Done: you added both':`${ns} stopper${ns===1?'':'s'} · ${nb} booster${nb===1?'':'s'} · your turn`}</span></span>${done?'<svg width="20" height="20" viewBox="0 0 24 24" aria-label="Done"><circle cx="12" cy="12" r="10" fill="#22C55E"/><path d="M7 12l3.5 3.5L17 9" stroke="#001A33" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>':'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#C6CBDE" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>'}</button>`}).join('');
   if($('#xS')){$('#xS').value=keep.s;$('#xB').value=keep.b;
-   $('#xGo').addEventListener('click',()=>{if(needName())return;const s=clip($('#xS').value,140),b=clip($('#xB').value,140);if(s.length<2&&b.length<2){$('#xS').focus();return}
+   $('#xGo').addEventListener('click',()=>{if(S.closed){drawAll();return}if(needName())return;const s=clip($('#xS').value,140),b=clip($('#xB').value,140);if(s.length<2&&b.length<2){$('#xS').focus();return}
     if(s.length>1)send({t:'need',id:rand(10),idea:openX,k:'s',text:s,by:{u:me.u,n:myName()}});
     if(b.length>1)send({t:'need',id:rand(10),idea:openX,k:'b',text:b,by:{u:me.u,n:myName()}});
     $('#xS').value='';$('#xB').value='';{const fw=forwardItems(),ix=fw.findIndex(x=>x.key===openX),nx=fw.slice(ix+1).concat(fw.slice(0,ix)).find(x=>{const q=mineOn(x.key);return !(q.s&&q.b)});ptoast('Posted','On the big screen now, with your name.',nx?'Next: 0'+(fw.indexOf(nx)+1):'')}
     setTimeout(()=>{const m=mineOn(openX);if(m.s&&m.b){const nx=forwardItems().find(x=>{const q=mineOn(x.key);return !(q.s&&q.b)});if(nx)openX=nx.key}drawR2()},400)})}
  }
  $('#xPhone').addEventListener('click',e=>{const f=e.target.closest('.xf');if(f){openX=f.dataset.x;drawR2();return}const a=e.target.closest('[data-all]');if(a){const k=a.dataset.all;seeAll.has(k)?seeAll.delete(k):seeAll.add(k);drawR2()}});
- function drawAll(){drawMe();if(tab===1&&!typing())drawR1();if(tab===2&&!typing())drawR2()}
+ function drawAll(){const c=S.closed;$('#pClosed').hidden=!c;$('#phone .seg').hidden=c;
+  if(c){['#r1','#r2','#meBox','#meLine'].forEach(x=>$(x).hidden=true);return}
+  drawMe();if(tab===1&&!typing())drawR1();if(tab===2&&!typing())drawR2()}
  const setTab=t=>{tab=t;$('#t1').classList.toggle('on',t===1);$('#t2').classList.toggle('on',t===2);$('#r1').hidden=t!==1;$('#r2').hidden=t!==2;drawAll()};
  $('#t1').addEventListener('click',()=>setTab(1));$('#t2').addEventListener('click',()=>setTab(2));
  document.addEventListener('focusout',()=>setTimeout(()=>{if(!typing())drawAll()},300));
@@ -3535,6 +3540,7 @@ function host(){
  const draw=()=>{
   $('#hSes').textContent=[S.title,S.sub].filter(Boolean).join(' // ');
   document.querySelectorAll('[data-r]').forEach(b=>b.classList.toggle('on',+b.dataset.r===S.round));
+  $('#hClose').textContent=S.closed?'Board closed · Reopen':'Close board';$('#hClose').classList.toggle('on',S.closed);
   $('#hCount').textContent=posted();
   $('#clrN').textContent=`${posted()} ideas · ${lineCount()} lines · ${peopleCount()} people`;
   $('#hCols').innerHTML=colsHTML('host',showHidden);
@@ -3581,6 +3587,9 @@ function host(){
   const H={};HK.forEach(k=>H[k]=(S.top3.h[k]||[]).map(it=>({...it,ids:[...(it.ids||[])]})));H[h].forEach((it,k)=>it.f=k===i);const ev=await top3Event(H,S.top3.src,S.top3.note);ev.n=S.top3.n;hev(ev);smMsg(HZ[h].n+' pick updated on the big screen')});
  onChange=draw;
  document.querySelectorAll('[data-r]').forEach(b=>b.addEventListener('click',()=>{send({t:'round',r:+b.dataset.r});S.round=+b.dataset.r;draw()}));
+ $('#hClose').addEventListener('click',()=>{const v=!S.closed;
+  if(v&&!confirm('Close the board?\n\nPhones show "Board closed" and can\'t post. Ideas stay on the big screen. You can reopen any time.'))return;
+  const ev={t:'closed',v};send(ev);apply(ev);draw();msg(v?'Board closed. Phones can\'t post.':'Board reopened. Phones can post again.')});
  $('#hShow').addEventListener('click',()=>{showHidden=!showHidden;$('#hShow').classList.toggle('on',showHidden);draw()});
  $('#hCp').addEventListener('click',async()=>msg(await copy(J)?'Phone link copied':'Copy failed'));
  $('#mX').addEventListener('click',()=>{mergeFrom=null;draw()});
