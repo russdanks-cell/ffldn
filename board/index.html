@@ -126,7 +126,7 @@ label{display:block;margin:0 0 6px}
 .flags{margin-top:auto;display:grid;gap:5px}.flags div{display:flex;align-items:center;gap:8px;font:500 13px Inter,sans-serif;color:#E6ECF5}
 .nstep{display:flex;align-items:center;gap:8px;white-space:nowrap;border-top:1px solid rgba(255,255,255,.12);padding-top:8px}
 .nstep .pr{font:700 13px Archivo,sans-serif;font-stretch:62%;text-transform:uppercase;letter-spacing:.06em}.nstep .pt{font:600 11px Inter,sans-serif;color:#9FB2C6}
-.dx{position:absolute;left:72px;bottom:22px;width:770px;padding:12px 16px;border-radius:14px;background:rgba(243,147,37,.12);border:1px solid rgba(243,147,37,.6);font:600 14px/1.4 Inter,sans-serif}
+.dx{position:absolute;left:72px;bottom:32px;width:770px;padding:12px 16px;border-radius:14px;background:rgba(243,147,37,.12);border:1px solid rgba(243,147,37,.6);font:600 14px/1.4 Inter,sans-serif}
 .dx .lt{color:var(--or);display:flex;align-items:center;gap:8px;margin-bottom:5px;font-weight:700}
 .stage[data-v="3"] .sfoot{display:none}
 .v3empty{margin-top:40px;color:var(--mute);font:500 18px Inter,sans-serif}
@@ -144,9 +144,13 @@ label{display:block;margin:0 0 6px}
 .hostin{position:absolute;right:8px;bottom:6px;min-height:0;padding:4px 10px;font-size:10px;letter-spacing:.14em;text-transform:uppercase;opacity:.18;border-color:transparent;background:transparent;z-index:4}
 .hostin:hover,.hostin:focus-visible{opacity:1}
 .isHost .hostin{display:none}
-.beta{font:600 9px Inter,sans-serif;letter-spacing:.22em;text-transform:uppercase;color:#9FB2C6;opacity:.75;text-align:center}
-.stage .beta{position:absolute;left:0;right:0;bottom:3px;z-index:1}
-.pbeta{display:block;margin:18px 0 0;font-size:10px;letter-spacing:.2em}
+.beta{display:flex;align-items:center;justify-content:center;gap:10px;white-space:nowrap;color:#8FA3BF;font:600 9px Inter,sans-serif;letter-spacing:.24em;text-transform:uppercase}
+.beta i{width:44px;height:1px;background:linear-gradient(90deg,transparent,rgba(143,163,191,.65))}.beta i:last-child{background:linear-gradient(90deg,rgba(143,163,191,.65),transparent)}
+.beta .bd{width:5px;height:5px;border-radius:50%;background:var(--or);box-shadow:0 0 6px var(--or)}
+.beta .bw{font:900 13px Archivo,sans-serif;font-stretch:62%;letter-spacing:.22em;color:#C6CBDE}
+.beta .bp{font:800 8px Inter,sans-serif;letter-spacing:.22em;padding:2px 7px;border-radius:999px;border:1px solid rgba(143,163,191,.45);background:rgba(143,163,191,.08)}
+.stage .beta{position:absolute;left:50%;bottom:8px;transform:translateX(-50%);z-index:3}
+.pbeta{margin:22px 0 0;gap:7px;letter-spacing:.18em}.pbeta i{width:18px}.pbeta .bw{letter-spacing:.18em}
 /* overlays inside the stage */
 .dim{position:absolute;inset:0;background:rgba(0,15,31,.62);z-index:10}
 .ovl{position:absolute;z-index:11;color:#fff}
@@ -212,6 +216,74 @@ label{display:block;margin:0 0 6px}
 .mine{margin-top:22px}.mine li{color:var(--mute);margin:4px 0}
 .status{margin-top:26px;text-align:center;color:var(--dim);font-size:12px}
 
+
+/* ---------- Innovate: Smithers suggests, host decides ---------- */
+.stage .v2 .col{height:400px;position:relative}
+.t3.fwd{border-color:var(--or);box-shadow:0 0 0 2px var(--or),0 0 18px rgba(243,147,37,.45)}
+.t3.fwd.star{box-shadow:0 0 0 2px var(--or),0 0 18px rgba(243,147,37,.45),0 0 22px rgba(255,46,136,.4)}
+.t3 .ttag{display:inline-flex;margin-top:6px;font:800 9px Inter,sans-serif;letter-spacing:.14em;text-transform:uppercase;border-radius:999px;padding:3px 8px;color:#9FB2C6;border:1px solid rgba(255,255,255,.2)}
+.t3.fwd .ttag{color:var(--or);border-color:rgba(243,147,37,.6)}
+.t3 .tctl{display:flex;gap:6px;margin-top:8px}
+.t3 .tctl button{min-height:28px;padding:0 10px;font-size:10px;border-width:1px}
+.swapb{margin-top:auto;min-height:32px;border-radius:999px;border:1px dashed rgba(255,255,255,.3);background:transparent;color:var(--mute);font:700 12px Inter,sans-serif}
+.swapl{position:absolute;left:12px;right:12px;bottom:50px;max-height:250px;overflow:auto;border-radius:12px;padding:10px;background:rgba(0,26,51,.97);border:1px solid rgba(255,255,255,.25);box-shadow:0 10px 30px rgba(0,0,0,.5);display:grid;gap:6px;z-index:4}
+.swapl button{justify-content:flex-start;text-align:left;min-height:34px;padding:6px 10px;border-radius:8px;font:600 13px/1.3 Inter,sans-serif;border:0;background:rgba(255,255,255,.08)}
+.swapl button span{color:var(--dim);margin-left:4px}
+.gobar{position:absolute;left:72px;right:320px;bottom:30px;display:flex;align-items:center;gap:12px;padding:10px 12px 10px 16px;border-radius:14px;background:rgba(243,147,37,.12);border:1px solid rgba(243,147,37,.6)}
+.gobar .gl{font:700 12px/1.3 Inter,sans-serif;color:#E6ECF5;flex:1;min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.gobar button{min-height:40px;white-space:nowrap}
+.stage[data-v="2"] .sfoot{display:none}
+/* ---------- Excite: live lines ---------- */
+.v3live,.v3sort{display:none}.stage[data-sorted="0"] .v3live,.stage[data-sorted="1"] .v3sort{display:block}
+.xqr{display:flex;align-items:center;gap:10px;padding:6px 10px 6px 6px;border-radius:12px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12)}
+.xqr .qrbox{width:62px;height:62px;padding:3px;border-radius:6px;margin:0}
+.xcards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:16px}
+.xc{border-radius:16px;padding:16px 18px;height:476px;background:rgba(0,26,51,.62);border:1px solid color-mix(in srgb,var(--c) 60%,transparent);display:flex;flex-direction:column;gap:9px;overflow:hidden}
+.xc .tt{font-family:Archivo,Impact,sans-serif;font-stretch:62%;font-weight:900;text-transform:uppercase;font-size:22px;line-height:1.05;overflow-wrap:anywhere}
+.xc .from{font:700 11px Inter,sans-serif;color:#9FB2C6}
+.xh{display:flex;align-items:center;gap:8px;margin-top:4px}.xh .lt{color:var(--kc)}.xh .xn{margin-left:auto;font:800 12px Inter,sans-serif;color:var(--kc)}
+.ln{font:500 13px/1.35 Inter,sans-serif;color:#E6ECF5;overflow-wrap:anywhere}.ln b{font:700 11px Inter,sans-serif;color:#9FB2C6;margin-left:6px}
+.ln.nw{border-radius:8px;background:rgba(255,255,255,.08);box-shadow:0 0 0 1px rgba(255,255,255,.25);padding:4px 6px;margin:-2px -6px;animation:lnin .6s ease-out}
+@keyframes lnin{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+.lmore{font:600 12px Inter,sans-serif;color:var(--dim)}
+.lnone{font:500 12px Inter,sans-serif;color:var(--dim)}
+.xneed{margin-top:auto;border:1.5px dashed rgba(255,255,255,.25);border-radius:10px;padding:8px 10px;font:600 12px Inter,sans-serif;color:var(--dim)}
+.picking .v3live .ln{cursor:pointer}.picking .v3live .ln:hover{outline:2px solid var(--or);border-radius:6px}
+.nl .tx b{font:700 11px Inter,sans-serif;color:#9FB2C6;margin-left:4px}
+.nl.boost .tag{background:transparent;color:#7FE7F5;border:1px solid #22D3EE}
+.yp{margin-left:auto;font:800 9px Inter,sans-serif;letter-spacing:.14em;color:var(--or);border:1px solid rgba(243,147,37,.6);border-radius:999px;padding:3px 8px}
+.stage[data-v="3"] .sfoot{display:block;bottom:26px}.stage[data-v="3"][data-sorted="1"] .sfoot{display:none}
+.spot .kd{font:800 13px Inter,sans-serif;letter-spacing:.16em;text-transform:uppercase}
+/* ---------- PHONE rounds (new) ---------- */
+.pme{display:flex;align-items:center;gap:10px;font:700 14px Inter,sans-serif;color:var(--mute);margin-bottom:14px}.pme b{color:#fff}
+.pme button{margin-left:auto;min-height:32px;padding:2px 12px;font-size:12px;background:none;border:0;color:#7FD4E8;text-decoration:underline}
+.pprog{display:flex;align-items:center;gap:10px;margin:14px 0}.pprog .bar{flex:1;height:6px;margin:0}.pprog b{font:800 13px Inter,sans-serif}
+.hc{border-radius:16px;padding:14px 16px;background:rgba(0,26,51,.6);border:1px solid color-mix(in srgb,var(--c) 60%,transparent);margin-bottom:10px}
+.hc.fold{display:flex;align-items:center;gap:12px;width:100%;text-align:left;font:inherit;color:#fff;min-height:0;justify-content:flex-start;letter-spacing:0}
+.hc.fold .fx{flex:1;min-width:0}.hc .lt{color:var(--c)}
+.hc .fs{font:600 14px/1.35 Inter,sans-serif;margin-top:4px;color:var(--mute);display:block}
+.hc.done .fs{color:#fff}
+.hc .nx{font:800 12px Inter,sans-serif;color:var(--c)}
+.hc.open{background:rgba(0,26,51,.72);border:1.5px solid var(--c);display:flex;flex-direction:column;gap:12px}
+.hc.open .H{font-size:26px;line-height:1}
+.hc.open p{margin:0;font:500 14px/1.45 Inter,sans-serif;color:var(--mute)}
+.hc .row{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.hc .row span{font:600 12px Inter,sans-serif;color:var(--dim)}
+.bnow{border-radius:14px;padding:12px 14px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);display:grid;gap:6px;margin-top:6px}
+.bnow div{font:500 13px/1.35 Inter,sans-serif;color:var(--mute)}.bnow em{font-style:normal;color:var(--dim)}
+.xp{border-radius:16px;padding:16px;background:rgba(0,26,51,.72);border:1.5px solid var(--c);display:flex;flex-direction:column;gap:12px;margin-bottom:10px}
+.xp .H{font-size:26px;line-height:1}
+.xp .hd{display:flex;align-items:center;gap:10px}.xp .num{font:700 13px Inter,sans-serif;letter-spacing:.14em;color:var(--c)}
+.xp .nm{margin-left:auto;font:700 12px Inter,sans-serif;color:#9FB2C6;white-space:nowrap}
+.xp label{display:flex;align-items:center;gap:8px;font:800 13px Inter,sans-serif;margin:0}
+.xp textarea{min-height:58px}
+.said{border-top:1px solid rgba(255,255,255,.12);padding-top:10px;display:grid;gap:6px}
+.said div{font:500 13px/1.35 Inter,sans-serif;color:var(--mute)}.said em{font-style:normal;color:var(--dim)}
+.said .lk{justify-self:start;min-height:0;padding:0;background:none;border:0;color:#7FD4E8;font:600 13px Inter,sans-serif;text-decoration:underline}
+.xf{display:flex;align-items:center;gap:12px;width:100%;text-align:left;border-radius:16px;padding:14px 16px;background:rgba(0,26,51,.6);border:1px solid color-mix(in srgb,var(--c) 60%,transparent);margin-bottom:10px;font:inherit;color:#fff;justify-content:flex-start;letter-spacing:0;min-height:0}
+.xf .num{font:700 13px Inter,sans-serif;letter-spacing:.14em;color:var(--c)}.xf .fx{flex:1;min-width:0}
+.xf .ft{font:800 15px/1.3 Inter,sans-serif}.xf .fs{font:600 12px Inter,sans-serif;color:#9FB2C6;margin-top:3px;display:block}.xf.done .fs{color:#86EFAC}
+.wait{border-radius:16px;padding:18px;border:1.5px dashed rgba(255,255,255,.25);color:var(--mute);font:500 15px/1.45 Inter,sans-serif}
 /* ---------- HOST ---------- */
 .host{padding:16px max(3vw,14px) 40px;max-width:1500px;margin:0 auto}
 .hbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:14px}
@@ -277,7 +349,7 @@ label{display:block;margin:0 0 6px}
   <div class="panel" style="display:flex;gap:18px;align-items:center;margin-top:12px;flex-wrap:wrap"><div class="qrbig" id="qrS"></div><div><p style="margin:0 0 10px">Save all three links somewhere safe. The board lives in these links. Host passcode: <b id="mPass"></b></p><button type="button" id="cpAll">Copy all links</button> <button type="button" id="dlQ">Download QR (SVG)</button></div></div>
  </section>
  <section id="recent" hidden style="margin-top:28px"><div class="lt">Boards made on this device</div><div id="recentL" class="links"></div></section>
- <p class="beta pbeta">LiveBoards is a beta FFLDN product</p>
+ <div class="beta pbeta"><i></i><span class="bd"></span><span class="bw">LIVEBOARDS</span><span class="bp">BETA</span><span>An FFLDN product</span><i></i></div>
 </main>
 
 <!-- SCREEN -->
@@ -295,26 +367,29 @@ label{display:block;margin:0 0 6px}
    </div>
   </div>
   <div class="view v2">
-   <div class="vhead"><div><div class="vk">Top 3 per horizon</div><p class="vsub"><span id="t3Sub"></span><span class="rnote" id="t3Note"></span></p></div><span class="livepill off js-live"><span class="livedot"></span><span>LIVE</span></span></div>
-   <div class="grid" style="margin-top:18px"><div id="t3Cols" style="display:contents"></div>
-    <div class="rail">
-     <div class="panel" style="text-align:center;padding:12px"><div class="qrbox js-qr"></div><div class="lt" style="color:var(--or);margin-top:10px">Scan to join</div></div>
-     <div class="panel" style="text-align:center;padding:14px"><div class="count js-count">0</div><div class="lt" style="margin-top:4px">Ideas posted</div></div>
-    </div>
-   </div>
+   <div class="vhead"><div><div class="vk" style="margin-bottom:8px">Top 3 per horizon</div><p class="vsub" style="margin:0;font-size:16px"><span id="t3Sub"></span><span class="rnote" id="t3Note"></span></p></div><span class="livepill off js-live"><span class="livedot"></span><span>LIVE</span></span></div>
+   <div class="grid" style="margin-top:14px;grid-template-columns:repeat(3,minmax(0,1fr))" id="t3Cols"></div>
   </div>
+  <div class="gobar" id="goBar" hidden></div>
   <div class="view v3">
-   <div class="vhead"><div><h1 class="H" style="font-size:46px">What needs to be <span class="o">true</span></h1>
-    <p style="margin:8px 0 0;display:flex;align-items:center;gap:18px"><span style="font:700 16px Archivo,sans-serif;font-stretch:62%;text-transform:uppercase;letter-spacing:.04em">Idea <span style="color:var(--dim)">&times;</span> <span class="o">Execution</span> <span style="color:var(--dim)">&times;</span> <span class="o">Handover</span> <span style="color:var(--dim)">=</span> Innovation</span><span style="font:500 15px Inter,sans-serif;color:var(--mute)">The room has picked the ideas. Now what has to hold for each?</span></p></div>
-    <span class="livepill off js-live"><span class="livedot"></span><span>LIVE</span></span></div>
-   <div class="ncards" id="nCards"></div>
-   <div class="dx" id="dx" hidden><span class="lt"><svg width="14" height="14" viewBox="0 0 24 24" fill="#F39325" stroke="#F39325" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></svg>AI Empowered // Quick Diagnosis <i style="font-weight:600;letter-spacing:.1em">(Beta)</i></span><span id="dxT"></span></div>
+   <div class="v3live">
+    <div class="vhead"><div><h1 class="H" style="font-size:44px">Clear for <span class="o">take-off</span></h1><p class="vsub" style="font-size:15px">What could stop each idea, and what would supercharge it? <b style="color:#fff" id="xCount"></b></p></div>
+     <div style="display:flex;align-items:center;gap:14px"><div class="xqr"><div class="qrbox js-qr"></div><span class="lt" style="color:var(--or);font-size:10px;line-height:1.4">Scan<br>to add</span></div><span class="livepill off js-live"><span class="livedot"></span><span>LIVE</span></span></div></div>
+    <div class="xcards" id="xCards"></div>
+   </div>
+   <div class="v3sort">
+    <div class="vhead"><div><div class="vk" style="margin-bottom:8px">Sorted by Smithers</div><h1 class="H" style="font-size:44px">What needs to be <span class="o">true</span></h1>
+     <p style="margin:8px 0 0;display:flex;align-items:center;gap:18px"><span style="font:700 16px Archivo,sans-serif;font-stretch:62%;text-transform:uppercase;letter-spacing:.04em">Idea <span style="color:var(--dim)">&times;</span> <span class="o">Execution</span> <span style="color:var(--dim)">&times;</span> <span class="o">Handover</span> <span style="color:var(--dim)">=</span> Innovation</span><span style="font:500 14px Inter,sans-serif;color:var(--mute)" id="sortSub">The biggest stoppers, sorted. Plus the best booster.</span></p></div>
+     <span class="livepill off js-live"><span class="livedot"></span><span>LIVE</span></span></div>
+    <div class="ncards" id="nCards" style="margin-top:14px"></div>
+    <div class="dx" id="dx" hidden><span class="lt"><svg width="14" height="14" viewBox="0 0 24 24" fill="#F39325" stroke="#F39325" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></svg>AI Empowered // Quick Diagnosis <i style="font-weight:600;letter-spacing:.1em">(Beta)</i></span><span id="dxT"></span></div>
+   </div>
   </div>
   <div class="sfoot" id="sFoot"></div>
   <div class="ffmark"><span class="F"></span><span class="fw" style="color:#fff">Future Factory</span></div>
   <aside class="smc" id="smc" aria-label="Smithers facilitator" hidden></aside>
   <button class="hostin" id="hostIn" type="button">Host sign in</button>
-  <div class="beta">LiveBoards is a beta FFLDN product</div>
+  <div class="beta"><i></i><span class="bd"></span><span class="bw">LIVEBOARDS</span><span class="bp">BETA</span><span>An FFLDN product</span><i></i></div>
   <div id="ovs"></div>
  </div>
 </div>
@@ -323,28 +398,23 @@ label{display:block;margin:0 0 6px}
 <main id="phone" class="phone" hidden>
  <div class="ptop"><span class="F"></span><span class="fw">Future Factory</span><span class="livepill off" id="pLive" style="margin-left:auto;padding:5px 12px;font-size:11px;gap:7px"><span class="livedot" style="width:8px;height:8px"></span><span>LIVE</span></span></div>
  <div class="seg"><button id="t1" type="button">1 · Plot your course</button><button id="t2" type="button">2 · Clear for take-off</button></div>
- <div class="panel" id="meBox" style="padding:12px 14px;margin-bottom:16px"><label class="lt" for="myN">Your name</label><div style="display:flex;gap:10px;align-items:center"><span id="myDot" style="width:16px;height:16px;border-radius:50%;flex:none;background:#8FA3BF"></span><input id="myN" maxlength="24" placeholder="First name" autocomplete="given-name"></div></div>
+ <div class="panel" id="meBox" style="padding:12px 14px;margin-bottom:16px"><label class="lt" for="myN">Your first name</label><div style="display:flex;gap:10px;align-items:center"><span id="myDot" style="width:16px;height:16px;border-radius:50%;flex:none;background:#8FA3BF"></span><input id="myN" maxlength="24" placeholder="First name" autocomplete="given-name"><button type="button" id="myOk" class="pri" style="flex:none">Done</button></div></div>
+ <div class="pme" id="meLine" hidden><span id="myDot2" style="width:12px;height:12px;border-radius:50%;background:#8FA3BF"></span><span>Posting as <b id="myNm"></b></span><button type="button" id="myCh">Change</button></div>
  <section id="r1">
   <h1 class="H">Plot your <span class="o">course</span></h1>
-  <ol class="steps"><li>Pick one horizon</li><li>Post your most important idea</li><li>One idea per horizon</li></ol>
-  <div class="hz" id="hzBtns"></div>
-  <label class="lt" for="iT">Your idea</label>
-  <textarea id="iT" maxlength="140" placeholder="Your most important idea, in a sentence"></textarea>
-  <div class="meta"><span id="iN">0 / 140</span><button class="pri" id="iGo" type="button" disabled>Post idea</button></div>
-  <div class="mine" id="mine" hidden><div class="lt">You've posted</div><ul id="mineL" style="padding-left:18px;margin:6px 0 0"></ul></div>
+  <p class="lead" style="margin:8px 0 0">Your single most important idea for each horizon. One idea each, in a sentence.</p>
+  <div class="pprog"><span class="lt" style="color:#7FD4E8">You've posted</span><div class="bar"><i id="r1Bar"></i></div><b id="r1N">0 of 3</b></div>
+  <div id="hzCards"></div>
+  <div class="bnow" id="bNow" hidden></div>
  </section>
  <section id="r2" hidden>
   <h1 class="H">Clear for <span class="o">take&#8209;off</span></h1>
-  <ol class="steps"><li>Tap an idea</li><li>Add what needs to be true for it</li><li>Get ready for take&#8209;off</li></ol>
-  <div class="pick" id="pick"></div>
-  <div class="compose" id="comp" hidden>
-   <label class="lt" for="nT">What needs to be true?</label>
-   <textarea id="nT" maxlength="140" placeholder="For this to work, we need..."></textarea>
-   <div class="meta"><span id="nN">0 / 140</span><button class="pri" id="nGo" type="button" disabled>Post</button></div>
-  </div>
+  <p class="lead" style="margin:8px 0 0">The room picked three ideas. For each one, tell us one thing that could stop it and one thing that would supercharge it.</p>
+  <div class="pprog" id="r2P"><span class="lt" style="color:#7FD4E8">You've helped</span><div class="bar"><i id="r2Bar"></i></div><b id="r2N">0 of 3</b></div>
+  <div id="xPhone"></div>
  </section>
  <p class="status" id="pStat">Connecting...</p>
- <p class="beta pbeta">LiveBoards is a beta FFLDN product</p>
+ <div class="beta pbeta"><i></i><span class="bd"></span><span class="bw">LIVEBOARDS</span><span class="bp">BETA</span><span>An FFLDN product</span><i></i></div>
 </main>
 
 <!-- HOST -->
@@ -374,7 +444,7 @@ label{display:block;margin:0 0 6px}
  <div class="banner" id="mBan" hidden><span>Merge: tap the idea to merge into</span><button type="button" id="mX">Cancel</button></div>
  <p class="note" style="margin:0 0 10px">Drag a card to another column to move it, or onto another card to merge. Buttons do the same on a phone. Starred ideas go to the top and weigh most with Smithers.</p>
  <div class="hgrid" id="hCols"></div>
- <p class="beta pbeta">LiveBoards is a beta FFLDN product</p>
+ <div class="beta pbeta"><i></i><span class="bd"></span><span class="bw">LIVEBOARDS</span><span class="bp">BETA</span><span>An FFLDN product</span><i></i></div>
 </main>
 
 <div class="toast" id="toast" hidden></div>
@@ -2708,7 +2778,7 @@ async function unseal(s){if(typeof s!=='string'||!s.startsWith('f1.'))return nul
 
 
 /* ---------- state ---------- */
-const S={title:'',sub:'',ph:'',round:1,stage:1,ideas:new Map(),order:[],people:new Map(),top3:null,dx:null,spot:null,clearAt:0};
+const S={title:'',sub:'',ph:'',round:1,stage:1,sorted:false,sort:null,ideas:new Map(),order:[],people:new Map(),top3:null,dx:null,spot:null,clearAt:0};
 const PAL=['#38BDF8','#A78BFA','#FACC15','#2DD4BF','#F472B6','#60A5FA','#FB923C','#E879F9','#A3E635','#F87171','#C4B5FD','#67E8F9','#FDE68A','#FDA4AF','#5EEAD4','#BEF264'];
 function person(by){if(!by||typeof by.u!=='string')return null;const u=by.u.slice(0,24);let p=S.people.get(u);if(!p){p={u,n:'',c:PAL[S.people.size%PAL.length]};S.people.set(u,p)}const n=clip(by.n,24);if(n)p.n=n;return p}
 const who=p=>p?`<span class="who"><i style="background:${p.c}"></i>${esc(p.n||'Guest')}</span>`:'';
@@ -2724,7 +2794,7 @@ function apply(e,at){
   case 'round':if([0,1,2].includes(e.r))S.round=e.r;break;
   case 'stage':if([1,2,3].includes(e.s))S.stage=e.s;break;
   case 'idea':{const id=String(e.id);if(!S.ideas.has(id)&&HZ[e.h]){const text=clip(e.text,160);if(text){S.ideas.set(id,{id,h:e.h,text,at,hidden:false,into:null,needs:[],seed:!!e.seed,star:false,del:false,by:person(e.by)});S.order.push(id)}}break}
-  case 'need':{const i=I(e.idea),text=clip(e.text,160);if(i&&text&&!i.needs.some(n=>n.id===e.id))i.needs.push({id:String(e.id),text,at,by:person(e.by)});break}
+  case 'need':{const i=I(e.idea),text=clip(e.text,160);if(i&&text&&!i.needs.some(n=>n.id===e.id))i.needs.push({id:String(e.id),text,at,k:e.k==='b'?'b':'s',by:person(e.by)});break}
   case 'move':{const i=I(e.id);if(i&&HZ[e.h]){i.h=e.h}break}
   case 'hide':{const i=I(e.id);if(i)i.hidden=!!e.v;break}
   case 'star':{const i=I(e.id);if(i)i.star=!!e.v;break}
@@ -2735,7 +2805,9 @@ function apply(e,at){
   case 'top3':if(e.h&&typeof e.h==='object')S.top3={h:e.h,n:+e.n||0,src:e.src==='server'?'server':'rules',note:clip(e.note,80),at};break;
   case 'dx':S.dx={read:clip(e.read,400),src:e.src==='server'?'server':'rules',cards:Array.isArray(e.cards)?e.cards.slice(0,3):null,at};break;
   case 'spot':S.spot=e.id?String(e.id):null;break;
-  case 'clear':S.ideas.clear();S.order=[];S.top3=null;S.dx=null;S.spot=null;S.stage=1;S.clearAt=Math.max(S.clearAt,at||0);if(TOPIC)ls.set('clr_'+TOPIC,S.clearAt);onClear();break;
+  case 'sorted':S.sorted=!!e.v;break;
+  case 'sort':S.sort={src:e.src==='server'?'server':'rules',cards:Array.isArray(e.cards)?e.cards.slice(0,3):null,at};break;
+  case 'clear':S.ideas.clear();S.order=[];S.top3=null;S.dx=null;S.spot=null;S.stage=1;S.sorted=false;S.sort=null;S.clearAt=Math.max(S.clearAt,at||0);if(TOPIC)ls.set('clr_'+TOPIC,S.clearAt);onClear();break;
  }
 }
 /* children merged into a root (any depth) */
@@ -2745,6 +2817,7 @@ const starred=r=>r.star||kids(r).some(k=>k.star);
 function roots(h,showHidden){const l=S.order.map(id=>S.ideas.get(id)).filter(i=>!i.into&&!i.del&&i.h===h&&(showHidden||!i.hidden)).reverse();
  if(S.round===2)l.sort((a,b)=>size(b)-size(a));
  return l.sort((a,b)=>(starred(b)?1:0)-(starred(a)?1:0))}
+function needById(id){for(const i of S.ideas.values()){if(!alive(i))continue;const n=i.needs.find(n=>n.id===id);if(n)return {n,i}}return null}
 const allNeeds=r=>[...r.needs,...kids(r).flatMap(k=>k.needs)];
 function namesOf(ids){const seen=new Set(),out=[];ids.forEach(id=>{const i=S.ideas.get(id);if(!i||!alive(i))return;const n=i.by&&i.by.n;if(n&&!seen.has(n.toLowerCase())){seen.add(n.toLowerCase());out.push(n)}});return out}
 function nameLine(ns){if(!ns.length)return '';if(ns.length<=2)return ns.join(', ');const r=ns.length-2;return ns.slice(0,2).join(', ')+' + '+r+' other'+(r===1?'':'s')}
@@ -2817,7 +2890,7 @@ function cardHTML(i,mode){
  if(!i.label&&i.by)h+=`<div class="by">${who(i.by)}</div>`;
  if(i.label)h+=`<div class="mg"><span class="q">${esc(i.text)}</span> ${who(i.by)}</div>`;
  ks.forEach(k=>{h+=host?`<div class="mgline"><div class="mg"><span class="q">${esc(k.text)}</span> ${who(k.by)}</div><button data-a="unmerge" data-id="${esc(k.id)}" type="button">Split</button></div>`:`<div class="mg"><span class="q">${esc(k.text)}</span> ${who(k.by)}</div>`});
- if(needs.length)h+='<ul>'+needs.map(n=>`<li${n.by?` style="--dc:${n.by.c}"`:''}>${esc(n.text)} ${who(n.by)}</li>`).join('')+'</ul>';
+ if(needs.length)h+='<ul>'+needs.map(n=>`<li${n.by?` style="--dc:${n.by.c}"`:''}><b style="color:${n.k==='b'?'#7FE7F5':'#FF9A9A'};font-weight:800">${n.k==='b'?'Boost':'Stop'}:</b> ${esc(n.text)} ${who(n.by)}</li>`).join('')+'</ul>';
  if(i.seed)h+='<div class="seed">Starter idea</div>';
  if(host){h+='<div class="ctl">'+`<button data-a="star" data-id="${esc(i.id)}" type="button"${st?' style="border-color:var(--pink);color:#FF8FBF"':''}>${st?'Starred':'Star'}</button>`+HK.filter(k=>k!==i.h).map(k=>`<button class="mv" style="--mc:${HZ[k].c}" data-a="move" data-h="${k}" data-id="${esc(i.id)}" type="button">To ${k}</button>`).join('')
   +(ks.length||i.label?`<button data-a="label" data-id="${esc(i.id)}" type="button">${i.label?'Rename':'Name group'}</button>`:'')+`<button data-a="merge" data-id="${esc(i.id)}" type="button">Merge</button><button data-a="hide" data-id="${esc(i.id)}" type="button">${i.hidden?'Show':'Hide'}</button><button data-a="bin" data-id="${esc(i.id)}" type="button">Delete</button></div>`}
@@ -2833,7 +2906,7 @@ async function passHash(p){const d=await crypto.subtle.digest('SHA-256',new Text
 const isAuthed=()=>!!ls.get('auth_'+TOPIC,false);
 const stamp=()=>new Date().toISOString().slice(0,10);
 const slug=()=>(S.title||'board').replace(/[^a-z0-9]+/gi,'-').replace(/^-|-$/g,'');
-function backupJSON(){return JSON.stringify({title:S.title,sub:S.sub,exported:new Date().toISOString(),top3:S.top3,diagnosis:S.dx,ideas:S.order.map(id=>S.ideas.get(id))},null,2)}
+function backupJSON(){return JSON.stringify({title:S.title,sub:S.sub,exported:new Date().toISOString(),top3:S.top3,sort:S.sort,diagnosis:S.dx,ideas:S.order.map(id=>S.ideas.get(id))},null,2)}
 
 /* ---------- Smithers: server first, rules as the fallback ---------- */
 const SRV_KEY='ffldn_smithers_server';
@@ -2858,26 +2931,30 @@ function rulesTop3(){
  });
  return out;
 }
-/* turn a result into the shared event, trimmed to fit the relay */
+/* turn a result into the shared event, trimmed to fit the relay. f = going forward to take-off, sp = Smithers' own pick */
 async function top3Event(h,src,note){
  const N=posted();
- const items=lim=>{const o={};HK.forEach(k=>{o[k]=(h[k]||[]).slice(0,3).map(it=>{const ids=(it.ids||[]).map(String).filter(id=>S.ideas.has(id));return {x:oneLine(it.x||it.text||'',lim.x),nm:nameLine(namesOf(ids)),s:ids.some(id=>S.ideas.get(id)?.star),ids:ids.slice(0,lim.ids)}})});return o};
- for(const lim of [{x:90,ids:12},{x:90,ids:4},{x:80,ids:1},{x:60,ids:0}]){const e={t:'top3',src,note,n:N,h:items(lim)};if(await fits(e))return e}
- return {t:'top3',src,note,n:N,h:items({x:40,ids:0})};
+ const items=lim=>{const o={};HK.forEach(k=>{const l=(h[k]||[]).slice(0,3).map(it=>{const ids=(it.ids||[]).map(String).filter(id=>S.ideas.has(id));return {x:oneLine(it.x||it.text||'',lim.x),nm:nameLine(namesOf(ids)),s:ids.some(id=>S.ideas.get(id)?.star),ids:ids.slice(0,lim.ids),f:!!it.f,sp:!!it.sp}});
+   if(l.length&&!l.some(x=>x.f))l[0].f=true;o[k]=l});return o};
+ for(const lim of [{x:90,ids:12},{x:90,ids:4},{x:80,ids:1},{x:60,ids:1}]){const e={t:'top3',src,note,n:N,h:items(lim)};if(await fits(e))return e}
+ return {t:'top3',src,note,n:N,h:items({x:40,ids:1})};
 }
 /* live view of the stored top 3: drop deleted ideas, refresh names and stars */
 function top3View(){
  if(!S.top3)return null;const o={};
- HK.forEach(h=>{o[h]=(S.top3.h[h]||[]).map(it=>{const ids=(it.ids||[]).filter(id=>S.ideas.has(id));const live=ids.filter(id=>alive(S.ideas.get(id)));
+ HK.forEach(h=>{const l=(S.top3.h[h]||[]).map(it=>{const ids=(it.ids||[]).filter(id=>S.ideas.has(id));const live=ids.filter(id=>alive(S.ideas.get(id)));
   if(ids.length&&!live.length)return null;
   const st=live.length?live.some(id=>{const i=S.ideas.get(id);return i.star||starred(root(i))}):!!it.s;
-  return {x:it.x,ids:live,star:st,nm:live.length?nameLine(namesOf(live)):(it.nm||'')}}).filter(Boolean).slice(0,3)});
+  return {x:it.x,ids:live,star:st,f:!!it.f,sp:!!it.sp,nm:live.length?nameLine(namesOf(live)):(it.nm||'')}}).filter(Boolean).slice(0,3);
+  if(l.length&&!l.some(x=>x.f))l[0].f=true;o[h]=l});
  return o;
 }
+/* the three going forward to Clear for take-off, one per horizon */
+function forwardItems(){const v=top3View();if(!v)return [];return HK.map(h=>{const it=(v[h]||[]).find(x=>x.f);return it&&it.ids.length?{...it,h,key:it.ids[0]}:null}).filter(Boolean)}
 
 /* ---------- What needs to be true ---------- */
 const CAT=[
- {k:'F',n:'Funding',c:'#F39325',miss:'Nobody has named the money or an owner yet',re:/\b(fund|funded|funding|budget|money|invest|investment|cost|costs|spend|cash|finance|£|\$|resourc|headcount|people|team|hire|owner|own it|sponsor|time|capacity|ring[- ]?fenced|pay|business case|roi)/i},
+ {k:'F',n:'Funding',c:'#F39325',miss:'Nobody has named the money or an owner yet',re:/\b(fund|funded|funding|budget|money|invest|investment|cost|costs|spend|cash|finance|£|\$|resourc|headcount|hire|hiring|owner|own it|sponsor|capacity|ring[- ]?fenced|pay|business case|roi)/i},
  {k:'A',n:'Alignment',c:'#22D3EE',miss:'Nobody has said who needs to agree yet',re:/\b(agree|align|aligned|alignment|buy[- ]?in|sign[- ]?off|signoff|approv|leader|leadership|exec|board|ceo|cfo|cto|priority|prioriti|mandate|support|legal|compliance|regulat|risk appetite|consensus|together|everyone|culture|trust|permission)/i},
  {k:'H',n:'Handover',c:'#FF2E88',miss:'Nobody has said who takes it into the core yet',re:/\b(handover|hand over|hand it|handed|core|bau|business as usual|day to day|day-to-day|operations|ops|embed|integrat|system|systems|scale|roll ?out|rollout|adopt|process|platform|data|tech|training|train|takes? it|run it|runs it|land|landing)/i}];
 const FLAGS={1:{t:'Too many ideas, no focus',p:['Blueprint'],ph:'too many ideas pull focus'},2:{t:'Leaders not aligned',p:['Blueprint'],ph:'leaders pull in different directions'},
@@ -2886,15 +2963,8 @@ const FLAGS={1:{t:'Too many ideas, no focus',p:['Blueprint'],ph:'too many ideas 
  7:{t:'Starts well, then stalls',p:['Pulse'],ph:'they start well, then stall'},8:{t:'AI risk with no steering',p:['Control Tower.AI'],ph:'the AI moves faster than the steering'},
  9:{t:'Too few ideas, thin pipeline',p:['LabX'],ph:'the pipeline runs thin'},10:{t:'No clear why now',p:['Blueprint'],ph:'nobody can say why now'}};
 const PROD={'Blueprint':{c:'#22D3EE',t:'put it on the plan'},'Pulse':{c:'#FF9F1C',t:'keeps it moving'},'LabX':{c:'#A3FF12',t:'6 to 8 week sprint'},'Control Tower.AI':{c:'#FF2E88',t:'steer the AI safely'}};
-function pickNeedsItems(v){
- const all=[];HK.forEach(h=>(v[h]||[]).forEach((it,r)=>all.push({...it,h,r})));
- const chosen=[];const add=it=>{if(it&&chosen.length<3&&!chosen.includes(it))chosen.push(it)};
- all.filter(i=>i.star).sort((a,b)=>(a.r-b.r)||(HK.indexOf(a.h)-HK.indexOf(b.h))).forEach(add);
- HK.forEach(h=>{if(!chosen.some(c=>c.h===h))add(all.find(i=>i.h===h&&i.r===0))});
- all.sort((a,b)=>a.r-b.r).forEach(add);
- return chosen.sort((a,b)=>HK.indexOf(a.h)-HK.indexOf(b.h));
-}
-function needsOf(ids){const out=[],seen=new Set();ids.forEach(id=>{const i=S.ideas.get(id);if(!i||!alive(i))return;[i,...(i.into?[]:kids(i))].forEach(x=>x.needs.forEach(n=>{if(!seen.has(n.id)){seen.add(n.id);out.push(n)}}))});return out}
+function needsOf(ids){const out=[],seen=new Set();ids.forEach(id=>{const i=S.ideas.get(id);if(!i||!alive(i))return;[i,...(i.into?[]:kids(i))].forEach(x=>x.needs.forEach(n=>{if(!seen.has(n.id)){seen.add(n.id);out.push(n)}}))});return out.sort((a,b)=>(b.at||0)-(a.at||0))}
+function bestBoost(bs){if(!bs.length)return null;const sc=b=>bs.reduce((a,o)=>a+(o!==b&&similar(o.text,b.text)?2:0),0)+Math.min(b.text.length,90)/90;return [...bs].sort((a,b)=>sc(b)-sc(a)||(a.at||0)-(b.at||0))[0]}
 function sortNeeds(needs){
  const slot={};const sc=n=>CAT.map(c=>(n.text.match(new RegExp(c.re.source,'gi'))||[]).length);
  const scored=needs.map(n=>({n,s:sc(n)}));
@@ -2904,7 +2974,7 @@ function sortNeeds(needs){
 function flagsFor(card,used){
  const s={},t=card.x+' '+card.needs.map(n=>n.text).join(' '),N=posted(),ppl=namesOf(card.ids).length,nn=card.needs.length;
  const add=(f,v)=>s[f]=(s[f]||0)+v;
- if(!card.slot.F)add(5,5);if(!card.slot.A)add(2,5);if(!card.slot.H)add(4,card.h==='H1'?3:5);
+ if(card.boosts&&!card.boosts.length)add(7,2);if(!card.slot.F)add(5,5);if(!card.slot.A)add(2,5);if(!card.slot.H)add(4,card.h==='H1'?3:5);
  if(ppl>=4&&nn<2)add(3,4);if(/committee|sign[- ]?off|approv|governance/i.test(t))add(3,2);
  if(card.h!=='H1')add(6,2);if(/\b(pilot|test|trial|prove|proof|experiment)/i.test(t))add(6,-3);
  if(/\b(ai|agent|agents|agentic|automat\w*|model|models|bot|bots|llm|machine learning)\b/i.test(t))add(8,card.slot.A?3:5);
@@ -2912,12 +2982,12 @@ function flagsFor(card,used){
  return Object.entries(s).map(([f,v])=>({f:+f,v:v-(used.has(+f)?1.5:0)})).filter(x=>x.v>0).sort((a,b)=>(b.v-a.v)||(a.f-b.f)).slice(0,2).map(x=>x.f);
 }
 function needsModel(){
- const v=top3View();if(!v)return [];
  const used=new Set();
- return pickNeedsItems(v).map((it,ix)=>{
-  const needs=needsOf(it.ids);const card={...it,needs,slot:sortNeeds(needs)};
-  const o=S.dx&&S.dx.cards&&S.dx.cards[ix];
-  if(o&&o.key===it.ids[0]){const byId=id=>needs.find(n=>n.id===id);['F','A','H'].forEach(k=>{if(o[k]!==undefined)card.slot[k]=o[k]?byId(o[k])||(typeof o[k]==='object'&&o[k].text?o[k]:null):null});if(Array.isArray(o.f))card.flags=o.f.filter(f=>FLAGS[f]).slice(0,2)}
+ return forwardItems().map(it=>{
+  const all=needsOf(it.ids),needs=all.filter(n=>n.k!=='b'),boosts=all.filter(n=>n.k==='b');
+  const card={...it,needs,boosts,slot:sortNeeds(needs),boost:bestBoost(boosts)};
+  const o=S.sort&&S.sort.cards&&S.sort.cards.find(c=>c&&c.key===it.key);
+  if(o){const byId=id=>all.find(n=>n.id===id);['F','A','H'].forEach(k=>{if(o[k]!==undefined)card.slot[k]=o[k]?byId(o[k]):null});if(o.B)card.boost=byId(o.B)||card.boost;if(Array.isArray(o.f))card.flags=o.f.map(Number).filter(f=>FLAGS[f]).slice(0,2)}
   if(!card.flags||!card.flags.length)card.flags=flagsFor(card,used);card.flags.forEach(f=>used.add(f));
   card.prod=FLAGS[card.flags[0]]?FLAGS[card.flags[0]].p:['Blueprint'];
   return card});
@@ -2945,7 +3015,7 @@ function screen(){
  const qr=qrSvg(linkFor('j',TOPIC,RAWKEY));document.querySelectorAll('.js-qr').forEach(e=>e.innerHTML=qr);
  let host=isAuthed(),job=null,picking=false,pend=null;
  onLive=v=>document.querySelectorAll('.js-live').forEach(el=>pill(el,v));
- const STG=[{n:'Agitate',s:'Post ideas',c:'#F39325'},{n:'Innovate',s:'Pick the top 3',c:'#22D3EE'},{n:'Excite',s:'What needs to be true',c:'#FF2E88'}];
+ const STG=[{n:'Agitate',s:'Post ideas',c:'#F39325'},{n:'Innovate',s:'Pick the top 3',c:'#22D3EE'},{n:'Excite',s:'Clear for take-off',c:'#FF2E88'}];
  const ev=e=>{send(e);apply(e);draw()};
 
  /* overlays */
@@ -2955,14 +3025,22 @@ function screen(){
 
  function drawSpot(){
   ovs.querySelectorAll('.spot,.spotdim').forEach(x=>x.remove());
-  const i=S.spot&&S.ideas.get(S.spot);if(!i||!alive(i))return;
-  const r=root(i);const ids=groupIds(r);const ks=kids(r).filter(k=>!k.hidden);
-  const d=dim('spotdim');
-  const o=ov(`<div style="display:flex;justify-content:space-between"><span class="lt" style="color:#7FD4E8">Spotlight</span><span class="lt" style="color:${HZ[r.h].c}">${HZ[r.h].n} · ${HZ[r.h].t}</span></div>
+  if(!S.spot)return;
+  let html='';
+  const i=S.ideas.get(S.spot);
+  if(i&&alive(i)){
+   const r=root(i);const ids=groupIds(r);const ks=kids(r).filter(k=>!k.hidden);
+   html=`<div style="display:flex;justify-content:space-between"><span class="lt" style="color:#7FD4E8">Spotlight</span><span class="lt" style="color:${HZ[r.h].c}">${HZ[r.h].n} · ${HZ[r.h].t}</span></div>
    <div class="tx">${esc(r.label||r.text)}</div>
    ${ks.length?`<div class="mg">${ks.slice(0,3).map(k=>`&ldquo;${esc(k.text)}&rdquo;`).join(' &nbsp; ')}</div>`:''}
-   <div class="nm" style="margin-top:12px">${esc(nameLine(namesOf(ids)))}</div>
-   ${host?'<div class="mb hostonly" style="margin-top:18px"><button type="button" data-x="close">Close spotlight</button></div>':''}`,'spot');
+   <div class="nm" style="margin-top:12px">${esc(nameLine(namesOf(ids)))}</div>`;
+  }else{
+   const f=needById(S.spot);if(!f)return;const r=root(f.i),b=f.n.k==='b';
+   html=`<div style="display:flex;justify-content:space-between"><span class="kd" style="color:${b?'#7FE7F5':'#FF9A9A'}">${b?'Would supercharge it':'Could stop us'}</span><span class="lt" style="color:${HZ[r.h].c}">${HZ[r.h].n} · ${esc(oneLine(r.label||r.text,60))}</span></div>
+   <div class="tx">${esc(f.n.text)}</div><div class="nm" style="margin-top:12px">${esc(f.n.by?.n||'Guest')}</div>`;
+  }
+  dim('spotdim');
+  const o=ov(html+(host?'<div class="mb hostonly" style="margin-top:18px"><button type="button" data-x="close">Close spotlight</button></div>':''),'spot');
   const t=o.querySelector('.tx');for(let fs=64;fs>30&&t.scrollHeight>t.clientHeight+2;fs-=4)t.style.fontSize=fs+'px';
   o.querySelector('[data-x=close]')?.addEventListener('click',()=>ev({t:'spot',id:null}));
  }
@@ -2974,38 +3052,68 @@ function screen(){
   const B=(a,label,cls='')=>`<button class="fb ${cls}" type="button" data-s="${a}">${label}</button>`;
   let lab='Host only',bt='';
   if(v===1)bt=B('top3',run||IC.spark+'Smithers: top 3','pri')+B('spot',IC.spot+(picking?'Pick an idea':'Spotlight'))+B('refresh',IC.ref+'Refresh')+B('delall',IC.bin+'Delete all','pk');
-  if(v===2){lab='Smithers view';bt=B('wall','Back to all ideas','wh')+B('top3',run||'Run Smithers again')+B('drive',IC.dl+'Save to Drive','or')+B('delall','Delete all','pk')}
-  if(v===3){lab='Round 2';bt=B('dx',run||'Quick diagnosis','pri')+B('back3','Back to top 3')+B('pulse','Export to Pulse')+B('drive',IC.dl+'Save to Drive','or')}
+  if(v===2){lab='Your call';bt=B('wall','Back to all ideas','wh')+B('top3',run||'Run Smithers again')+B('reset','Reset to Smithers')+B('drive',IC.dl+'Save to Drive','or')}
+  if(v===3&&!S.sorted){lab='Excite';bt=B('sort',run||IC.spark+'Smithers: sort it','pri')+B('spot',IC.spot+(picking?'Pick a line':'Spotlight a line'))+B('back3','Back to top 3')+B('drive',IC.dl+'Save to Drive','or')}
+  if(v===3&&S.sorted){lab='Sorted';bt=B('dx',run||'Quick diagnosis','pri')+B('live','Back to live lines')+B('pulse','Export to Pulse')+B('drive',IC.dl+'Save to Drive','or')}
   c.innerHTML=`<div class="hd"><div style="display:flex;align-items:center;gap:8px"><span class="sm" aria-hidden="true">S</span><span class="smn">Smithers</span></div><span class="lt" style="color:${v===1?'var(--dim)':'var(--or)'};letter-spacing:.1em">${lab}</span></div><div class="bt">${bt}</div>`;
  }
 
+ let swapH=null;
+ const lineHTML=n=>`<div class="ln${(Date.now()/1000-(n.at||0))<12?' nw':''}" data-line="${esc(n.id)}">${esc(n.text)}<b>${esc(n.by?.n||'Guest')}</b></div>`;
  function draw(){
-  stage.dataset.v=S.stage;
+  stage.dataset.v=S.stage;stage.dataset.sorted=S.sorted?'1':'0';
   $('#sProg').innerHTML=STG.map((s,i)=>{const tg=host?'button':'div';return `<${tg} class="st${S.stage===i+1?' on':''}"${host?` type="button" data-stage="${i+1}" aria-label="Go to ${s.n}"`:''} style="--sc:${s.c}"><b>${s.n}</b><span>// ${s.s}</span></${tg}>`}).join('');
   $('#sFoot').innerHTML=S.stage===1?`${S.title?esc(S.title)+' &nbsp;//&nbsp; ':''}Human-led strategy. <b>AI empowered.</b>`:esc(S.title);
   document.querySelectorAll('.js-count').forEach(e=>e.textContent=posted());
   const first=[...S.ideas.values()].filter(i=>!i.seed&&alive(i)&&i.by&&i.by.n).sort((a,b)=>(a.at||0)-(b.at||0))[0];
   $('#sFirst').textContent=first?first.by.n:"Who's first?";$('#sFirst').classList.toggle('wait',!first);
+  $('#goBar').hidden=S.stage!==2||!S.top3;
   if(S.stage===1){
    $('#sCols').innerHTML=colsHTML(host?'big':false,false);
    document.querySelectorAll('#sCols .cards').forEach(c=>{for(let d=0;d<=3;d++){c.dataset.d=d;if(c.scrollHeight<=c.clientHeight+1)break}});
   }
   if(S.stage===2){
-   const v=top3View()||{};
-   $('#t3Sub').textContent=`Condensed from ${S.top3?S.top3.n:posted()} idea${(S.top3?S.top3.n:posted())===1?'':'s'}.`;
+   const v=top3View()||{},n=S.top3?S.top3.n:posted();
+   $('#t3Sub').innerHTML=`Condensed from ${n} idea${n===1?'':'s'}. <span class="o" style="font-weight:700">Orange</span> = going forward to Clear for take-off.`;
    $('#t3Note').textContent=S.top3&&S.top3.src==='rules'?`Sorted by rules (stars, group size, we-need lines)${S.top3.note?': '+S.top3.note:''}.`:'';
    $('#t3Cols').innerHTML=HK.map(h=>{const l=v[h]||[];const tot=roots(h,false).filter(i=>!i.seed).length;
-    return `<section class="col" style="--c:${HZ[h].c}"><div class="colh"><span class="lt" style="color:var(--c)">${HZ[h].n}</span><span class="n">TOP ${l.length} OF ${Math.max(tot,l.length)}</span></div><div class="colt">${HZ[h].t}</div><div class="cards">${l.map((it,r)=>`<div class="t3${it.star?' star':''}"><span class="rk">${r+1}</span><div>${esc(it.x)}${it.nm?`<span class="by">${esc(it.nm)}</span>`:''}</div></div>`).join('')||'<div class="empty">No ideas here yet.</div>'}</div></section>`}).join('');
+    const cards=l.map((it,r)=>{const tg=it.f?(it.sp?'Smithers pick · going forward':'Your pick · going forward'):(it.sp?'Smithers pick':'');
+     const ctl=host&&!it.f?`<div class="tctl hostonly"><button type="button" data-t="fwd" data-h="${h}" data-i="${r}">Send this forward</button>${r>0?`<button type="button" data-t="up" data-h="${h}" data-i="${r}">Up</button>`:''}</div>`:'';
+     return `<div class="t3${it.star?' star':''}${it.f?' fwd':''}"><span class="rk">${r+1}</span><div>${esc(it.x)}${it.nm?`<span class="by">${esc(it.nm)}</span>`:''}${tg?`<span class="ttag">${tg}</span>`:''}${ctl}</div></div>`}).join('');
+    let sw='';
+    if(host&&swapH===h){const inT=new Set(l.flatMap(x=>x.ids));const opts=HK.flatMap(k=>roots(k,false).filter(r=>!r.seed&&!inT.has(r.id)).map(r=>({r,k}))).sort((a,b)=>(a.k===h?0:1)-(b.k===h?0:1));
+     sw=`<div class="swapl hostonly"><span class="lt" style="color:#7FD4E8;font-size:10px">Swap in, and send it forward</span>${opts.map(({r,k})=>`<button type="button" data-t="swapin" data-h="${h}" data-id="${esc(r.id)}">${esc(oneLine(r.label||r.text,70))}<span>· ${esc(r.by?.n||'')}${k!==h?' · '+k:''}</span></button>`).join('')||'<span class="lnone">No other ideas to swap in.</span>'}</div>`}
+    return `<section class="col" style="--c:${HZ[h].c}"><div class="colh"><span class="lt" style="color:var(--c)">${HZ[h].n} // ${HZ[h].t}</span><span class="n">TOP ${l.length} OF ${Math.max(tot,l.length)}</span></div><div class="cards">${cards||'<div class="empty">No ideas here yet.</div>'}</div>${sw}${host?`<button type="button" class="swapb hostonly" data-t="swap" data-h="${h}">${swapH===h?'Close':'Swap in another idea'}</button>`:''}</section>`}).join('');
+   const fw=forwardItems();
+   $('#goBar').innerHTML=`<span class="lt" style="color:var(--or);line-height:1.4">Going to<br>take-off</span><span class="gl">${fw.map((it,ix)=>`<b style="color:${HZ[it.h].c}">0${ix+1}</b> ${esc(oneLine(it.x,34))}`).join(' &nbsp; ')||'Nothing picked yet'}</span>${host?'<button type="button" class="pri hostonly" data-t="lock">Lock in and start take-off</button>':''}`;
   }
-  if(S.stage===3){
+  if(S.stage===3&&!S.sorted){
+   const fw=forwardItems();let lines=0;const ppl=new Set();
+   $('#xCards').innerHTML=fw.length?fw.map((it,ix)=>{const all=needsOf(it.ids),st=all.filter(n=>n.k!=='b'),bo=all.filter(n=>n.k==='b');lines+=all.length;all.forEach(n=>n.by&&ppl.add(n.by.u));
+     const list=(l,max)=>l.slice(0,max).map(lineHTML).join('')+(l.length>max?`<div class="lmore">+ ${l.length-max} more</div>`:'')||'<div class="lnone">Nothing yet. Scan and add one.</div>';
+     return `<section class="xc" style="--c:${HZ[it.h].c}">
+      <div class="nh" style="display:flex;align-items:center;gap:10px"><span class="num" style="font:700 13px Inter,sans-serif;letter-spacing:.14em;color:var(--c)">0${ix+1}</span><span class="lt" style="color:var(--c)">${HZ[it.h].n} // ${HZ[it.h].t}</span>${it.star?`<span style="margin-left:auto;line-height:0">${IC.sstar('#FF2E88',16)}</span>`:''}</div>
+      <div class="tt">${esc(it.x)}</div>${it.nm?`<div class="from">Idea from ${esc(it.nm)}</div>`:''}
+      <div class="xh" style="--kc:#FF9A9A"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#FF4D4D" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 8l8 8"/></svg><span class="lt">Could stop us</span><span class="xn">${st.length}</span></div>
+      ${list(st,3)}
+      <div class="xh" style="--kc:#7FE7F5;margin-top:6px"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#22D3EE" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg><span class="lt">Would supercharge it</span><span class="xn">${bo.length}</span></div>
+      ${list(bo,3)}
+      ${(!bo.length||!st.length)&&all.length?`<div class="xneed">Needs more ${!bo.length?'boosters':'stoppers'}. Scan and add one.</div>`:''}
+     </section>`}).join(''):'<p class="v3empty">Run Smithers: top 3 first, then lock in the three ideas going to take-off.</p>';
+   $('#xCount').textContent=lines?`${lines} line${lines===1?'':'s'} from ${ppl.size} ${ppl.size===1?'person':'people'}, live.`:'Live as people post.';
+   document.querySelectorAll('#xCards .xc').forEach(c=>{const ls=[...c.querySelectorAll('.ln')];for(let k=ls.length-1;k>=0&&c.scrollHeight>c.clientHeight+1;k--){ls[k].remove()}});
+  }
+  if(S.stage===3&&S.sorted){
    const cards=needsModel();
-   $('#nCards').innerHTML=cards.length?cards.map((k,ix)=>`<section class="nc" style="--c:${HZ[k.h].c}">
-    <div class="nh"><span class="num">0${ix+1}</span><span class="lt" style="color:var(--c)">${HZ[k.h].n} // ${HZ[k.h].t}</span>${k.star?`<span style="margin-left:auto;line-height:0" title="Starred">${IC.sstar('#FF2E88',18)}</span>`:''}</div>
+   $('#sortSub').textContent=S.sort&&S.sort.src==='rules'?'The biggest stoppers, sorted by rules (Smithers server not set up). Plus the best booster.':'The biggest stoppers, sorted. Plus the best booster.';
+   $('#nCards').innerHTML=cards.length?cards.map((k,ix)=>`<section class="nc" style="--c:${HZ[k.h].c};height:420px;gap:10px;padding:16px 20px">
+    <div class="nh"><span class="num">0${ix+1}</span><span class="lt" style="color:var(--c)">${HZ[k.h].n} // ${HZ[k.h].t}</span>${!k.sp?'<span class="yp">YOUR PICK</span>':k.star?`<span style="margin-left:auto;line-height:0" title="Starred">${IC.sstar('#FF2E88',18)}</span>`:''}</div>
     <div class="tt">${esc(k.x)}</div>
-    ${CAT.map(c=>{const n=k.slot[c.k];return n?`<div class="nl" style="--tc:${c.c}"><span class="tag">${c.n}</span><span class="tx">${esc(n.text)}</span></div>`:`<div class="nl miss" style="--tc:${c.c}"><span class="tag">${c.n}</span><span class="tx">${c.miss}</span></div>`}).join('')}
-    <div class="flags">${k.flags.map(f=>`<div>${IC.sstar('#F39325')}${esc(FLAGS[f].t.replace(/\s*\(.*\)$/,''))}</div>`).join('')}</div>
+    ${CAT.map(c=>{const n=k.slot[c.k];return n?`<div class="nl" style="--tc:${c.c}"><span class="tag">${c.n}</span><span class="tx">${esc(n.text)}<b>${esc(n.by?.n||'')}</b></span></div>`:`<div class="nl miss" style="--tc:${c.c}"><span class="tag">${c.n}</span><span class="tx">${c.miss}</span></div>`}).join('')}
+    ${k.boost?`<div class="nl boost"><span class="tag">Booster</span><span class="tx">${esc(k.boost.text)}<b>${esc(k.boost.by?.n||'')}</b></span></div>`:`<div class="nl boost miss"><span class="tag" style="border-style:dashed">Booster</span><span class="tx">Nobody has said what would supercharge it yet</span></div>`}
+    <div class="flags">${k.flags.map(f=>`<div>${IC.sstar('#F39325')}${esc(FLAGS[f].t)}</div>`).join('')}</div>
     ${host?`<div class="nstep hostonly"><span class="lt" style="color:var(--dim);font-size:9px">Next step (host only)</span>${k.prod.map(p=>`<span class="pr" style="color:${PROD[p].c}">${p}</span>`).join('<span class="pt">+</span>')}<span class="pt">${k.prod.length>1?'agree it, then keep it moving':PROD[k.prod[0]].t}</span></div>`:''}
-   </section>`).join(''):'<p class="v3empty">Run Smithers: top 3 first, then the three picks show here.</p>';
+   </section>`).join(''):'<p class="v3empty">No ideas going to take-off yet.</p>';
    $('#dx').hidden=!S.dx;if(S.dx)$('#dxT').textContent=S.dx.read;
   }
   drawCard();drawSpot();
@@ -3017,7 +3125,7 @@ function screen(){
  async function goStage(n){
   if(n===1){ev({t:'stage',s:1});if(S.round!==1)ev({t:'round',r:1});return}
   if(n===2){if(!S.top3)return runTop3();ev({t:'stage',s:2});return}
-  if(n===3){if(!S.top3){const e=await top3Event(rulesTop3(),'rules',smithersServer()?'':'Smithers server not set up');send(e);apply(e)}ev({t:'stage',s:3});if(S.round!==2)ev({t:'round',r:2})}
+  if(n===3){if(!S.top3){const e=await top3Event(markSp(rulesTop3()),'rules',smithersServer()?'':'Smithers server not set up');send(e);apply(e);ls.set('t3o_'+TOPIC,e)}if(S.sorted)ev({t:'sorted',v:false});ev({t:'stage',s:3});if(S.round!==2)ev({t:'round',r:2})}
  }
 
  /* Smithers working card with ETA */
@@ -3033,7 +3141,7 @@ function screen(){
    o.querySelector('.bar i').style.width=(f*100)+'%';
    o.querySelector('.eta').textContent=el>eta?'Nearly there':J.left<=10?`About ${J.left} second${J.left===1?'':'s'} left`:`About ${Math.round(J.left/5)*5} seconds left`;
    const k=Math.min(steps.length-1,Math.floor(f*steps.length));o.querySelectorAll('.wsteps div').forEach((s,i)=>{s.className=i<k?'d':i===k?'a':'';s.firstElementChild.innerHTML=i<k?IC.tick:''});
-   const b=$('#smc [data-s=top3],#smc [data-s=dx]');if(b)b.innerHTML=`${IC.spark}Running, ${J.left}s left`};
+   const b=$('#smc [data-s=top3],#smc [data-s=dx],#smc [data-s=sort]');if(b)b.innerHTML=`${IC.spark}Running, ${J.left}s left`};
   J.done=()=>{o.querySelectorAll('.wsteps div').forEach(s=>{s.className='d';s.firstElementChild.innerHTML=IC.tick});o.querySelector('.bar i').style.width='100%'};
   o.querySelector('[data-x=cancel]').addEventListener('click',()=>{J.cancelled=true;ac.abort();J.close();toast('Smithers stopped. Nothing changed.')});
   job=J;J.tick=setInterval(upd,250);upd();drawCard();return J;
@@ -3057,18 +3165,28 @@ function screen(){
   const out=await runSmithers('top3',['Grouping similar ideas','Picking the top 3 per horizon','Writing the short versions','Adding the names'],'Top 3 per horizon',body,rulesTop3,3);
   if(!out)return;
   let h=out.res&&out.res.h?out.res.h:out.res;if(out.src==='server'&&!(h&&HK.some(k=>Array.isArray(h[k])))){h=rulesTop3();out.src='rules';out.note='Smithers server sent an unexpected answer'}
-  const e=await top3Event(h,out.src,out.note);send(e);apply(e);ev({t:'stage',s:2});
+  const e=await top3Event(markSp(h),out.src,out.note);send(e);apply(e);ls.set('t3o_'+TOPIC,e);swapH=null;ev({t:'stage',s:2});
+ }
+ /* host edits to the top 3: send forward, move up, swap in, reset */
+ function markSp(h){HK.forEach(k=>(h[k]||[]).forEach((it,i)=>{it.sp=i===0;it.f=i===0}));return h}
+ async function editTop3(fn){if(!S.top3)return;const h={};HK.forEach(k=>h[k]=(S.top3.h[k]||[]).map(it=>({...it,ids:[...(it.ids||[])]})));fn(h);const e=await top3Event(h,S.top3.src,S.top3.note);e.n=S.top3.n;ev(e)}
+ async function runSort(){
+  const cards=needsModel();
+  const body=()=>({board:S.title,cards:cards.map(k=>({key:k.key,h:k.h,title:k.x,stops:k.needs.map(n=>({id:n.id,text:n.text})),boosts:k.boosts.map(n=>({id:n.id,text:n.text}))})),flags:Object.fromEntries(Object.entries(FLAGS).map(([k,v])=>[k,v.t]))});
+  const out=await runSmithers('sort',['Reading the stop and supercharge lines','Sorting funding, alignment, handover','Picking the best booster','Choosing two flags each'],'Clear for take-off',body,()=>null,3);
+  if(!out)return;
+  let e={t:'sort',src:out.src};
+  if(out.src==='server'&&out.res&&Array.isArray(out.res.cards)){e.cards=out.res.cards.slice(0,3).map((c,ix)=>({key:c.key||cards[ix]?.key,F:c.funding??c.F,A:c.alignment??c.A,H:c.handover??c.H,B:c.booster??c.B,f:(c.flags||c.f||[]).map(Number)}));if(!(await fits(e)))delete e.cards}
+  send(e);apply(e);ev({t:'sorted',v:true});
  }
  async function runDx(){
   const cards=needsModel();
-  const body=()=>({board:S.title,ideas:posted(),cards:cards.map(k=>({key:k.ids[0],h:k.h,title:k.x,needs:k.needs.map(n=>({id:n.id,text:n.text}))})),flags:Object.fromEntries(Object.entries(FLAGS).map(([k,v])=>[k,v.t]))});
-  const out=await runSmithers('diagnose',['Reading the we-need lines','Sorting funding, alignment, handover','Picking two flags per idea','Writing the quick diagnosis'],'Quick diagnosis',body,()=>({read:rulesRead(cards)}),3);
+  const body=()=>({board:S.title,ideas:posted(),cards:cards.map(k=>({key:k.key,h:k.h,title:k.x,stops:k.needs.map(n=>({id:n.id,text:n.text})),boosts:k.boosts.map(n=>({id:n.id,text:n.text}))})),flags:Object.fromEntries(Object.entries(FLAGS).map(([k,v])=>[k,v.t]))});
+  const out=await runSmithers('diagnose',['Reading the sorted ideas','Looking for patterns across all three','Weighing the flags','Writing the quick diagnosis'],'Quick diagnosis',body,()=>({read:rulesRead(cards)}),3);
   if(!out)return;
   const r=out.res||{};let e={t:'dx',src:out.src,read:clip(r.read||rulesRead(cards),400)};
   if(!/Indicative only/i.test(e.read))e.read=clip(e.read.replace(/\s*$/,'')+' Indicative only: a starting point for the conversation.',400);
-  if(out.src==='server'&&Array.isArray(r.cards))e.cards=r.cards.slice(0,3).map((c,ix)=>({key:cards[ix]?.ids[0],F:c.funding??c.F,A:c.alignment??c.A,H:c.handover??c.H,f:(c.flags||c.f||[]).map(Number)}));
-  if(!(await fits(e)))delete e.cards;
-  send(e);apply(e);draw();
+    send(e);apply(e);draw();
  }
 
  /* delete one, with a 5 second undo */
@@ -3122,19 +3240,30 @@ function screen(){
  async function exportPulse(){
   const cards=needsModel();
   let t=`${S.title||'Live board'}: what needs to be true\n${new Date().toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'})}. ${posted()} ideas posted.\n`;
-  cards.forEach((k,ix)=>{t+=`\n0${ix+1} ${k.x} (${HZ[k.h].n}: ${HZ[k.h].t})${k.star?' [starred]':''}\n`;CAT.forEach(c=>t+=`- ${c.n}: ${k.slot[c.k]?k.slot[c.k].text:'MISSING. '+c.miss}\n`);t+=`- Smithers flags: ${k.flags.map(f=>FLAGS[f].t).join('; ')}\n- Next step: ${k.prod.join(' + ')}\n`});
+  const nm=n=>n.by&&n.by.n?' ('+n.by.n+')':'';
+  cards.forEach((k,ix)=>{t+=`\n0${ix+1} ${k.x} (${HZ[k.h].n}: ${HZ[k.h].t})${k.star?' [starred]':''}${k.sp?'':' [host pick]'}\n`;CAT.forEach(c=>t+=`- ${c.n}: ${k.slot[c.k]?k.slot[c.k].text+nm(k.slot[c.k]):'MISSING. '+c.miss}\n`);t+=`- Best booster: ${k.boost?k.boost.text+nm(k.boost):'none yet'}\n- Smithers flags: ${k.flags.map(f=>FLAGS[f].t).join('; ')}\n- Next step: ${k.prod.join(' + ')}\n`;
+   if(k.needs.length)t+=`  All stoppers: ${k.needs.map(n=>n.text+nm(n)).join(' | ')}\n`;if(k.boosts.length)t+=`  All boosters: ${k.boosts.map(n=>n.text+nm(n)).join(' | ')}\n`});
   if(S.dx)t+=`\nQuick diagnosis (beta): ${S.dx.read}\n`;
   const v=top3View();if(v){t+='\nTop 3 per horizon\n';HK.forEach(h=>{t+=`${HZ[h].n}: ${HZ[h].t}\n`;(v[h]||[]).forEach((it,r)=>t+=`${r+1}. ${it.x}${it.nm?' ('+it.nm+')':''}\n`)})}
   toast(await copy(t)?'Copied. Paste into Pulse.':'Copy failed');
  }
 
  function setPicking(v){picking=v;ovs.querySelectorAll('.pickbar').forEach(x=>x.remove());
-  if(v){const p=document.createElement('div');p.className='pickbar';p.innerHTML='<span>Tap an idea to spotlight it</span><button type="button">Cancel</button>';ovs.appendChild(p);p.querySelector('button').addEventListener('click',()=>setPicking(false))}
+  if(v){const p=document.createElement('div');p.className='pickbar';p.innerHTML=`<span>Tap ${S.stage===3?'a line':'an idea'} to spotlight it</span><button type="button">Cancel</button>`;ovs.appendChild(p);p.querySelector('button').addEventListener('click',()=>setPicking(false))}
   draw()}
 
  $('#smc').addEventListener('click',e=>{const b=e.target.closest('[data-s]');if(!b)return;const a=b.dataset.s;
-  if(job&&(a==='top3'||a==='dx'))return;
-  ({top3:runTop3,dx:runDx,spot:()=>setPicking(!picking),refresh:()=>{flush();location.reload()},delall:askDeleteAll,wall:()=>goStage(1),back3:()=>goStage(2),drive:saveDrive,pulse:exportPulse})[a]?.()});
+  if(job&&(a==='top3'||a==='dx'||a==='sort'))return;
+  ({top3:runTop3,dx:runDx,sort:runSort,spot:()=>setPicking(!picking),refresh:()=>{flush();location.reload()},delall:askDeleteAll,wall:()=>goStage(1),back3:()=>{if(S.sorted)ev({t:'sorted',v:false});goStage(2)},live:()=>ev({t:'sorted',v:false}),drive:saveDrive,pulse:exportPulse,
+   reset:()=>{const o=ls.get('t3o_'+TOPIC,null);if(o&&o.h){ev(o);toast('Back to Smithers\' picks')}else runTop3()}})[a]?.()});
+ /* top 3: send forward, up, swap, lock */
+ $('#t3Cols').addEventListener('click',e=>{if(!host)return;const b=e.target.closest('[data-t]');if(!b)return;const t=b.dataset.t,h=b.dataset.h,i=+b.dataset.i;
+  if(t==='swap'){swapH=swapH===h?null:h;draw();return}
+  if(t==='fwd')editTop3(H=>H[h].forEach((it,k)=>it.f=k===i));
+  if(t==='up')editTop3(H=>{const l=H[h];if(i>0){const x=l[i];l[i]=l[i-1];l[i-1]=x}});
+  if(t==='swapin'){const r=S.ideas.get(b.dataset.id);if(!r)return;swapH=null;editTop3(H=>{const l=H[h];l.forEach(it=>it.f=false);const it={x:oneLine(r.label||r.text),ids:groupIds(r),f:true,sp:false};let k=l.length-1;while(k>=0&&l[k].sp)k--;if(l.length<3)l.push(it);else l[k<0?l.length-1:k]=it})}});
+ $('#goBar').addEventListener('click',e=>{if(host&&e.target.closest('[data-t=lock]')&&!job)goStage(3)});
+ $('#xCards').addEventListener('click',e=>{if(!host||!picking)return;const l=e.target.closest('.ln');if(!l)return;setPicking(false);ev({t:'spot',id:l.dataset.line})});
  $('#sProg').addEventListener('click',e=>{const b=e.target.closest('[data-stage]');if(b&&host&&!job)goStage(+b.dataset.stage)});
  $('#sCols').addEventListener('click',e=>{if(!host)return;
   const b=e.target.closest('button[data-a]');
@@ -3153,7 +3282,7 @@ function screen(){
    <div class="err" id="lgE" role="alert"></div>
    <button class="pri" type="submit" style="width:100%;margin-top:8px;min-height:48px">Sign in</button>
    <div class="lk"><button type="button" class="lnk" data-x="skip">Skip: view big screen only</button><span style="color:var(--dim)">Passcode is in your host link</span></div></form>
-   <div class="sfoot">Human-led strategy. <b>AI empowered.</b></div><div class="beta" style="position:absolute;left:0;right:0;bottom:3px">LiveBoards is a beta FFLDN product</div>`;
+   <div class="sfoot">Human-led strategy. <b>AI empowered.</b></div><div class="beta"><i></i><span class="bd"></span><span class="bw">LIVEBOARDS</span><span class="bp">BETA</span><span>An FFLDN product</span><i></i></div>`;
   stage.appendChild(o);o.querySelector('#lgP').focus();
   o.querySelector('[data-x=skip]').addEventListener('click',()=>o.remove());
   o.querySelector('form').addEventListener('submit',async e=>{e.preventDefault();const p=o.querySelector('#lgP').value;
@@ -3190,51 +3319,83 @@ async function driveFolder(){
  return h;
 }
 /* ---------- PHONE ---------- */
+const HZP={H1:{t:'Defend the core',p:"What would make today's business work better, starting now?",x:'e.g. Cut manual document checks'},
+ H2:{t:"Build what's emerging",p:"What's starting to work, or about to, that we should grow in the next 1 to 3 years?",x:'e.g. A partner API so brokers can build on us'},
+ H3:{t:'Seed the future',p:'A bold bet for 3 years and beyond. What should we start exploring now?',x:'e.g. Insurance that adjusts itself as the business changes'}};
 function phone(){
  $('#phone').hidden=false;
- let tab=0,userTab=false,hz=null,sel=null;
+ let tab=0,hz=null,openX=null,seeAll=new Set(),editName=false;
  const me={u:ls.get('u_'+TOPIC,null)||rand(12)};ls.set('u_'+TOPIC,me.u);$('#myN').value=ls.get('n_'+TOPIC,'');
- const myName=()=>clip($('#myN').value,24);
- const dot=()=>{const p=S.people.get(me.u);$('#myDot').style.background=p?p.c:'#8FA3BF'};
- $('#myN').addEventListener('input',()=>{ls.set('n_'+TOPIC,$('#myN').value);ok();nok()});
- const mine=ls.get('m_'+TOPIC,[]);const doneH=new Set(ls.get('mh_'+TOPIC,[]));
- onClear=()=>{mine.length=0;ls.set('m_'+TOPIC,mine);doneH.clear();ls.set('mh_'+TOPIC,[]);outbox=outbox.filter(e=>e.t!=='idea'&&e.t!=='need');ls.set('o_'+TOPIC,outbox);sel=null;setTimeout(()=>{showMine();tick()},0)};
- const tick=()=>document.querySelectorAll('.hzb').forEach(b=>{const k=b.querySelector('.k');k.innerHTML=HZ[b.dataset.h].n+(doneH.has(b.dataset.h)?'<em>Posted</em>':'')});
- $('#hzBtns').innerHTML=HK.map(k=>`<button class="hzb" type="button" data-h="${k}" style="--c:${HZ[k].c}"><span class="k">${HZ[k].n}</span><span class="v">${HZ[k].t}</span></button>`).join('');
- tick();
- const showMine=()=>{$('#mine').hidden=!mine.length;$('#mineL').innerHTML=mine.slice(-8).map(m=>`<li>${esc(m)}</li>`).join('')};showMine();
- const ok=()=>{$('#iGo').disabled=!(hz&&myName()&&clip($('#iT').value,140).length>1);$('#iGo').textContent=myName()?'Post idea':'Add your name first';$('#iN').textContent=$('#iT').value.length+' / 140'};
- $('#hzBtns').addEventListener('click',e=>{const b=e.target.closest('.hzb');if(!b)return;hz=b.dataset.h;document.querySelectorAll('.hzb').forEach(x=>x.classList.toggle('on',x===b));ok();$('#iT').focus()});
- $('#iT').addEventListener('input',ok);
- $('#iGo').addEventListener('click',()=>{const text=clip($('#iT').value,140);if(!hz||text.length<2)return;
-  send({t:'idea',id:rand(10),h:hz,text,by:{u:me.u,n:myName()}});mine.push(text);ls.set('m_'+TOPIC,mine);showMine();doneH.add(hz);ls.set('mh_'+TOPIC,[...doneH]);
-  const next=HK.find(k=>!doneH.has(k));hz=next||hz;document.querySelectorAll('.hzb').forEach(x=>x.classList.toggle('on',x.dataset.h===hz));tick();
-  $('#iT').value='';ok();toast(next?'Posted. Now '+HZ[next].n+': '+HZ[next].t:'Posted. All three horizons done')});
- const nok=()=>{$('#nGo').disabled=!(sel&&myName()&&clip($('#nT').value,140).length>1);$('#nGo').textContent=myName()?'Post':'Add your name first';$('#nN').textContent=$('#nT').value.length+' / 140'};
- $('#nT').addEventListener('input',nok);
- $('#pick').addEventListener('click',e=>{const b=e.target.closest('.pi');if(!b)return;sel=b.dataset.id;drawPick();$('#nT').focus()});
- $('#nGo').addEventListener('click',()=>{const text=clip($('#nT').value,140);if(!sel||text.length<2)return;send({t:'need',id:rand(10),idea:sel,text,by:{u:me.u,n:myName()}});$('#nT').value='';nok();toast('Added. Pick another idea or add more.')});
- function drawPick(){
-  const list=HK.flatMap(k=>roots(k,false)).sort((a,b)=>size(b)-size(a));
-  const comp=$('#comp');document.body.appendChild(comp);comp.hidden=true;
-  $('#pick').innerHTML=list.length?list.map(i=>{const n=i.needs.length+kids(i).reduce((a,k)=>a+k.needs.length,0);
-   const g=size(i);return `<button class="pi${i.id===sel?' sel':''}" type="button" data-id="${esc(i.id)}" style="--c:${HZ[i.h].c}">${esc(i.label||i.text)}<small>${HZ[i.h].n} · ${HZ[i.h].t}${g>1?' · '+g+' people':''}${i.seed?' · Starter':''}${n?' · '+n+' added':''}</small></button>`}).join('')
-   :'<p class="empty">No ideas on the wall yet. They will appear here.</p>';
-  if(sel&&!list.some(i=>i.id===sel)){const r=S.ideas.get(sel);sel=r&&!r.hidden?root(r).id:null}
-  const at=sel&&$('#pick').querySelector(`[data-id="${CSS.escape(sel)}"]`);
-  if(at){at.after(comp);comp.hidden=false}nok();
+ const myName=()=>clip(ls.get('n_'+TOPIC,''),24);
+ const myH=ls.get('mh2_'+TOPIC,{});/* horizon -> my idea text */
+ onClear=()=>{for(const k in myH)delete myH[k];ls.set('mh2_'+TOPIC,myH);outbox=outbox.filter(e=>e.t!=='idea'&&e.t!=='need');ls.set('o_'+TOPIC,outbox);hz=null;openX=null;setTimeout(drawAll,0)};
+ const typing=()=>{const a=document.activeElement;return a&&a.tagName==='TEXTAREA'&&a.value.length>0};
+ function drawMe(){const n=myName(),show=!n||editName;$('#meBox').hidden=!show;$('#meLine').hidden=show;$('#myNm').textContent=n;
+  const p=S.people.get(me.u);[$('#myDot'),$('#myDot2')].forEach(d=>d.style.background=p?p.c:'#38BDF8')}
+ const saveName=()=>{const v=clip($('#myN').value,24);if(!v){$('#myN').focus();return false}ls.set('n_'+TOPIC,v);editName=false;drawAll();return true};
+ $('#myOk').addEventListener('click',saveName);$('#myN').addEventListener('keydown',e=>{if(e.key==='Enter')saveName()});
+ $('#myCh').addEventListener('click',()=>{editName=true;drawMe();$('#myN').focus()});
+ const needName=()=>{if(myName())return false;$('#meBox').hidden=false;$('#myN').focus();toast('Add your first name first');return true};
+ /* round 1 */
+ function drawR1(){
+  const done=HK.filter(k=>myH[k]).length;$('#r1Bar').style.width=(done/3*100)+'%';$('#r1N').textContent=done+' of 3';
+  if(!hz||(myH[hz]&&!drawR1.reopen))hz=HK.find(k=>!myH[k])||null;
+  const keep=$('#iT')?$('#iT').value:'';
+  $('#hzCards').innerHTML=HK.map(k=>{const c=HZ[k].c,P=HZP[k];
+   if(k===hz)return `<section class="hc open" style="--c:${c}"><div class="lt">${HZ[k].n} // ${HZ[k].t}</div><div class="H">${P.t}</div><p>${P.p}</p>
+    <label class="lt" for="iT" style="color:#fff">Your idea</label><textarea id="iT" maxlength="140" placeholder="${esc(P.x)}"></textarea>
+    <div class="row"><span id="iN">0 / 140</span><button class="pri" id="iGo" type="button">Post to the board</button></div></section>`;
+   const d=!!myH[k];
+   return `<button type="button" class="hc fold${d?' done':''}" data-h="${k}" style="--c:${c}"><span class="fx"><span class="lt">${HZ[k].n} // ${HZ[k].t}</span><span class="fs">${d?esc(myH[k]):esc(P.t+': '+P.p)}</span></span>${d?`<svg width="20" height="20" viewBox="0 0 24 24" aria-label="Posted"><circle cx="12" cy="12" r="10" fill="#22C55E"/><path d="M7 12l3.5 3.5L17 9" stroke="#001A33" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>`:'<span class="nx">Next</span>'}</button>`}).join('')
+   +(hz?'':'<p class="lead" style="margin:4px 0 12px;color:#86EFAC;font-weight:700">All three posted. Tap a horizon to add another idea.</p>');
+  const t=$('#iT');if(t){t.value=keep;const ok=()=>{$('#iN').textContent=t.value.length+' / 140'};t.addEventListener('input',ok);ok();
+   $('#iGo').addEventListener('click',()=>{if(needName())return;const text=clip(t.value,140);if(text.length<2){t.focus();return}
+    send({t:'idea',id:rand(10),h:hz,text,by:{u:me.u,n:myName()}});myH[hz]=text;ls.set('mh2_'+TOPIC,myH);t.value='';drawR1.reopen=false;
+    const next=HK.find(k=>!myH[k]);toast(next?'Posted. Now '+HZ[next].n+': '+HZ[next].t:'Posted. All three horizons done');hz=null;drawR1()})}
+  const ideas=[...S.ideas.values()].filter(i=>alive(i)&&!i.seed&&!i.hidden&&!i.into&&i.by?.u!==me.u).sort((a,b)=>(b.at||0)-(a.at||0));
+  $('#bNow').hidden=!posted();
+  $('#bNow').innerHTML=`<span class="lt" style="color:#8FA3BF;font-size:10px">On the board now · ${posted()} idea${posted()===1?'':'s'}</span>${ideas.slice(0,2).map(i=>`<div>${esc(i.label||i.text)} <em>· ${esc(i.by?.n||'Guest')}</em></div>`).join('')}<em style="font:500 12px Inter,sans-serif;color:var(--dim)">Similar to yours? Post anyway: Smithers groups them.</em>`;
  }
- const setTab=t=>{tab=t;$('#t1').classList.toggle('on',t===1);$('#t2').classList.toggle('on',t===2);$('#r1').hidden=t!==1;$('#r2').hidden=t!==2};
- $('#t1').addEventListener('click',()=>{userTab=true;setTab(1)});$('#t2').addEventListener('click',()=>{userTab=true;setTab(2);drawPick()});
- let lastRound=null;
- const stat=(retrying)=>{$('#pStat').textContent=outbox.length?(retrying?`Waiting for signal. ${outbox.length} to send, will retry.`:'Sending...'):(live?'Connected. Live on screen.':'Reconnecting...')};
+ $('#hzCards').addEventListener('click',e=>{const b=e.target.closest('.hc.fold');if(!b)return;hz=b.dataset.h;drawR1.reopen=true;drawR1();$('#iT')?.focus()});
+ /* round 2 */
+ const mineOn=key=>{const it=forwardItems().find(x=>x.key===key);if(!it)return {s:false,b:false};const l=needsOf(it.ids).filter(n=>n.by&&n.by.u===me.u);return {s:l.some(n=>n.k!=='b'),b:l.some(n=>n.k==='b')}};
+ function drawR2(){
+  const fw=forwardItems();
+  if(!fw.length||S.stage!==3){$('#r2P').hidden=true;$('#xPhone').innerHTML='<div class="wait">The room is picking the top 3 ideas. They appear here in a moment.</div>';return}
+  $('#r2P').hidden=false;
+  const st=fw.map(it=>({it,m:mineOn(it.key)}));const helped=st.filter(x=>x.m.s||x.m.b).length;
+  $('#r2Bar').style.width=(helped/fw.length*100)+'%';$('#r2N').textContent=helped+' of '+fw.length;
+  if(!openX||!fw.some(x=>x.key===openX))openX=(st.find(x=>!(x.m.s&&x.m.b))||st[0]).it.key;
+  const keep={s:$('#xS')?.value||'',b:$('#xB')?.value||''};
+  $('#xPhone').innerHTML=st.map(({it,m},ix)=>{const c=HZ[it.h].c;
+   if(it.key===openX){const all=needsOf(it.ids);const lst=seeAll.has(it.key)?all:all.slice(0,2);
+    return `<section class="xp" style="--c:${c}"><div class="hd"><span class="num">0${ix+1}</span><span class="lt" style="color:var(--c)">${HZ[it.h].n} // ${HZ[it.h].t}</span>${it.nm?`<span class="nm">${esc(it.nm)}</span>`:''}</div>
+     <div class="H">${esc(it.x)}</div>
+     <label for="xS" style="color:#FF9A9A"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#FF4D4D" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 8l8 8"/></svg>One thing that would stop us</label>
+     <textarea id="xS" maxlength="140" placeholder="e.g. No budget until next year"></textarea>
+     <label for="xB" style="color:#7FE7F5"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#22D3EE" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg>One thing that would supercharge it</label>
+     <textarea id="xB" maxlength="140" placeholder="e.g. A named owner from day one"></textarea>
+     <button class="pri" type="button" id="xGo" style="min-height:46px">Post to the board</button>
+     ${all.length?`<div class="said"><span class="lt" style="color:#8FA3BF;font-size:10px">Already said (${all.length})</span>${lst.map(n=>`<div><b style="color:${n.k==='b'?'#7FE7F5':'#FF9A9A'}">${n.k==='b'?'Boost':'Stop'}:</b> ${esc(n.text)} <em>· ${esc(n.by?.n||'Guest')}</em></div>`).join('')}${all.length>2?`<button type="button" class="lk" data-all="${esc(it.key)}">${seeAll.has(it.key)?'Show fewer':'See all '+all.length}</button>`:''}</div>`:''}
+    </section>`}
+   const lines=needsOf(it.ids),ns=lines.filter(n=>n.k!=='b').length,nb=lines.length-ns,done=m.s&&m.b;
+   return `<button type="button" class="xf${done?' done':''}" data-x="${esc(it.key)}" style="--c:${c}"><span class="num">0${ix+1}</span><span class="fx"><span class="ft">${esc(it.x)}</span><span class="fs">${done?'Done: you added both':`${ns} stopper${ns===1?'':'s'} · ${nb} booster${nb===1?'':'s'} · your turn`}</span></span>${done?'<svg width="20" height="20" viewBox="0 0 24 24" aria-label="Done"><circle cx="12" cy="12" r="10" fill="#22C55E"/><path d="M7 12l3.5 3.5L17 9" stroke="#001A33" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>':'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#C6CBDE" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>'}</button>`}).join('');
+  if($('#xS')){$('#xS').value=keep.s;$('#xB').value=keep.b;
+   $('#xGo').addEventListener('click',()=>{if(needName())return;const s=clip($('#xS').value,140),b=clip($('#xB').value,140);if(s.length<2&&b.length<2){$('#xS').focus();return}
+    if(s.length>1)send({t:'need',id:rand(10),idea:openX,k:'s',text:s,by:{u:me.u,n:myName()}});
+    if(b.length>1)send({t:'need',id:rand(10),idea:openX,k:'b',text:b,by:{u:me.u,n:myName()}});
+    $('#xS').value='';$('#xB').value='';toast('Posted. On the big screen now.');
+    setTimeout(()=>{const m=mineOn(openX);if(m.s&&m.b){const nx=forwardItems().find(x=>{const q=mineOn(x.key);return !(q.s&&q.b)});if(nx)openX=nx.key}drawR2()},400)})}
+ }
+ $('#xPhone').addEventListener('click',e=>{const f=e.target.closest('.xf');if(f){openX=f.dataset.x;drawR2();return}const a=e.target.closest('[data-all]');if(a){const k=a.dataset.all;seeAll.has(k)?seeAll.delete(k):seeAll.add(k);drawR2()}});
+ function drawAll(){drawMe();if(tab===1&&!typing())drawR1();if(tab===2&&!typing())drawR2()}
+ const setTab=t=>{tab=t;$('#t1').classList.toggle('on',t===1);$('#t2').classList.toggle('on',t===2);$('#r1').hidden=t!==1;$('#r2').hidden=t!==2;drawAll()};
+ $('#t1').addEventListener('click',()=>setTab(1));$('#t2').addEventListener('click',()=>setTab(2));
+ document.addEventListener('focusout',()=>setTimeout(()=>{if(!typing())drawAll()},300));
+ let lastKey=null;
+ const stat=(retrying)=>{$('#pStat').textContent=outbox.length?(retrying?`Waiting for signal. ${outbox.length} to send, will retry.`:'Sending...'):(live?'Connected. Your posts appear on the big screen with your name.':'Reconnecting...')};
  onOut=stat;onLive=v=>{stat();pill($('#pLive'),v)};
- onChange=()=>{
-  dot();
-  if(S.round!==lastRound){lastRound=S.round;if(S.round===1||S.round===2){setTab(S.round);userTab=false}}
-  if(!tab)setTab(1);
-  if(tab===2&&document.activeElement!==$('#nT'))drawPick();
- };
+ onChange=()=>{const key=S.round+'|'+S.stage;if(key!==lastKey){lastKey=key;if(S.round===2||S.stage===3)tab=2;else if(S.round===1)tab=1}if(!tab)tab=1;setTab(tab)};
  setTab(1);start();
 }
 
@@ -3290,12 +3451,12 @@ function host(){
  const status=i=>(i.into?'Merged into: '+(root(i).text):(i.hidden?'Hidden':'On wall'))+(i.star?' (starred)':'')+(i.seed?' (starter)':'');
  $('#xCsv').addEventListener('click',()=>{
   const q=v=>'"'+String(v??'').replace(/"/g,'""')+'"';
-  const rows=[['Horizon','Horizon name','Group','Idea (their words)','Posted by','What needs to be true','Status','Posted (UK time)']];
-  all().forEach(i=>{const r=root(i),h=r.h;rows.push([h,HZ[h].t,r.label||r.text,i.text,i.by?.n||'',i.needs.map(n=>n.text+(n.by?.n?' ('+n.by.n+')':'')).join(' | '),status(i),new Date(i.at*1000).toLocaleString('en-GB',{timeZone:'Europe/London'})])});
+  const rows=[['Horizon','Horizon name','Group','Idea (their words)','Posted by','Stop / supercharge lines','Status','Posted (UK time)']];
+  all().forEach(i=>{const r=root(i),h=r.h;rows.push([h,HZ[h].t,r.label||r.text,i.text,i.by?.n||'',i.needs.map(n=>(n.k==='b'?'Boost: ':'Stop: ')+n.text+(n.by?.n?' ('+n.by.n+')':'')).join(' | '),status(i),new Date(i.at*1000).toLocaleString('en-GB',{timeZone:'Europe/London'})])});
   download(`${stamp()} ${slug()} live board.csv`,'text/csv;charset=utf-8','﻿'+rows.map(r=>r.map(q).join(',')).join('\r\n'));msg('CSV downloaded. Opens in Sheets or Excel.')});
  $('#xMd').addEventListener('click',async()=>{
   let t=`${S.title||'Live board'}${S.sub?': '+S.sub:''}\nLive ideas board, ${new Date().toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'})}. ${posted()} ideas posted.\n`;
-  HK.forEach(k=>{const r=roots(k,false);t+=`\n## ${HZ[k].n}: ${HZ[k].t} (${r.length})\n`;r.forEach(i=>{const g=size(i);t+=`- ${starred(i)?'[starred] ':''}${i.label||i.text}${g>1?` (${g} people)`:''}\n`;if(i.label)t+=`  - "${i.text}"\n`;kids(i).filter(x=>!x.hidden).forEach(x=>t+=`  - "${x.text}"\n`);[...i.needs,...kids(i).flatMap(x=>x.needs)].forEach(n=>t+=`  - Needs to be true: ${n.text}\n`)})});
+  HK.forEach(k=>{const r=roots(k,false);t+=`\n## ${HZ[k].n}: ${HZ[k].t} (${r.length})\n`;r.forEach(i=>{const g=size(i);t+=`- ${starred(i)?'[starred] ':''}${i.label||i.text}${g>1?` (${g} people)`:''}\n`;if(i.label)t+=`  - "${i.text}"\n`;kids(i).filter(x=>!x.hidden).forEach(x=>t+=`  - "${x.text}"\n`);[...i.needs,...kids(i).flatMap(x=>x.needs)].forEach(n=>t+=`  - ${n.k==='b'?'Would supercharge it':'Could stop us'}: ${n.text}${n.by?.n?' ('+n.by.n+')':''}\n`)})});
   const hid=all().filter(i=>i.hidden&&!i.into);if(hid.length){t+=`\n## Parked (${hid.length})\n`;hid.forEach(i=>t+=`- ${i.text}\n`)}
   msg(await copy(t)?'Copied. Paste into Pulse.':'Copy failed')});
  $('#xJson').addEventListener('click',()=>download(`${stamp()} ${slug()} live board.json`,'application/json',backupJSON()));
