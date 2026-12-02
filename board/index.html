@@ -296,7 +296,9 @@ label{display:block;margin:0 0 6px}
 .v3sort .nc .tt{font-size:20px;line-height:1.02}
 .v3sort .nl{font:500 11px/1.3 Inter,sans-serif}.v3sort .nl.miss .tx{font-size:11px}.v3sort .nl .tx b{font-size:9px}
 .sread{margin-top:auto;border-radius:12px;padding:10px 12px 12px;background:rgba(143,163,191,.07);border:1px solid rgba(143,163,191,.18);display:grid;grid-template-columns:minmax(0,1fr);gap:8px}
-.sread .sh{display:flex;align-items:center;gap:8px}.sread .sh .lt{color:#8FA3BF;font-size:9px}
+.sread .sh{display:flex;align-items:center;gap:8px}.sread .lens{margin-left:auto;display:flex;gap:8px;font:800 10px Inter,sans-serif;letter-spacing:.08em}
+.nl.th .tag{width:auto;min-width:92px;padding:4px 10px;color:#E6ECF5;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.22)}
+.thm{font:600 10px Inter,sans-serif;color:var(--dim);margin-top:-2px}.sread .sh .lt{color:#8FA3BF;font-size:9px}
 .bpill{font:800 8px Inter,sans-serif;letter-spacing:.22em;color:#8FA3BF;padding:2px 7px;border-radius:999px;border:1px solid rgba(143,163,191,.45);background:rgba(143,163,191,.08)}
 .sread .fl{display:flex;align-items:center;gap:8px;font:500 12px Inter,sans-serif;color:#9FB2C6}
 .sread .ab{display:grid;gap:4px}.sread .abl{display:flex;justify-content:space-between;font:800 9px Inter,sans-serif;letter-spacing:.14em;text-transform:uppercase}
@@ -3041,11 +3043,22 @@ function flagsFor(card,used){
  if(nn<=1)add(7,3);if(N>40)add(1,2);if(N<10)add(9,2);if(card.h==='H3')add(10,2);if(!nn)add(10,1);
  return Object.entries(s).map(([f,v])=>({f:+f,v:v-(used.has(+f)?1.5:0)})).filter(x=>x.v>0).sort((a,b)=>(b.v-a.v)||(a.f-b.f)).slice(0,2).map(x=>x.f);
 }
+const THEMES=[
+ {n:'Budget',re:/\b(fund|funds|funding|budget|money|cost|costs|invest|investment|cash|spend|price|pricing|roi|business case|pay|afford|£)/i},
+ {n:'Time',re:/\b(time|deadline|slow|speed|months?|weeks?|years?|delay|capacity|bandwidth|busy|too late|quickly)\b/i},
+ {n:'People',re:/\b(people|team|teams|staff|skills?|hire|hiring|talent|jobs?|threat|culture|training|train|headcount|resistance|fear)/i},
+ {n:'Process',re:/\b(process|processes|committee|sign[- ]?off|approv|governance|policy|procedure|handover|bau|operations|ops|ownership|owner)/i},
+ {n:'Tech and data',re:/\b(tech|technology|systems?|data|platform|api|integrat|legacy|tools?|software|models?|infrastructure)\b/i},
+ {n:'Leadership',re:/\b(leaders?|leadership|exec|execs|board|ceo|cfo|priority|priorities|aligned|alignment|agree|buy[- ]?in|sponsor|mandate|vision)/i},
+ {n:'Customers',re:/\b(customers?|clients?|brokers?|users?|market|demand|sales|partners?)\b/i},
+ {n:'Risk and rules',re:/\b(legal|compliance|regulat|risk|rules?|law|gdpr|fca|security|privacy|trust|liability|audit)/i}];
+function themesOf(lines){const g={};lines.forEach(n=>{let best=null,bs=0;THEMES.forEach(t=>{const c=(n.text.match(new RegExp(t.re.source,'gi'))||[]).length;if(c>bs){bs=c;best=t.n}});const k=best||'Other';(g[k]=g[k]||[]).push(n)});
+ return Object.entries(g).map(([n,l])=>({n,l,top:[...l].sort((a,b)=>b.text.length-a.text.length)[0]})).sort((a,b)=>(b.l.length-a.l.length)||(a.n==='Other')-(b.n==='Other'))}
 function needsModel(){
  const used=new Set();
  return forwardItems().map(it=>{
   const all=needsOf(it.ids),needs=all.filter(n=>n.k!=='b'),boosts=all.filter(n=>n.k==='b');
-  const card={...it,needs,boosts,slot:sortNeeds(needs),boost:bestBoost(boosts)};
+  const card={...it,needs,boosts,slot:sortNeeds(needs),boost:bestBoost(boosts),themes:themesOf(needs),lens:CAT.map(c=>({k:c.k,n:c.n,c:c.c,ok:all.some(n=>c.re.test(n.text))}))};
   const o=S.sort&&S.sort.cards&&S.sort.cards.find(c=>c&&c.key===it.key);
   if(o){const byId=id=>all.find(n=>n.id===id);['F','A','H'].forEach(k=>{if(o[k]!==undefined)card.slot[k]=o[k]?byId(o[k]):null});if(o.B)card.boost=byId(o.B)||card.boost;if(Array.isArray(o.f))card.flags=o.f.map(Number).filter(f=>FLAGS[f]).slice(0,2)}
   if(!card.flags||!card.flags.length)card.flags=flagsFor(card,used);card.flags.forEach(f=>used.add(f));
@@ -3187,9 +3200,10 @@ function screen(){
    $('#nCards').innerHTML=cards.length?cards.map((k,ix)=>`<section class="nc" style="--c:${HZ[k.h].c}">
     <div class="nh"><span class="num">0${ix+1}</span><span class="lt" style="color:var(--c)">${HZ[k.h].n} // ${HZ[k.h].t}</span>${!k.sp?'<span class="yp">YOUR PICK</span>':k.star?`<span style="margin-left:auto;line-height:0" title="Starred">${IC.sstar('#FF2E88',18)}</span>`:''}</div>
     <div class="tt">${esc(k.x)}</div>
-    ${CAT.map(c=>{const n=k.slot[c.k];return n?`<div class="nl" style="--tc:${c.c}"><span class="tag">${c.n}</span><span class="tx">${esc(n.text)}<b>${esc(n.by?.n||'')}</b></span></div>`:`<div class="nl miss" style="--tc:${c.c}"><span class="tag">${c.n}</span><span class="tx">${c.miss}</span></div>`}).join('')}
+    ${k.themes.length?k.themes.slice(0,3).map(t=>`<div class="nl th"><span class="tag">${esc(t.n)} · ${t.l.length}</span><span class="tx">${esc(t.top.text)}<b>${esc(t.top.by?.n||'')}</b></span></div>`).join('')+(k.themes.length>3?`<div class="thm">+ ${k.themes.slice(3).map(t=>esc(t.n)).join(', ')}</div>`:''):'<div class="nl miss" style="--tc:#8FA3BF"><span class="tag">Stoppers</span><span class="tx">Nobody has said what could stop it yet</span></div>'}
+    ${k.lens.find(x=>x.k==='H').ok?'':'<div class="nl miss" style="--tc:#FF2E88"><span class="tag">Gap</span><span class="tx">Nobody has said who runs it after the pilot</span></div>'}
     ${k.boost?`<div class="nl boost"><span class="tag">Booster</span><span class="tx">${esc(k.boost.text)}<b>${esc(k.boost.by?.n||'')}</b></span></div>`:`<div class="nl boost miss"><span class="tag" style="border-style:dashed">Booster</span><span class="tx">Nobody has said what would supercharge it yet</span></div>`}
-    <div class="sread"><div class="sh"><span class="lt">Smithers read</span><span class="bpill">BETA</span></div>
+    <div class="sread"><div class="sh"><span class="lt">Smithers read</span><span class="bpill">BETA</span><span class="lens">${k.lens.map(x=>`<span style="color:${x.ok?x.c:'#8FA3BF'};opacity:${x.ok?.85:.6}" title="${x.n}">${x.n[0]} ${x.ok?'✓':'✗'}</span>`).join('')}</span></div>
      <div style="display:grid;gap:3px">${k.flags.map(f=>`<div class="fl">${IC.sstar('#8FA3BF',12)}${esc(FLAGS[f].t)}</div>`).join('')}</div>
      <div class="ab"><div class="abl"><span style="color:#22D3EE;opacity:.8">System A ${k.sysA}%</span><span style="color:#FF2E88;opacity:.8">${100-k.sysA}% System B</span></div><div class="abb"><span style="width:${k.sysA}%;background:#22D3EE"></span><span style="width:${100-k.sysA}%;background:#FF2E88"></span></div></div>
      <div class="pl">${k.prod.map(p=>`<span style="color:${PROD[p].c}"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true">${PICON[p]}</svg>${p}</span>`).join('')}</div>
@@ -3322,7 +3336,7 @@ function screen(){
   const cards=needsModel();
   let t=`${S.title||'Live board'}: what needs to be true\n${new Date().toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'})}. ${posted()} ideas posted.\n`;
   const nm=n=>n.by&&n.by.n?' ('+n.by.n+')':'';
-  cards.forEach((k,ix)=>{t+=`\n0${ix+1} ${k.x} (${HZ[k.h].n}: ${HZ[k.h].t})${k.star?' [starred]':''}${k.sp?'':' [host pick]'}\n`;CAT.forEach(c=>t+=`- ${c.n}: ${k.slot[c.k]?k.slot[c.k].text+nm(k.slot[c.k]):'MISSING. '+c.miss}\n`);t+=`- Best booster: ${k.boost?k.boost.text+nm(k.boost):'none yet'}\n- Smithers flags: ${k.flags.map(f=>FLAGS[f].t).join('; ')}\n- Next step: ${k.prod.join(' + ')}\n`;
+  cards.forEach((k,ix)=>{t+=`\n0${ix+1} ${k.x} (${HZ[k.h].n}: ${HZ[k.h].t})${k.star?' [starred]':''}${k.sp?'':' [host pick]'}\n`;k.themes.forEach(th=>t+=`- ${th.n} (${th.l.length}): ${th.top.text}${nm(th.top)}\n`);t+=`- Funding / Alignment / Handover covered: ${k.lens.map(x=>x.n+' '+(x.ok?'yes':'no')).join(', ')}\n`;t+=`- Best booster: ${k.boost?k.boost.text+nm(k.boost):'none yet'}\n- Smithers flags: ${k.flags.map(f=>FLAGS[f].t).join('; ')}\n- Next step: ${k.prod.join(' + ')}\n`;
    if(k.needs.length)t+=`  All stoppers: ${k.needs.map(n=>n.text+nm(n)).join(' | ')}\n`;if(k.boosts.length)t+=`  All boosters: ${k.boosts.map(n=>n.text+nm(n)).join(' | ')}\n`});
   if(S.dx)t+=`\nQuick diagnosis (beta): ${S.dx.read}\n`;
   const v=top3View();if(v){t+='\nTop 3 per horizon\n';HK.forEach(h=>{t+=`${HZ[h].n}: ${HZ[h].t}\n`;(v[h]||[]).forEach((it,r)=>t+=`${r+1}. ${it.x}${it.nm?' ('+it.nm+')':''}\n`)})}
