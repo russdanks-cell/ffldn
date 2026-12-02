@@ -131,7 +131,7 @@ label{display:block;margin:0 0 6px}
 .stage[data-v="3"] .sfoot{display:none}
 .v3empty{margin-top:40px;color:var(--mute);font:500 18px Inter,sans-serif}
 /* Smithers corner card (host only) */
-.smc{position:absolute;right:40px;bottom:16px;width:372px;transform:scale(.7);transform-origin:bottom right;padding:12px 14px 14px;border-radius:16px;background:rgba(0,26,51,.82);border:1px solid rgba(255,255,255,.18);box-shadow:0 0 28px rgba(243,147,37,.25);z-index:5}
+.smc{position:absolute;right:40px;bottom:16px;width:372px;transform:scale(.525);transform-origin:bottom right;padding:12px 14px 14px;border-radius:16px;background:rgba(0,26,51,.82);border:1px solid rgba(255,255,255,.18);box-shadow:0 0 28px rgba(243,147,37,.25);z-index:5}
 .smc .hd{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
 .sm{width:26px;height:26px;border-radius:8px;background:var(--or);display:inline-grid;place-items:center;font:900 16px Archivo,sans-serif;color:#1a0d00;box-shadow:0 0 10px rgba(243,147,37,.8);flex:none}
 .smn{font:900 20px Archivo,sans-serif;font-stretch:62%;letter-spacing:.08em;text-transform:uppercase}
@@ -146,7 +146,7 @@ label{display:block;margin:0 0 6px}
 .isHost .hostin{display:none}
 .beta{display:flex;align-items:center;justify-content:center;gap:10px;white-space:nowrap;color:#8FA3BF;font:600 9px Inter,sans-serif;letter-spacing:.24em;text-transform:uppercase}
 .beta i{width:44px;height:1px;background:linear-gradient(90deg,transparent,rgba(143,163,191,.65))}.beta i:last-child{background:linear-gradient(90deg,rgba(143,163,191,.65),transparent)}
-.beta .bd{width:5px;height:5px;border-radius:50%;background:var(--or);box-shadow:0 0 6px var(--or)}
+.beta .bF{width:11px;height:15px;filter:drop-shadow(0 0 3px var(--or))}
 .beta .bw{font:900 13px Archivo,sans-serif;font-stretch:62%;letter-spacing:.22em;color:#C6CBDE}
 .beta .bp{font:800 8px Inter,sans-serif;letter-spacing:.22em;padding:2px 7px;border-radius:999px;border:1px solid rgba(143,163,191,.45);background:rgba(143,163,191,.08)}
 .stage .beta{position:absolute;left:50%;bottom:8px;transform:translateX(-50%);z-index:3}
@@ -198,7 +198,7 @@ label{display:block;margin:0 0 6px}
 .seg button{border:0;background:transparent;font-size:13px;padding:8px 6px}
 .seg button.on{background:#fff;color:var(--navy)}
 .phone .H{font-size:46px}
-.phone .lead{color:var(--mute);margin:8px 0 18px}
+.phone .lead{color:var(--mute);margin:8px 0 18px;font-size:14px}
 .steps{margin:10px 0 8px;padding:0;list-style:none;counter-reset:st;display:grid;gap:6px}.steps li{counter-increment:st;display:flex;align-items:center;gap:10px;font:700 16px Inter,sans-serif}.steps li::before{content:counter(st);flex:none;width:26px;height:26px;border-radius:50%;background:var(--or);color:#1a0d00;font:900 14px Inter,sans-serif;display:grid;place-items:center}
 .hz{display:grid;gap:8px;margin-bottom:18px}
 .hzb{justify-content:space-between;border-radius:12px;border:1.5px solid color-mix(in srgb,var(--c) 55%,transparent);background:color-mix(in srgb,var(--c) 8%,transparent);padding:12px 16px;text-align:left;min-height:56px}
@@ -214,7 +214,7 @@ label{display:block;margin:0 0 6px}
 .pi.sel{background:rgba(255,255,255,.14);border-color:#fff;border-left-color:var(--c);color:#fff}
 .compose{margin:4px 0 10px;padding:12px;border-radius:12px;background:rgba(0,15,31,.55);border:1px solid rgba(255,255,255,.14)}
 .mine{margin-top:22px}.mine li{color:var(--mute);margin:4px 0}
-.status{margin-top:26px;text-align:center;color:var(--dim);font-size:12px}
+.status{margin-top:26px;text-align:center;color:var(--dim);font-size:10px}
 
 
 /* ---------- Innovate: Smithers suggests, host decides ---------- */
@@ -229,7 +229,7 @@ label{display:block;margin:0 0 6px}
 .swapl{position:absolute;left:12px;right:12px;bottom:50px;max-height:250px;overflow:auto;border-radius:12px;padding:10px;background:rgba(0,26,51,.97);border:1px solid rgba(255,255,255,.25);box-shadow:0 10px 30px rgba(0,0,0,.5);display:grid;gap:6px;z-index:4}
 .swapl button{justify-content:flex-start;text-align:left;min-height:34px;padding:6px 10px;border-radius:8px;font:600 13px/1.3 Inter,sans-serif;border:0;background:rgba(255,255,255,.08)}
 .swapl button span{color:var(--dim);margin-left:4px}
-.gobar{position:absolute;left:72px;right:320px;bottom:30px;display:flex;align-items:center;gap:12px;padding:10px 12px 10px 16px;border-radius:14px;background:rgba(243,147,37,.12);border:1px solid rgba(243,147,37,.6)}
+.gobar{position:absolute;left:72px;right:262px;bottom:30px;display:flex;align-items:center;gap:12px;padding:10px 12px 10px 16px;border-radius:14px;background:rgba(243,147,37,.12);border:1px solid rgba(243,147,37,.6)}
 .gobar .gl{font:700 12px/1.3 Inter,sans-serif;color:#E6ECF5;flex:1;min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
 .gobar button{min-height:40px;white-space:nowrap}
 .stage[data-v="2"] .sfoot{display:none}
@@ -261,16 +261,16 @@ label{display:block;margin:0 0 6px}
 .hc{border-radius:16px;padding:14px 16px;background:rgba(0,26,51,.6);border:1px solid color-mix(in srgb,var(--c) 60%,transparent);margin-bottom:10px}
 .hc.fold{display:flex;align-items:center;gap:12px;width:100%;text-align:left;font:inherit;color:#fff;min-height:0;justify-content:flex-start;letter-spacing:0}
 .hc.fold .fx{flex:1;min-width:0}.hc .lt{color:var(--c)}
-.hc .fs{font:600 14px/1.35 Inter,sans-serif;margin-top:4px;color:var(--mute);display:block}
+.hc .fs{font:600 12px/1.35 Inter,sans-serif;margin-top:4px;color:var(--mute);display:block}
 .hc.done .fs{color:#fff}
 .hc .nx{font:800 12px Inter,sans-serif;color:var(--c)}
 .hc.open{background:rgba(0,26,51,.72);border:1.5px solid var(--c);display:flex;flex-direction:column;gap:12px}
 .hc.open .H{font-size:26px;line-height:1}
-.hc.open p{margin:0;font:500 14px/1.45 Inter,sans-serif;color:var(--mute)}
+.hc.open p{margin:0;font:500 12px/1.45 Inter,sans-serif;color:var(--mute)}
 .hc .row{display:flex;align-items:center;justify-content:space-between;gap:10px}
 .hc .row span{font:600 12px Inter,sans-serif;color:var(--dim)}
 .bnow{border-radius:14px;padding:12px 14px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);display:grid;gap:6px;margin-top:6px}
-.bnow div{font:500 13px/1.35 Inter,sans-serif;color:var(--mute)}.bnow em{font-style:normal;color:var(--dim)}
+.bnow div{font:500 11px/1.35 Inter,sans-serif;color:var(--mute)}.bnow em{font-style:normal;color:var(--dim)}
 .xp{border-radius:16px;padding:16px;background:rgba(0,26,51,.72);border:1.5px solid var(--c);display:flex;flex-direction:column;gap:12px;margin-bottom:10px}
 .xp .H{font-size:26px;line-height:1}
 .xp .hd{display:flex;align-items:center;gap:10px}.xp .num{font:700 13px Inter,sans-serif;letter-spacing:.14em;color:var(--c)}
@@ -278,12 +278,47 @@ label{display:block;margin:0 0 6px}
 .xp label{display:flex;align-items:center;gap:8px;font:800 13px Inter,sans-serif;margin:0}
 .xp textarea{min-height:58px}
 .said{border-top:1px solid rgba(255,255,255,.12);padding-top:10px;display:grid;gap:6px}
-.said div{font:500 13px/1.35 Inter,sans-serif;color:var(--mute)}.said em{font-style:normal;color:var(--dim)}
+.said div{font:500 11px/1.35 Inter,sans-serif;color:var(--mute)}.said em{font-style:normal;color:var(--dim)}
 .said .lk{justify-self:start;min-height:0;padding:0;background:none;border:0;color:#7FD4E8;font:600 13px Inter,sans-serif;text-decoration:underline}
 .xf{display:flex;align-items:center;gap:12px;width:100%;text-align:left;border-radius:16px;padding:14px 16px;background:rgba(0,26,51,.6);border:1px solid color-mix(in srgb,var(--c) 60%,transparent);margin-bottom:10px;font:inherit;color:#fff;justify-content:flex-start;letter-spacing:0;min-height:0}
 .xf .num{font:700 13px Inter,sans-serif;letter-spacing:.14em;color:var(--c)}.xf .fx{flex:1;min-width:0}
-.xf .ft{font:800 15px/1.3 Inter,sans-serif}.xf .fs{font:600 12px Inter,sans-serif;color:#9FB2C6;margin-top:3px;display:block}.xf.done .fs{color:#86EFAC}
+.xf .ft{font:800 15px/1.3 Inter,sans-serif}.xf .fs{font:600 10px Inter,sans-serif;color:#9FB2C6;margin-top:3px;display:block}.xf.done .fs{color:#86EFAC}
 .wait{border-radius:16px;padding:18px;border:1.5px dashed rgba(255,255,255,.25);color:var(--mute);font:500 15px/1.45 Inter,sans-serif}
+.ptoast{position:fixed;left:16px;right:16px;top:64px;z-index:20;max-width:528px;margin:0 auto;display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:16px;background:#0A2440;border:1px solid rgba(34,197,94,.55);box-shadow:0 12px 30px rgba(0,0,0,.45),0 0 22px rgba(34,197,94,.25);animation:ptin .35s ease-out;overflow:hidden}
+.ptoast .pt1{font:900 18px Archivo,sans-serif;font-stretch:62%;letter-spacing:.06em;text-transform:uppercase;color:#fff}
+.ptoast .pt2{font:500 12px Inter,sans-serif;color:var(--mute);margin-top:2px}
+.ptoast .pt3{font:800 10px Inter,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#86EFAC;white-space:nowrap}
+.ptoast i{position:absolute;left:14px;right:14px;bottom:0;height:2px;border-radius:2px;background:#22C55E;transform-origin:left;animation:ptbar 2.8s linear forwards}
+@keyframes ptin{from{opacity:0;transform:translateY(-10px)}to{opacity:1;transform:none}}
+@keyframes ptbar{from{transform:scaleX(1)}to{transform:scaleX(0)}}
+/* sorted cards: Smithers read box */
+.v3sort .nc{height:492px;gap:8px;padding:16px 20px}
+.v3sort .nc .tt{font-size:20px;line-height:1.02}
+.v3sort .nl{font:500 11px/1.3 Inter,sans-serif}.v3sort .nl.miss .tx{font-size:11px}.v3sort .nl .tx b{font-size:9px}
+.sread{margin-top:auto;border-radius:12px;padding:10px 12px 12px;background:rgba(143,163,191,.07);border:1px solid rgba(143,163,191,.18);display:grid;grid-template-columns:minmax(0,1fr);gap:8px}
+.sread .sh{display:flex;align-items:center;gap:8px}.sread .sh .lt{color:#8FA3BF;font-size:9px}
+.bpill{font:800 8px Inter,sans-serif;letter-spacing:.22em;color:#8FA3BF;padding:2px 7px;border-radius:999px;border:1px solid rgba(143,163,191,.45);background:rgba(143,163,191,.08)}
+.sread .fl{display:flex;align-items:center;gap:8px;font:500 12px Inter,sans-serif;color:#9FB2C6}
+.sread .ab{display:grid;gap:4px}.sread .abl{display:flex;justify-content:space-between;font:800 9px Inter,sans-serif;letter-spacing:.14em;text-transform:uppercase}
+.sread .abb{display:flex;height:5px;border-radius:999px;overflow:hidden;background:rgba(255,255,255,.08)}.sread .abb span{opacity:.7}
+.sread .pl{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;opacity:.5;white-space:nowrap}
+.sread .pl span{display:inline-flex;align-items:center;gap:6px;font:900 13px Archivo,sans-serif;font-stretch:62%;text-transform:uppercase;letter-spacing:.06em}
+/* clear the board */
+.clr{border-radius:18px;padding:20px 22px;background:rgba(0,26,51,.72);border:1px solid rgba(255,77,77,.45);margin-bottom:12px}
+.clr .opts{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
+.clr label.opt{display:flex;gap:12px;align-items:flex-start;border-radius:14px;padding:14px;background:rgba(0,26,51,.6);border:1px solid rgba(255,255,255,.14);cursor:pointer;margin:0}
+.clr label.opt:has(input:checked){border:1.5px solid var(--red);background:rgba(255,77,77,.08)}
+.clr input[type=radio]{width:20px;height:20px;accent-color:var(--red);flex:none;margin-top:2px}
+.clr .ot{font:900 22px Archivo,sans-serif;font-stretch:62%;text-transform:uppercase}
+.clr ul{margin:6px 0 0;padding-left:18px;font:500 13px/1.5 Inter,sans-serif;color:var(--mute)}
+.clr .rec{font:800 9px Inter,sans-serif;letter-spacing:.14em;color:var(--or);border:1px solid rgba(243,147,37,.6);border-radius:999px;padding:3px 8px;margin-left:6px;vertical-align:middle}
+.clr .row{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:14px}
+.clr .go{background:var(--red);border-color:var(--red);color:#2a0000}
+@media(max-width:820px){.clr .opts{grid-template-columns:1fr}}
+.modal .opt2{display:flex;gap:10px;align-items:flex-start;border-radius:12px;padding:10px 12px;border:1px solid rgba(255,255,255,.14);margin-top:10px;cursor:pointer;font:500 13px/1.4 Inter,sans-serif;color:var(--mute)}
+.modal .opt2 b{display:block;color:#fff;font:800 14px Inter,sans-serif}
+.modal .opt2:has(input:checked){border-color:var(--red);background:rgba(255,77,77,.08)}
+.modal .opt2 input{accent-color:var(--red);margin-top:3px}
 /* ---------- HOST ---------- */
 .host{padding:16px max(3vw,14px) 40px;max-width:1500px;margin:0 auto}
 .hbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:14px}
@@ -349,7 +384,7 @@ label{display:block;margin:0 0 6px}
   <div class="panel" style="display:flex;gap:18px;align-items:center;margin-top:12px;flex-wrap:wrap"><div class="qrbig" id="qrS"></div><div><p style="margin:0 0 10px">Save all three links somewhere safe. The board lives in these links. Host passcode: <b id="mPass"></b></p><button type="button" id="cpAll">Copy all links</button> <button type="button" id="dlQ">Download QR (SVG)</button></div></div>
  </section>
  <section id="recent" hidden style="margin-top:28px"><div class="lt">Boards made on this device</div><div id="recentL" class="links"></div></section>
- <div class="beta pbeta"><i></i><span class="bd"></span><span class="bw">LIVEBOARDS</span><span class="bp">BETA</span><span>An FFLDN product</span><i></i></div>
+ <div class="beta pbeta"><i></i><span class="F bF"></span><span class="bw">LIVEBOARDS</span><span class="bp">BETA</span><i></i></div>
 </main>
 
 <!-- SCREEN -->
@@ -378,10 +413,10 @@ label{display:block;margin:0 0 6px}
     <div class="xcards" id="xCards"></div>
    </div>
    <div class="v3sort">
-    <div class="vhead"><div><div class="vk" style="margin-bottom:8px">Sorted by Smithers</div><h1 class="H" style="font-size:44px">What needs to be <span class="o">true</span></h1>
+    <div class="vhead"><div><h1 class="H" style="font-size:40px">What needs to be <span class="o">true</span></h1>
      <p style="margin:8px 0 0;display:flex;align-items:center;gap:18px"><span style="font:700 16px Archivo,sans-serif;font-stretch:62%;text-transform:uppercase;letter-spacing:.04em">Idea <span style="color:var(--dim)">&times;</span> <span class="o">Execution</span> <span style="color:var(--dim)">&times;</span> <span class="o">Handover</span> <span style="color:var(--dim)">=</span> Innovation</span><span style="font:500 14px Inter,sans-serif;color:var(--mute)" id="sortSub">The biggest stoppers, sorted. Plus the best booster.</span></p></div>
      <span class="livepill off js-live"><span class="livedot"></span><span>LIVE</span></span></div>
-    <div class="ncards" id="nCards" style="margin-top:14px"></div>
+    <div class="ncards" id="nCards" style="margin-top:12px"></div>
     <div class="dx" id="dx" hidden><span class="lt"><svg width="14" height="14" viewBox="0 0 24 24" fill="#F39325" stroke="#F39325" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></svg>AI Empowered // Quick Diagnosis <i style="font-weight:600;letter-spacing:.1em">(Beta)</i></span><span id="dxT"></span></div>
    </div>
   </div>
@@ -389,7 +424,7 @@ label{display:block;margin:0 0 6px}
   <div class="ffmark"><span class="F"></span><span class="fw" style="color:#fff">Future Factory</span></div>
   <aside class="smc" id="smc" aria-label="Smithers facilitator" hidden></aside>
   <button class="hostin" id="hostIn" type="button">Host sign in</button>
-  <div class="beta"><i></i><span class="bd"></span><span class="bw">LIVEBOARDS</span><span class="bp">BETA</span><span>An FFLDN product</span><i></i></div>
+  <div class="beta"><i></i><span class="F bF"></span><span class="bw">LIVEBOARDS</span><span class="bp">BETA</span><i></i></div>
   <div id="ovs"></div>
  </div>
 </div>
@@ -414,7 +449,7 @@ label{display:block;margin:0 0 6px}
   <div id="xPhone"></div>
  </section>
  <p class="status" id="pStat">Connecting...</p>
- <div class="beta pbeta"><i></i><span class="bd"></span><span class="bw">LIVEBOARDS</span><span class="bp">BETA</span><span>An FFLDN product</span><i></i></div>
+ <div class="beta pbeta"><i></i><span class="F bF"></span><span class="bw">LIVEBOARDS</span><span class="bp">BETA</span><i></i></div>
 </main>
 
 <!-- HOST -->
@@ -444,7 +479,15 @@ label{display:block;margin:0 0 6px}
  <div class="banner" id="mBan" hidden><span>Merge: tap the idea to merge into</span><button type="button" id="mX">Cancel</button></div>
  <p class="note" style="margin:0 0 10px">Drag a card to another column to move it, or onto another card to merge. Buttons do the same on a phone. Starred ideas go to the top and weigh most with Smithers.</p>
  <div class="hgrid" id="hCols"></div>
- <div class="beta pbeta"><i></i><span class="bd"></span><span class="bw">LIVEBOARDS</span><span class="bp">BETA</span><span>An FFLDN product</span><i></i></div>
+ <section class="clr" id="clrBox" style="margin-top:20px">
+  <div style="display:flex;align-items:baseline;gap:14px;flex-wrap:wrap"><span class="lt" style="color:#FF9A9A">Clear the board</span><span class="note">Same QR code and links afterwards. A backup always downloads first.</span></div>
+  <div class="opts">
+   <label class="opt"><input type="radio" name="clrM" value="ideas"><div><div class="ot">Clear ideas</div><div style="font:600 13px Inter,sans-serif;color:#86EFAC;margin-top:4px">Best mid-session, or after a test run with the same people</div><ul><li>Removes every idea, star, top 3 pick and stop / supercharge line</li><li>Phones keep their names</li><li>Everyone goes back to Plot your course</li></ul></div></label>
+   <label class="opt"><input type="radio" name="clrM" value="full" checked><div><div class="ot">Full reset <span class="rec">Recommended for a new session</span></div><div style="font:600 13px Inter,sans-serif;color:var(--mute);margin-top:4px">For a new group, or the morning of the workshop</div><ul><li>Everything in Clear ideas</li><li>Every phone forgets its name and what it posted</li><li>First on the board resets, phones start at step 1</li></ul></div></label>
+  </div>
+  <div class="row"><span class="note" id="clrN"></span><span style="flex:1"></span><button type="button" class="go" id="clrGo">Back up and full reset</button></div>
+ </section>
+ <div class="beta pbeta"><i></i><span class="F bF"></span><span class="bw">LIVEBOARDS</span><span class="bp">BETA</span><i></i></div>
 </main>
 
 <div class="toast" id="toast" hidden></div>
@@ -2807,7 +2850,7 @@ function apply(e,at){
   case 'spot':S.spot=e.id?String(e.id):null;break;
   case 'sorted':S.sorted=!!e.v;break;
   case 'sort':S.sort={src:e.src==='server'?'server':'rules',cards:Array.isArray(e.cards)?e.cards.slice(0,3):null,at};break;
-  case 'clear':S.ideas.clear();S.order=[];S.top3=null;S.dx=null;S.spot=null;S.stage=1;S.sorted=false;S.sort=null;S.clearAt=Math.max(S.clearAt,at||0);if(TOPIC)ls.set('clr_'+TOPIC,S.clearAt);onClear();break;
+  case 'clear':S.ideas.clear();S.order=[];S.top3=null;S.dx=null;S.spot=null;S.stage=1;S.round=1;S.sorted=false;S.sort=null;S.clearAt=Math.max(S.clearAt,at||0);if(TOPIC)ls.set('clr_'+TOPIC,S.clearAt);onClear(e,at);break;
  }
 }
 /* children merged into a root (any depth) */
@@ -2906,6 +2949,8 @@ async function passHash(p){const d=await crypto.subtle.digest('SHA-256',new Text
 const isAuthed=()=>!!ls.get('auth_'+TOPIC,false);
 const stamp=()=>new Date().toISOString().slice(0,10);
 const slug=()=>(S.title||'board').replace(/[^a-z0-9]+/gi,'-').replace(/^-|-$/g,'');
+const lineCount=()=>[...S.ideas.values()].filter(alive).reduce((a,i)=>a+i.needs.length,0);
+const peopleCount=()=>{const u=new Set();S.ideas.forEach(i=>{if(!alive(i))return;if(i.by&&!i.seed)u.add(i.by.u);i.needs.forEach(n=>n.by&&u.add(n.by.u))});return u.size};
 function backupJSON(){return JSON.stringify({title:S.title,sub:S.sub,exported:new Date().toISOString(),top3:S.top3,sort:S.sort,diagnosis:S.dx,ideas:S.order.map(id=>S.ideas.get(id))},null,2)}
 
 /* ---------- Smithers: server first, rules as the fallback ---------- */
@@ -2962,6 +3007,7 @@ const FLAGS={1:{t:'Too many ideas, no focus',p:['Blueprint'],ph:'too many ideas 
  5:{t:'No funding or owner named',p:['Pulse'],ph:'nobody funds or owns them'},6:{t:'Untested bet, no proof yet',p:['LabX'],ph:'big bets go untested'},
  7:{t:'Starts well, then stalls',p:['Pulse'],ph:'they start well, then stall'},8:{t:'AI risk with no steering',p:['Control Tower.AI'],ph:'the AI moves faster than the steering'},
  9:{t:'Too few ideas, thin pipeline',p:['LabX'],ph:'the pipeline runs thin'},10:{t:'No clear why now',p:['Blueprint'],ph:'nobody can say why now'}};
+const PICON={'Blueprint':'<path d="M3 6l5 6-5 6M10 6l5 6-5 6M17 6l5 6-5 6" fill="none" stroke="#22D3EE" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>','Pulse':'<path d="M1 13h5l2.5-7 4 13 3-9 2 3h5.5" fill="none" stroke="#FF9F1C" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>','LabX':'<circle cx="7" cy="15" r="4.5" fill="none" stroke="#A3FF12" stroke-width="2"/><circle cx="15.5" cy="8" r="3" fill="none" stroke="#A3FF12" stroke-width="2"/><circle cx="19" cy="17" r="2" fill="#A3FF12"/>','Control Tower.AI':'<circle cx="12" cy="12" r="2.2" fill="#FF2E88"/><path d="M12 5.5a6.5 6.5 0 016.5 6.5M12 1.5A10.5 10.5 0 0122.5 12" fill="none" stroke="#FF2E88" stroke-width="2" stroke-linecap="round"/>'};
 const PROD={'Blueprint':{c:'#22D3EE',t:'put it on the plan'},'Pulse':{c:'#FF9F1C',t:'keeps it moving'},'LabX':{c:'#A3FF12',t:'6 to 8 week sprint'},'Control Tower.AI':{c:'#FF2E88',t:'steer the AI safely'}};
 function needsOf(ids){const out=[],seen=new Set();ids.forEach(id=>{const i=S.ideas.get(id);if(!i||!alive(i))return;[i,...(i.into?[]:kids(i))].forEach(x=>x.needs.forEach(n=>{if(!seen.has(n.id)){seen.add(n.id);out.push(n)}}))});return out.sort((a,b)=>(b.at||0)-(a.at||0))}
 function bestBoost(bs){if(!bs.length)return null;const sc=b=>bs.reduce((a,o)=>a+(o!==b&&similar(o.text,b.text)?2:0),0)+Math.min(b.text.length,90)/90;return [...bs].sort((a,b)=>sc(b)-sc(a)||(a.at||0)-(b.at||0))[0]}
@@ -2989,7 +3035,8 @@ function needsModel(){
   const o=S.sort&&S.sort.cards&&S.sort.cards.find(c=>c&&c.key===it.key);
   if(o){const byId=id=>all.find(n=>n.id===id);['F','A','H'].forEach(k=>{if(o[k]!==undefined)card.slot[k]=o[k]?byId(o[k]):null});if(o.B)card.boost=byId(o.B)||card.boost;if(Array.isArray(o.f))card.flags=o.f.map(Number).filter(f=>FLAGS[f]).slice(0,2)}
   if(!card.flags||!card.flags.length)card.flags=flagsFor(card,used);card.flags.forEach(f=>used.add(f));
-  card.prod=FLAGS[card.flags[0]]?FLAGS[card.flags[0]].p:['Blueprint'];
+  card.prod=[...new Set(card.flags.flatMap(f=>FLAGS[f]?FLAGS[f].p:[]))].slice(0,2);if(!card.prod.length)card.prod=['Blueprint'];
+  let a={H1:70,H2:45,H3:20}[card.h]||50;if(card.slot.H)a+=5;if(card.flags.includes(6))a-=5;if(o&&isFinite(+o.a))a=+o.a;card.sysA=Math.max(10,Math.min(90,Math.round(a)));
   return card});
 }
 function rulesRead(cards){
@@ -3054,7 +3101,7 @@ function screen(){
   if(v===1)bt=B('top3',run||IC.spark+'Smithers: top 3','pri')+B('spot',IC.spot+(picking?'Pick an idea':'Spotlight'))+B('refresh',IC.ref+'Refresh')+B('delall',IC.bin+'Delete all','pk');
   if(v===2){lab='Your call';bt=B('wall','Back to all ideas','wh')+B('top3',run||'Run Smithers again')+B('reset','Reset to Smithers')+B('drive',IC.dl+'Save to Drive','or')}
   if(v===3&&!S.sorted){lab='Excite';bt=B('sort',run||IC.spark+'Smithers: sort it','pri')+B('spot',IC.spot+(picking?'Pick a line':'Spotlight a line'))+B('back3','Back to top 3')+B('drive',IC.dl+'Save to Drive','or')}
-  if(v===3&&S.sorted){lab='Sorted';bt=B('dx',run||'Quick diagnosis','pri')+B('live','Back to live lines')+B('pulse','Export to Pulse')+B('drive',IC.dl+'Save to Drive','or')}
+  if(v===3&&S.sorted){lab='Sorted';bt=B('sort',run||'Sort again','pri')+B('live','Back to live lines')+B('pulse','Export to Pulse')+B('drive',IC.dl+'Save to Drive','or')}
   c.innerHTML=`<div class="hd"><div style="display:flex;align-items:center;gap:8px"><span class="sm" aria-hidden="true">S</span><span class="smn">Smithers</span></div><span class="lt" style="color:${v===1?'var(--dim)':'var(--or)'};letter-spacing:.1em">${lab}</span></div><div class="bt">${bt}</div>`;
  }
 
@@ -3106,15 +3153,18 @@ function screen(){
   if(S.stage===3&&S.sorted){
    const cards=needsModel();
    $('#sortSub').textContent=S.sort&&S.sort.src==='rules'?'The biggest stoppers, sorted by rules (Smithers server not set up). Plus the best booster.':'The biggest stoppers, sorted. Plus the best booster.';
-   $('#nCards').innerHTML=cards.length?cards.map((k,ix)=>`<section class="nc" style="--c:${HZ[k.h].c};height:420px;gap:10px;padding:16px 20px">
+   $('#nCards').innerHTML=cards.length?cards.map((k,ix)=>`<section class="nc" style="--c:${HZ[k.h].c}">
     <div class="nh"><span class="num">0${ix+1}</span><span class="lt" style="color:var(--c)">${HZ[k.h].n} // ${HZ[k.h].t}</span>${!k.sp?'<span class="yp">YOUR PICK</span>':k.star?`<span style="margin-left:auto;line-height:0" title="Starred">${IC.sstar('#FF2E88',18)}</span>`:''}</div>
     <div class="tt">${esc(k.x)}</div>
     ${CAT.map(c=>{const n=k.slot[c.k];return n?`<div class="nl" style="--tc:${c.c}"><span class="tag">${c.n}</span><span class="tx">${esc(n.text)}<b>${esc(n.by?.n||'')}</b></span></div>`:`<div class="nl miss" style="--tc:${c.c}"><span class="tag">${c.n}</span><span class="tx">${c.miss}</span></div>`}).join('')}
     ${k.boost?`<div class="nl boost"><span class="tag">Booster</span><span class="tx">${esc(k.boost.text)}<b>${esc(k.boost.by?.n||'')}</b></span></div>`:`<div class="nl boost miss"><span class="tag" style="border-style:dashed">Booster</span><span class="tx">Nobody has said what would supercharge it yet</span></div>`}
-    <div class="flags">${k.flags.map(f=>`<div>${IC.sstar('#F39325')}${esc(FLAGS[f].t)}</div>`).join('')}</div>
-    ${host?`<div class="nstep hostonly"><span class="lt" style="color:var(--dim);font-size:9px">Next step (host only)</span>${k.prod.map(p=>`<span class="pr" style="color:${PROD[p].c}">${p}</span>`).join('<span class="pt">+</span>')}<span class="pt">${k.prod.length>1?'agree it, then keep it moving':PROD[k.prod[0]].t}</span></div>`:''}
+    <div class="sread"><div class="sh"><span class="lt">Smithers read</span><span class="bpill">BETA</span></div>
+     <div style="display:grid;gap:3px">${k.flags.map(f=>`<div class="fl">${IC.sstar('#8FA3BF',12)}${esc(FLAGS[f].t)}</div>`).join('')}</div>
+     <div class="ab"><div class="abl"><span style="color:#22D3EE;opacity:.8">System A ${k.sysA}%</span><span style="color:#FF2E88;opacity:.8">${100-k.sysA}% System B</span></div><div class="abb"><span style="width:${k.sysA}%;background:#22D3EE"></span><span style="width:${100-k.sysA}%;background:#FF2E88"></span></div></div>
+     <div class="pl">${k.prod.map(p=>`<span style="color:${PROD[p].c}"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true">${PICON[p]}</svg>${p}</span>`).join('')}</div>
+    </div>
    </section>`).join(''):'<p class="v3empty">No ideas going to take-off yet.</p>';
-   $('#dx').hidden=!S.dx;if(S.dx)$('#dxT').textContent=S.dx.read;
+   $('#dx').hidden=true;
   }
   drawCard();drawSpot();
   stage.classList.toggle('picking',picking);
@@ -3176,7 +3226,7 @@ function screen(){
   const out=await runSmithers('sort',['Reading the stop and supercharge lines','Sorting funding, alignment, handover','Picking the best booster','Choosing two flags each'],'Clear for take-off',body,()=>null,3);
   if(!out)return;
   let e={t:'sort',src:out.src};
-  if(out.src==='server'&&out.res&&Array.isArray(out.res.cards)){e.cards=out.res.cards.slice(0,3).map((c,ix)=>({key:c.key||cards[ix]?.key,F:c.funding??c.F,A:c.alignment??c.A,H:c.handover??c.H,B:c.booster??c.B,f:(c.flags||c.f||[]).map(Number)}));if(!(await fits(e)))delete e.cards}
+  if(out.src==='server'&&out.res&&Array.isArray(out.res.cards)){e.cards=out.res.cards.slice(0,3).map((c,ix)=>({key:c.key||cards[ix]?.key,F:c.funding??c.F,A:c.alignment??c.A,H:c.handover??c.H,B:c.booster??c.B,a:c.systemA??c.a,f:(c.flags||c.f||[]).map(Number)}));if(!(await fits(e)))delete e.cards}
   send(e);apply(e);ev({t:'sorted',v:true});
  }
  async function runDx(){
@@ -3209,16 +3259,17 @@ function screen(){
  }
  function askDeleteAll(){
   const n=posted();
-  const d=dim('mdim');const o=ov(`<div class="lt" style="color:#7FD4E8">Delete all</div>
-   <div class="H" style="font-size:44px;line-height:.95;margin-top:14px">Delete all <span style="color:var(--red)">${n} idea${n===1?'':'s'}?</span></div>
-   <ul><li>A backup downloads first, so nothing is lost</li><li>The big screen and every phone clear at once</li><li>Starred ideas go too</li></ul>
-   <div class="mb"><button type="button" data-x="keep">Cancel</button><button type="button" class="del" data-x="go">Back up and delete</button></div>`,'modal');
+  const d=dim('mdim');const o=ov(`<div class="lt" style="color:#7FD4E8">Clear the board</div>
+   <div class="H" style="font-size:40px;line-height:.95;margin-top:12px">Clear <span style="color:var(--red)">${n} idea${n===1?'':'s'}?</span></div>
+   <label class="opt2"><input type="radio" name="dlm" value="ideas"><span><b>Clear ideas</b>Phones keep their names. Same group, same session.</span></label>
+   <label class="opt2"><input type="radio" name="dlm" value="full" checked><span><b>Full reset</b>Every phone forgets its name and posts. Best for a new group.</span></label>
+   <p style="font-size:13px">A backup downloads first. The QR code stays the same.</p>
+   <div class="mb"><button type="button" data-x="keep">Cancel</button><button type="button" class="del" data-x="go">Back up and clear</button></div>`,'modal');
   const close=()=>{d.remove();o.remove()};
   o.querySelector('[data-x=keep]').addEventListener('click',close);d.addEventListener('click',close);
-  o.querySelector('[data-x=go]').addEventListener('click',async()=>{download(`${stamp()} ${slug()} live board backup.json`,'application/json',backupJSON());await sleep(600);close();ev({t:'clear'});drawn.clear();toast('Backup saved. Board cleared.')});
+  o.querySelector('[data-x=go]').addEventListener('click',async()=>{const full=(o.querySelector('input[name=dlm]:checked')||{}).value!=='ideas';download(`${stamp()} ${slug()} live board backup.json`,'application/json',backupJSON());await sleep(600);close();ev({t:'clear',full});send({t:'round',r:1});drawn.clear();toast(full?'Backup saved. Full reset done.':'Backup saved. Board cleared.')});
   o.querySelector('[data-x=keep]').focus();
  }
-
  /* Save to Drive: PNG snapshot of screen 2 or 3 */
  async function saveDrive(){
   const name=`${stamp()} ${slug()} ${S.stage===3?'what needs to be true':'top 3'}.png`;
@@ -3282,7 +3333,7 @@ function screen(){
    <div class="err" id="lgE" role="alert"></div>
    <button class="pri" type="submit" style="width:100%;margin-top:8px;min-height:48px">Sign in</button>
    <div class="lk"><button type="button" class="lnk" data-x="skip">Skip: view big screen only</button><span style="color:var(--dim)">Passcode is in your host link</span></div></form>
-   <div class="sfoot">Human-led strategy. <b>AI empowered.</b></div><div class="beta"><i></i><span class="bd"></span><span class="bw">LIVEBOARDS</span><span class="bp">BETA</span><span>An FFLDN product</span><i></i></div>`;
+   <div class="sfoot">Human-led strategy. <b>AI empowered.</b></div><div class="beta"><i></i><span class="F bF"></span><span class="bw">LIVEBOARDS</span><span class="bp">BETA</span><i></i></div>`;
   stage.appendChild(o);o.querySelector('#lgP').focus();
   o.querySelector('[data-x=skip]').addEventListener('click',()=>o.remove());
   o.querySelector('form').addEventListener('submit',async e=>{e.preventDefault();const p=o.querySelector('#lgP').value;
@@ -3328,14 +3379,20 @@ function phone(){
  const me={u:ls.get('u_'+TOPIC,null)||rand(12)};ls.set('u_'+TOPIC,me.u);$('#myN').value=ls.get('n_'+TOPIC,'');
  const myName=()=>clip(ls.get('n_'+TOPIC,''),24);
  const myH=ls.get('mh2_'+TOPIC,{});/* horizon -> my idea text */
- onClear=()=>{for(const k in myH)delete myH[k];ls.set('mh2_'+TOPIC,myH);outbox=outbox.filter(e=>e.t!=='idea'&&e.t!=='need');ls.set('o_'+TOPIC,outbox);hz=null;openX=null;setTimeout(drawAll,0)};
+ onClear=(e,at)=>{const seen=ls.get('clrh_'+TOPIC,0);if(at&&at<=seen){setTimeout(drawAll,0);return}if(at)ls.set('clrh_'+TOPIC,at);
+  for(const k in myH)delete myH[k];ls.set('mh2_'+TOPIC,myH);outbox=outbox.filter(e=>e.t!=='idea'&&e.t!=='need');ls.set('o_'+TOPIC,outbox);hz=null;openX=null;
+  if(e&&e.full){try{localStorage.removeItem('n_'+TOPIC)}catch(_){}$('#myN').value='';editName=false;ptoast('Fresh start','The board has been reset. Add your first name to join.','')}
+  setTimeout(drawAll,0)};
+ function ptoast(a,b,n){document.querySelectorAll('.ptoast').forEach(x=>x.remove());const d=document.createElement('div');d.className='ptoast';d.setAttribute('role','status');
+  d.innerHTML=`<svg width="30" height="30" viewBox="0 0 24 24" aria-hidden="true" style="flex:none"><circle cx="12" cy="12" r="11" fill="#22C55E"/><path d="M7 12.5l3.2 3.2L17 9" stroke="#001A33" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><div style="flex:1;min-width:0"><div class="pt1">${esc(a)}</div><div class="pt2">${esc(b)}</div></div>${n?`<span class="pt3">${esc(n)}</span>`:''}<i></i>`;
+  document.body.appendChild(d);setTimeout(()=>d.remove(),2900)}
  const typing=()=>{const a=document.activeElement;return a&&a.tagName==='TEXTAREA'&&a.value.length>0};
  function drawMe(){const n=myName(),show=!n||editName;$('#meBox').hidden=!show;$('#meLine').hidden=show;$('#myNm').textContent=n;
   const p=S.people.get(me.u);[$('#myDot'),$('#myDot2')].forEach(d=>d.style.background=p?p.c:'#38BDF8')}
  const saveName=()=>{const v=clip($('#myN').value,24);if(!v){$('#myN').focus();return false}ls.set('n_'+TOPIC,v);editName=false;drawAll();return true};
  $('#myOk').addEventListener('click',saveName);$('#myN').addEventListener('keydown',e=>{if(e.key==='Enter')saveName()});
  $('#myCh').addEventListener('click',()=>{editName=true;drawMe();$('#myN').focus()});
- const needName=()=>{if(myName())return false;$('#meBox').hidden=false;$('#myN').focus();toast('Add your first name first');return true};
+ const needName=()=>{if(myName())return false;$('#meBox').hidden=false;$('#myN').focus();return true};
  /* round 1 */
  function drawR1(){
   const done=HK.filter(k=>myH[k]).length;$('#r1Bar').style.width=(done/3*100)+'%';$('#r1N').textContent=done+' of 3';
@@ -3351,7 +3408,7 @@ function phone(){
   const t=$('#iT');if(t){t.value=keep;const ok=()=>{$('#iN').textContent=t.value.length+' / 140'};t.addEventListener('input',ok);ok();
    $('#iGo').addEventListener('click',()=>{if(needName())return;const text=clip(t.value,140);if(text.length<2){t.focus();return}
     send({t:'idea',id:rand(10),h:hz,text,by:{u:me.u,n:myName()}});myH[hz]=text;ls.set('mh2_'+TOPIC,myH);t.value='';drawR1.reopen=false;
-    const next=HK.find(k=>!myH[k]);toast(next?'Posted. Now '+HZ[next].n+': '+HZ[next].t:'Posted. All three horizons done');hz=null;drawR1()})}
+    const next=HK.find(k=>!myH[k]);ptoast('Posted','On the big screen now, with your name.',next?'Next: '+HZ[next].t:'All 3 done');hz=null;drawR1()})}
   const ideas=[...S.ideas.values()].filter(i=>alive(i)&&!i.seed&&!i.hidden&&!i.into&&i.by?.u!==me.u).sort((a,b)=>(b.at||0)-(a.at||0));
   $('#bNow').hidden=!posted();
   $('#bNow').innerHTML=`<span class="lt" style="color:#8FA3BF;font-size:10px">On the board now · ${posted()} idea${posted()===1?'':'s'}</span>${ideas.slice(0,2).map(i=>`<div>${esc(i.label||i.text)} <em>· ${esc(i.by?.n||'Guest')}</em></div>`).join('')}<em style="font:500 12px Inter,sans-serif;color:var(--dim)">Similar to yours? Post anyway: Smithers groups them.</em>`;
@@ -3384,7 +3441,7 @@ function phone(){
    $('#xGo').addEventListener('click',()=>{if(needName())return;const s=clip($('#xS').value,140),b=clip($('#xB').value,140);if(s.length<2&&b.length<2){$('#xS').focus();return}
     if(s.length>1)send({t:'need',id:rand(10),idea:openX,k:'s',text:s,by:{u:me.u,n:myName()}});
     if(b.length>1)send({t:'need',id:rand(10),idea:openX,k:'b',text:b,by:{u:me.u,n:myName()}});
-    $('#xS').value='';$('#xB').value='';toast('Posted. On the big screen now.');
+    $('#xS').value='';$('#xB').value='';{const fw=forwardItems(),ix=fw.findIndex(x=>x.key===openX),nx=fw.slice(ix+1).concat(fw.slice(0,ix)).find(x=>{const q=mineOn(x.key);return !(q.s&&q.b)});ptoast('Posted','On the big screen now, with your name.',nx?'Next: 0'+(fw.indexOf(nx)+1):'')}
     setTimeout(()=>{const m=mineOn(openX);if(m.s&&m.b){const nx=forwardItems().find(x=>{const q=mineOn(x.key);return !(q.s&&q.b)});if(nx)openX=nx.key}drawR2()},400)})}
  }
  $('#xPhone').addEventListener('click',e=>{const f=e.target.closest('.xf');if(f){openX=f.dataset.x;drawR2();return}const a=e.target.closest('[data-all]');if(a){const k=a.dataset.all;seeAll.has(k)?seeAll.delete(k):seeAll.add(k);drawR2()}});
@@ -3417,6 +3474,7 @@ function host(){
   $('#hSes').textContent=[S.title,S.sub].filter(Boolean).join(' // ');
   document.querySelectorAll('[data-r]').forEach(b=>b.classList.toggle('on',+b.dataset.r===S.round));
   $('#hCount').textContent=posted();
+  $('#clrN').textContent=`${posted()} ideas · ${lineCount()} lines · ${peopleCount()} people`;
   $('#hCols').innerHTML=colsHTML('host',showHidden);
   $('#mBan').hidden=!mergeFrom;
   if(mergeFrom)document.querySelectorAll('#hCols .card').forEach(c=>{if(c.dataset.id!==mergeFrom)c.classList.add('pickme')});
@@ -3461,6 +3519,12 @@ function host(){
   msg(await copy(t)?'Copied. Paste into Pulse.':'Copy failed')});
  $('#xJson').addEventListener('click',()=>download(`${stamp()} ${slug()} live board.json`,'application/json',backupJSON()));
  $('#xQr').addEventListener('click',()=>download(`${slug()} join QR.svg`,'image/svg+xml',qrSvg(J)));
+ const clrMode=()=>(document.querySelector('input[name=clrM]:checked')||{}).value||'full';
+ document.querySelectorAll('input[name=clrM]').forEach(r=>r.addEventListener('change',()=>{$('#clrGo').textContent=clrMode()==='full'?'Back up and full reset':'Back up and clear ideas'}));
+ $('#clrGo').addEventListener('click',async()=>{const full=clrMode()==='full',n=posted();
+  if(!confirm((full?'Full reset':'Clear ideas')+': remove '+n+' idea'+(n===1?'':'s')+(full?' and reset every phone':'')+'?\n\nA backup downloads first. The QR code stays the same.'))return;
+  download(`${stamp()} ${slug()} live board backup.json`,'application/json',backupJSON());await sleep(600);
+  const ev={t:'clear',full};send(ev);apply(ev);send({t:'stage',s:1});send({t:'round',r:1});draw();msg(full?'Backup saved. Full reset done.':'Backup saved. Ideas cleared.')});
  draw();start().then(()=>setTimeout(()=>booted=true,800));
 }
 
