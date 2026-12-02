@@ -67,8 +67,9 @@ label{display:block;margin:0 0 6px}
 .cards[data-d="4"]{display:grid;grid-template-columns:1fr 1fr;align-content:start}.cards[data-d="4"] .mg{display:none}
 
 /* ---------- SCREEN: fixed 1280x720 stage scaled to fit ---------- */
-#screen{position:fixed;inset:0;display:grid;place-items:center;overflow:hidden;background:#000}
-.stage{width:1280px;height:720px;flex:none;position:relative;overflow:hidden;padding:48px 72px 0;transform-origin:center;
+#screen{position:fixed;inset:0;overflow:hidden;background:#000}
+#screen>.stage{position:absolute;left:50%;top:50%}
+.stage{width:1280px;height:720px;flex:none;position:relative;overflow:hidden;padding:48px 72px 0;transform-origin:center;transform:translate(-50%,-50%);
  background:radial-gradient(ellipse 48% 90% at 0% 30%,rgba(205,100,170,.62),transparent 100%),radial-gradient(ellipse 48% 60% at 100% 80%,rgba(160,70,120,.65),transparent 100%),linear-gradient(180deg,#003865 0,#001A33 70%,#000F1F 100%)}
 .stage .view{display:none}.stage[data-v="1"] .v1,.stage[data-v="2"] .v2,.stage[data-v="3"] .v3{display:block}
 .stage .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) 196px;gap:14px;margin-top:8px}
@@ -2933,7 +2934,7 @@ async function callServer(task,body,signal){
 function screen(){
  $('#screen').hidden=false;
  const stage=$('#stage'),ovs=$('#ovs');
- const fit=()=>{const s=Math.min(innerWidth/1280,innerHeight/720);stage.style.transform=`scale(${s})`};fit();addEventListener('resize',fit);
+ const fit=()=>{const s=Math.min(innerWidth/1280,innerHeight/720);stage.style.transform=`translate(-50%,-50%) scale(${s})`};fit();addEventListener('resize',fit);
  const qr=qrSvg(linkFor('j',TOPIC,RAWKEY));document.querySelectorAll('.js-qr').forEach(e=>e.innerHTML=qr);
  let host=isAuthed(),job=null,picking=false,pend=null;
  onLive=v=>document.querySelectorAll('.js-live').forEach(el=>pill(el,v));
@@ -3101,9 +3102,9 @@ function screen(){
   toast('Taking the snapshot...');
   try{
    const lib=await loadSnap();
-   stage.classList.add('snap');const tf=stage.style.transform;stage.style.transform='none';
+   stage.classList.add('snap');const tf=stage.style.transform,ps=stage.style.cssText;stage.style.transform='none';stage.style.left='0';stage.style.top='0';
    let blob;try{blob=await lib.toBlob(stage,{width:1280,height:720,pixelRatio:2,cacheBust:true,filter:n=>!(n.classList&&(n.classList.contains('hostonly')||n.classList.contains('smc')||n.classList.contains('hostin')||n.classList.contains('utoast')||n.classList.contains('stoast')||n.classList.contains('pickbar')))})}
-   finally{stage.style.transform=tf;stage.classList.remove('snap')}
+   finally{stage.style.cssText=ps;stage.style.transform=tf;stage.classList.remove('snap')}
    if(!blob)throw new Error('no image');
    if(dir){const fh=await dir.getFileHandle(name,{create:true});const w=await fh.createWritable();await w.write(blob);await w.close();toast('Saved to your Drive folder: '+name)}
    else{download(name,'image/png',blob);toast('Downloaded: '+name)}
