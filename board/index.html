@@ -391,7 +391,7 @@ label{display:block;margin:0 0 6px}
   </div>
   <div class="panel" style="display:flex;gap:18px;align-items:center;margin-top:12px;flex-wrap:wrap"><div class="qrbig" id="qrS"></div><div><p style="margin:0 0 10px">Save all three links somewhere safe. The board lives in these links. Host passcode: <b id="mPass"></b></p><button type="button" id="cpAll">Copy all links</button> <button type="button" id="dlQ">Download QR (SVG)</button></div></div>
  </section>
- <section id="recent" hidden style="margin-top:28px"><div class="lt">Boards made on this device</div><div id="recentL" class="links"></div></section>
+ <section id="recent" hidden style="margin-top:28px"><div class="lt">Boards made on this device<span id="recentN"></span></div><div id="recentL" class="links"></div></section>
  <div class="beta pbeta"><i></i><span class="F bF"></span><span class="bw">LIVEBOARDS</span><span class="bp">BETA</span><i></i></div>
 </main>
 
@@ -3599,7 +3599,10 @@ function host(){
 function setup(){
  $('#setup').hidden=false;
  const rec=ls.get('boards',[]);
- const showRec=()=>{$('#recent').hidden=!rec.length;$('#recentL').innerHTML=rec.slice(-6).reverse().map(r=>`<div class="panel link"><div><div class="lt" style="color:var(--or)">${esc(r.title)} · ${esc(r.made)}</div></div><div class="tools"><a class="btn" target="_blank" rel="noopener" href="${esc(linkFor('h',r.t,r.k,r.title,r.sub,r.p))}">Host</a><a class="btn" target="_blank" rel="noopener" href="${esc(linkFor('s',r.t,r.k,r.title,r.sub))}">Screen</a></div></div>`).join('')};showRec();
+ const showRec=()=>{$('#recent').hidden=!rec.length;$('#recentN').textContent=rec.length>1?' ('+rec.length+')':'';$('#recentL').innerHTML=rec.map((r,i)=>[r,i]).reverse().map(([r,i])=>`<div class="panel link"><div><div class="lt" style="color:var(--or)">${esc(r.title)} · ${esc(r.made)}</div></div><div class="tools"><a class="btn" target="_blank" rel="noopener" href="${esc(linkFor('h',r.t,r.k,r.title,r.sub,r.p))}">Host</a><a class="btn" target="_blank" rel="noopener" href="${esc(linkFor('s',r.t,r.k,r.title,r.sub))}">Screen</a><button type="button" class="btn" data-del="${esc(r.t)}" style="color:#FF8FB1;border-color:rgba(255,143,177,.5)">Delete</button></div></div>`).join('')};showRec();
+ $('#recentL').addEventListener('click',e=>{const b=e.target.closest('[data-del]');if(!b)return;const i=rec.findIndex(r=>r.t===b.dataset.del);if(i<0)return;const r=rec[i];
+  if(!confirm('Delete "'+(r.title||'this board')+'" ('+r.made+') from this list?\n\nThis only removes the saved links on this device. Copy the host link first if you may need it again. Anyone who already has a link can still open the board until the relay forgets it (about 12 hours).'))return;
+  rec.splice(i,1);ls.set('boards',rec);showRec();toast('Board deleted from this list')});
  let cur=null;
  $('#fp').value=rand(4)+'-'+rand(4);$('#fv').value=smithersServer();
  $('#newf').addEventListener('submit',async e=>{e.preventDefault();
