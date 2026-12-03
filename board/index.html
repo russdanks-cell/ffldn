@@ -2982,7 +2982,13 @@ var qrcode = function() {
 const $=s=>document.querySelector(s);
 const HZ={H1:{n:'Horizon 1',t:'The core',c:'#22C55E'},H2:{n:'Horizon 2',t:'Next',c:'#86EFAC'},H3:{n:'Horizon 3',t:'Future',c:'#F59E0B'}};
 const HK=Object.keys(HZ);
-const RELAY=(location.hostname==='localhost'&&new URLSearchParams(location.search).get('relay'))||'https://ntfy.sh/';
+const RELAY_PUB=(location.hostname==='localhost'&&new URLSearchParams(location.search).get('relay'))||'https://ntfy.sh/';
+/* our own relay on the Smithers server is used while the server answers; ntfy.sh is the automatic fallback (no key needed) */
+let OWN_UP=false;
+const relayBase=()=>{const s=smithersServer();return s&&OWN_UP?s+'/relay/':RELAY_PUB};
+let ownTry=0;
+async function ownCheck(){const srv=smithersServer();let up=false;if(srv){try{up=(await fetch(srv+'/live-board/status',{signal:tmo(4000),cache:'no-store'})).ok}catch(_){}}ownSet(up);return up}
+function ownSet(up){if(up===OWN_UP)return;OWN_UP=up;if(typeof relayChanged==='function')relayChanged()}
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const clip=(s,n)=>String(s??'').replace(/\s+/g,' ').trim().slice(0,n);
 const rand=n=>{const a='abcdefghijkmnpqrstuvwxyz23456789';return Array.from(crypto.getRandomValues(new Uint8Array(n)),b=>a[b%a.length]).join('')};
@@ -3074,30 +3080,32 @@ function namesOf(ids){const seen=new Set(),out=[];ids.forEach(id=>{const i=S.ide
 function nameLine(ns){if(!ns.length)return '';if(ns.length<=2)return ns.join(', ');const r=ns.length-2;return ns.slice(0,2).join(', ')+' + '+r+' other'+(r===1?'':'s')}
 
 /* ---------- relay (ntfy.sh): poll once, then live stream; outbox with retry ---------- */
-const seen=new Set();let lastId=null,chain=Promise.resolve(),es=null,retry=1500,live=false,onChange=()=>{},onLive=()=>{};
+const seen=new Set(),seenM=new Set();let lastId=null,chain=Promise.resolve(),es=null,retry=1500,live=false,onChange=()=>{},onLive=()=>{};
 let cache=[],lastStream=0,lastPollOk=0,pollGap=15000,wakeFlush=null,ROLE='',ME_U='';
 function ingest(m){
- if(!m||m.event!=='message'||!m.id||seen.has(m.id))return;
- seen.add(m.id);lastId=m.id;
+ if(!m||m.event!=='message'||!m.id||seen.has(m.id)||seenM.has(m.message))return;
+ seen.add(m.id);seenM.add(m.message);lastId=m.id;
  chain=chain.then(async()=>{const e=await unseal(m.message);if(e&&e.t){apply(e,m.time||Date.now()/1000);const rec={id:m.id,time:m.time,event:'message',message:m.message};if(e.t==='clear')cache=[];cache.push(rec);if(cache.length%5===0||e.t!=='idea')ls.set('c_'+TOPIC,cache.slice(-600));sched()}});
 }
 let raf=0;function sched(){if(!raf)raf=setTimeout(()=>{raf=0;onChange()},40)}
 /* poll: everything after the last message we saw (cheap when nothing is new) */
-async function poll(){
- try{const r=await fetch(RELAY+TOPIC+'/json?poll=1&since='+(lastId||'all'),{cache:'no-store',signal:tmo(8000)});
+async function poll(base){
+ try{const r=await fetch((base||relayBase())+TOPIC+'/json?poll=1&since='+(base?'all':(lastId||'all')),{cache:'no-store',signal:tmo(8000)});
   if(r.status===429){pollGap=60000;return false}
   if(!r.ok)throw r.status;pollGap=15000;
-  (await r.text()).split('\n').forEach(l=>{if(l.trim())try{ingest(JSON.parse(l))}catch(e){}});lastPollOk=Date.now();return true}catch(e){return false}
+  const keep=lastId;(await r.text()).split('\n').forEach(l=>{if(l.trim())try{ingest(JSON.parse(l))}catch(e){}});if(base)lastId=keep;else lastPollOk=Date.now();return true}catch(e){if(!base&&OWN_UP)ownSet(false);return false}
 }
 function connect(){
  try{es&&es.close()}catch(e){}
- es=new EventSource(RELAY+TOPIC+'/sse?since='+(lastId||'all'));lastStream=Date.now();
+ es=new EventSource(relayBase()+TOPIC+'/sse?since='+(lastId||'all'));lastStream=Date.now();
  es.onopen=()=>{retry=1500;lastStream=Date.now();setLive(true)};
  es.onmessage=ev=>{lastStream=Date.now();try{ingest(JSON.parse(ev.data))}catch(e){}};
  es.addEventListener('keepalive',()=>{lastStream=Date.now()});
  es.onerror=()=>{setLive(false);try{es.close()}catch(e){}setTimeout(connect,retry);retry=Math.min(retry*2,20000)};
 }
 function setLive(v){live=v;onLive(v)}
+/* the relay changed (own server <-> ntfy.sh): ids differ, so ask for everything and let seenM drop repeats */
+function relayChanged(){const was=OWN_UP?RELAY_PUB:(smithersServer()?smithersServer()+'/relay/':'');lastId=null;lastPollOk=0;try{es&&es.close()}catch(e){}if(TOPIC){connect();poll();if(was)poll(was);if(pes)watchPresence()}}
 /* the relay is answering: the live stream is open, or a check worked in the last 40 seconds */
 const relayOk=()=>live||Date.now()-lastPollOk<40000;
 let outbox=[],flushing=false,onOut=()=>{};
@@ -3106,10 +3114,10 @@ const kick=()=>{if(flushing){wakeFlush&&wakeFlush()}else flush()};
 async function flush(){
  if(flushing)return;flushing=true;let wait=1500;
  while(outbox.length){
-  try{const r=await fetch(RELAY+TOPIC,{method:'POST',body:await seal(outbox[0]),signal:tmo(10000)});if(!r.ok)throw r.status;
+  try{const r=await fetch(relayBase()+TOPIC,{method:'POST',body:await seal(outbox[0]),signal:tmo(10000)});if(!r.ok)throw r.status;
    try{const j=await r.json();if(j&&j.time)SKEW=j.time*1000-Date.now()}catch(_){}
    outbox.shift();ls.set('o_'+TOPIC,outbox);wait=1500;onOut()}
-  catch(err){onOut(true);await Promise.race([sleep(wait),new Promise(ok=>wakeFlush=ok)]);wakeFlush=null;wait=Math.min(wait*2,20000)}
+  catch(err){if(OWN_UP)ownSet(false);onOut(true);await Promise.race([sleep(wait),new Promise(ok=>wakeFlush=ok)]);wakeFlush=null;wait=Math.min(wait*2,20000)}
  }
  flushing=false;onOut();
 }
@@ -3123,7 +3131,7 @@ async function start(){
  S.clearAt=ls.get('clr_'+TOPIC,0);S.closed=ls.get('cl_'+TOPIC,false);
  cache=ls.get('c_'+TOPIC,[]);const old=cache;cache=[];old.forEach(ingest);
  outbox=ls.get('o_'+TOPIC,[]);if(outbox.length)flush();
- await poll();await chain;connect();
+ await ownCheck();await poll();await chain;connect();
  addEventListener('online',()=>{retry=1500;refreshNow()});
  addEventListener('pageshow',refreshNow);addEventListener('focus',refreshNow);
  document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')refreshNow()});
@@ -3140,7 +3148,7 @@ async function beat(why,extra){
  if(!TOPIC||!KEY||!ROLE)return;
  const now=Date.now();if(now-lastBeat<8000&&why!=='force')return;lastBeat=now;
  const e={t:'hi',u:ME_U,r:ROLE,n:MYNAME(),v:VER,q:outbox.length,st:document.visibilityState!=='visible'?'away':TYPING()?'typing':'active',x:rand(4),...extra};
- try{const r=await fetch(RELAY+TOPIC+'-p',{method:'POST',body:await seal(e),signal:tmo(8000)});if(r.ok){try{const j=await r.json();if(j&&j.time)SKEW=j.time*1000-Date.now()}catch(_){}}}catch(_){}
+ try{const r=await fetch(relayBase()+TOPIC+'-p',{method:'POST',body:await seal(e),signal:tmo(8000)});if(r.ok){try{const j=await r.json();if(j&&j.time)SKEW=j.time*1000-Date.now()}catch(_){}}}catch(_){}
 }
 const beatSoon=()=>{clearTimeout(beatT);beatT=setTimeout(()=>beat('force'),700)};
 function startBeats(role,u,nameFn,typingFn){
@@ -3150,7 +3158,7 @@ function startBeats(role,u,nameFn,typingFn){
 }
 function watchPresence(){
  try{pes&&pes.close()}catch(e){}
- pes=new EventSource(RELAY+TOPIC+'-p/sse?since=10m');
+ pes=new EventSource(relayBase()+TOPIC+'-p/sse?since=10m');
  pes.onmessage=async ev=>{try{const m=JSON.parse(ev.data);if(m.event!=='message')return;const e=await unseal(m.message);if(!e||e.t!=='hi')return;
    if(e.pf){pfEcho(e.pf);return}
    if(!e.u)return;const u=String(e.u).slice(0,24),p=PEOPLE.get(u)||{u};
@@ -3168,6 +3176,7 @@ function paintSrv(state){const s=state||SRV,x=SRVT[s];document.querySelectorAll(
 async function srvCheck(){
  let s='off';const srv=smithersServer();let up=false;
  if(srv){try{const r=await fetch(srv+'/live-board/status',{signal:tmo(4000),cache:'no-store'});up=r.ok}catch(_){}}
+ ownSet(up);
  s=relayOk()?(up?'online':'backup'):'off';
  if(s!==SRV){SRV=s;paintSrv()}
  return s;
@@ -4097,6 +4106,7 @@ function setup(){
  $('#fp').value=rand(4)+'-'+rand(4);$('#fv').value=smithersServer();
  $('#newf').addEventListener('submit',async e=>{e.preventDefault();
   const btn=e.submitter||$('#newf button');btn.disabled=true;btn.textContent='Creating...';
+  await ownCheck();
   TOPIC='ffldn-'+rand(14);const k=b64u.enc(crypto.getRandomValues(new Uint8Array(16)));await useKey(k);
   const title=clip($('#ft').value,60),sub=clip($('#fs').value,60),pw=clip($('#fp').value,40);
   const srv=clip($('#fv').value,200);if(srv&&/^https?:\/\//i.test(srv))ls.set(SRV_KEY,srv);
