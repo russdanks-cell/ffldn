@@ -353,6 +353,130 @@ label{display:block;margin:0 0 6px}
 .card.pickme{cursor:copy;box-shadow:0 0 0 2px var(--or)}
 @media(max-width:820px){.hgrid{grid-template-columns:1fr}}
 
+/* ---------- v2.4: halos (slow and calm, about 2 seconds, never a flash) ---------- */
+@keyframes halo{0%{box-shadow:0 0 0 0 var(--hc,#F39325)}70%{box-shadow:0 0 0 14px rgba(0,0,0,0)}100%{box-shadow:0 0 0 0 rgba(0,0,0,0)}}
+@keyframes haloT{0%{box-shadow:0 0 0 0 var(--hc,#22C55E)}70%{box-shadow:0 0 0 7px rgba(0,0,0,0)}100%{box-shadow:0 0 0 0 rgba(0,0,0,0)}}
+@keyframes haloS{0%{box-shadow:0 0 0 0 var(--hc,#F39325)}70%{box-shadow:0 0 0 9px rgba(0,0,0,0)}100%{box-shadow:0 0 0 0 rgba(0,0,0,0)}}
+@keyframes haloStage{0%{box-shadow:0 0 0 0 var(--sc),0 0 16px color-mix(in srgb,var(--sc) 60%,transparent)}70%{box-shadow:0 0 0 12px rgba(0,0,0,0),0 0 16px color-mix(in srgb,var(--sc) 60%,transparent)}100%{box-shadow:0 0 0 0 rgba(0,0,0,0),0 0 16px color-mix(in srgb,var(--sc) 60%,transparent)}}
+.halo{animation:halo 2s ease-out infinite}
+.haloT{animation:haloT 2s ease-out infinite}
+.haloS{animation:haloS 2.2s ease-out infinite}
+.livepill{--hc:var(--pink);animation:halo 2s ease-out infinite}
+.livedot{--hc:var(--pink);animation:haloT 2s ease-out infinite}
+.livepill.off,.livepill.off .livedot{animation:none}
+.prog .st.on{animation:haloStage 2s ease-out infinite}
+.t3.fwd.smp{--hc:#F39325;animation:haloS 2.2s ease-out infinite}
+.sread{--hc:#F39325;animation:haloS 2.2s ease-out infinite}
+@media (prefers-reduced-motion:reduce){.halo,.haloT,.haloS,.livepill,.livedot,.prog .st.on,.t3.fwd.smp,.sread,.srv .sdot,.tring{animation:none!important}}
+/* server status light */
+.srv{display:inline-flex;align-items:center;gap:6px;font:700 10px Inter,sans-serif;letter-spacing:.04em;text-transform:none;white-space:nowrap;color:#86EFAC}
+.srv .sdot{width:7px;height:7px;border-radius:50%;background:#22C55E;box-shadow:0 0 6px #22C55E;flex:none;--hc:#22C55E;animation:haloT 2s ease-out infinite}
+.srv b{font-weight:700}
+.srv.warn{color:#FFC27A}.srv.warn .sdot{background:#F39325;box-shadow:0 0 6px #F39325;animation:none}
+.srv.bad{color:#FF9A9A}.srv.bad .sdot{background:#FF4D4D;box-shadow:0 0 6px #FF4D4D;animation:none}
+.beta .bv{font:600 9px Inter,sans-serif;letter-spacing:.14em}
+/* round timer */
+.tmr{display:inline-flex;align-items:center;gap:8px;white-space:nowrap}
+.tring{width:22px;height:22px;border-radius:50%;display:inline-grid;place-items:center;flex:none}
+.tring b{width:14px;height:14px;border-radius:50%;background:#02213f;display:block}
+.tmr .tt{font:800 15px Inter,sans-serif;font-variant-numeric:tabular-nums;color:#fff}
+.tmr .tl{font:600 12px Inter,sans-serif;color:var(--mute)}
+.tmr.end .tt{color:#FF9A9A}.tmr.paused .tt{opacity:.7}
+.stage.tm .prog{width:944px}
+#sTimer{position:absolute;left:1028px;top:12px;width:180px;height:32px;display:flex;align-items:center;justify-content:flex-end;z-index:2}
+.ptimer{display:flex;align-items:center;justify-content:center;padding:8px 14px;border-radius:999px;border:1.5px solid rgba(255,255,255,.18);background:rgba(255,255,255,.05);margin-bottom:14px}
+.ptimer .tring{width:26px;height:26px}.ptimer .tring b{width:17px;height:17px}.ptimer .tt{font-size:22px}.ptimer .tl{font-size:13px}.ptimer .tmr{gap:10px}
+/* phone extras */
+.psub{display:flex;gap:8px;margin:-8px 0 16px;flex-wrap:wrap}
+.psub button{min-height:36px;padding:4px 14px;font-size:12px}
+.psub button em{font-style:normal;margin-left:6px;padding:0 7px;border-radius:999px;background:var(--or);color:#1a0d00}
+.psub .votebtn{background:var(--or);border-color:var(--or);color:#1a0d00;flex:1}
+.psub button.on{background:#fff;color:var(--navy);border-color:#fff}
+.nmerr{margin-top:8px;font:700 13px Inter,sans-serif;color:#FF8FBF}
+.pmsg{margin:0 0 14px;padding:12px 14px;border-radius:12px;background:rgba(243,147,37,.14);border:1.5px solid var(--or);font:700 15px/1.35 Inter,sans-serif}
+.pmsg small{display:block;font:800 10px Inter,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--or);margin-bottom:4px}
+.vrow{display:flex;align-items:center;gap:10px;padding:12px 14px;border-radius:12px;border:1px solid rgba(255,255,255,.14);border-left:4px solid var(--c);background:rgba(255,255,255,.05);margin-bottom:8px}
+.vrow .vt{flex:1;font:700 15px/1.3 Inter,sans-serif;overflow-wrap:anywhere}
+.vrow .vc{display:flex;align-items:center;gap:8px}
+.vrow .vc button{width:44px;min-height:44px;padding:0;font-size:22px;line-height:1}
+.vrow .vn{min-width:18px;text-align:center;font:900 20px Inter,sans-serif}
+.vleft{font:800 13px Inter,sans-serif;color:var(--or)}
+.vdots{display:inline-flex;gap:4px;align-items:center}.vdots i{width:9px;height:9px;border-radius:50%;background:var(--vc,#22D3EE);display:inline-block}.vdots i.o{background:rgba(255,255,255,.18)}
+.mrow{padding:12px 14px;border-radius:12px;border:1px solid rgba(255,255,255,.14);border-left:4px solid var(--c);background:rgba(255,255,255,.05);margin-bottom:8px}
+.mrow .mt{font:700 15px/1.3 Inter,sans-serif;overflow-wrap:anywhere}
+.mrow .mk{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px;align-items:center}
+.mtag{font:800 9px Inter,sans-serif;letter-spacing:.14em;text-transform:uppercase;border-radius:999px;padding:3px 8px;border:1px solid rgba(255,255,255,.25);color:var(--mute)}
+.mtag.on{color:#86EFAC;border-color:rgba(134,239,172,.6)}.mtag.st{color:#FF8FBF;border-color:rgba(255,143,191,.6)}
+.mrow button{min-height:34px;padding:2px 12px;font-size:12px}
+.mrow textarea{min-height:64px;margin-top:8px}
+/* big screen extras */
+.vbar{position:absolute;left:72px;right:262px;bottom:30px;display:flex;align-items:center;gap:14px;padding:10px 16px;border-radius:14px;background:rgba(34,211,238,.1);border:1px solid rgba(34,211,238,.6)}
+.vbar b{font:800 14px Inter,sans-serif}.vbar .vs{font:600 12px Inter,sans-serif;color:var(--mute);flex:1}
+.t3 .vt2{display:flex;align-items:center;gap:6px;margin-top:6px}.t3 .vt2 .vdots{--vc:var(--c)}
+.t3 .vt2 span.vn2{font:800 11px Inter,sans-serif;color:#9FB2C6}
+.t3 .lead2{font:800 9px Inter,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#86EFAC;border:1px solid rgba(134,239,172,.55);border-radius:999px;padding:2px 7px;margin-left:8px}
+.pg{display:flex;gap:5px;justify-content:center;margin-top:2px}.pg i{width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.2)}.pg i.on{background:#fff}
+.xfocus{margin-top:16px;display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.xfocus .fh{grid-column:1/-1;border-radius:16px;padding:14px 20px;background:rgba(0,26,51,.62);border:1px solid color-mix(in srgb,var(--c) 60%,transparent)}
+.xfocus .fh .tt{font:900 34px/1 Archivo,sans-serif;font-stretch:62%;text-transform:uppercase;margin-top:6px}
+.xfocus .fc{border-radius:16px;padding:16px 20px;height:330px;overflow:hidden;background:rgba(0,26,51,.62);border:1px solid rgba(255,255,255,.14)}
+.xfocus .fc .ln{font-size:16px;margin-top:8px}
+.xfocus .fb2{grid-column:1/-1;display:flex;gap:10px;justify-content:flex-end}
+.welcome{position:absolute;inset:0;z-index:15;display:flex;align-items:center;justify-content:center;gap:56px;padding:0 90px;background:radial-gradient(ellipse 48% 90% at 0% 30%,rgba(205,100,170,.62),transparent 100%),radial-gradient(ellipse 48% 60% at 100% 80%,rgba(160,70,120,.65),transparent 100%),linear-gradient(180deg,#003865 0,#001A33 70%,#000F1F 100%)}
+.welcome .qrbox{width:300px;height:300px;padding:12px}
+.welcome .H{font-size:72px}
+.welcome .who2{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px;max-width:560px}
+.welcome .who2 span{font:700 14px Inter,sans-serif;border-radius:999px;padding:5px 12px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18)}
+/* host pages */
+.htabs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin:0 0 14px}
+.htabs button{flex-direction:column;gap:2px;border-radius:14px;min-height:56px;font-size:13px;position:relative;border-color:color-mix(in srgb,var(--sc,#8FA3BF) 50%,transparent)}
+.htabs button small{font:600 10px Inter,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--mute)}
+.htabs button.cur{border-color:var(--sc,#fff)}
+.htabs button.on{background:color-mix(in srgb,var(--sc,#fff) 22%,transparent);border-color:var(--sc,#fff);color:#fff}
+.htabs button.live::after{content:"";position:absolute;top:8px;right:10px;width:9px;height:9px;border-radius:50%;background:var(--sc,#fff);--hc:var(--sc,#fff);animation:haloT 2s ease-out infinite}
+@media (prefers-reduced-motion:reduce){.htabs button.live::after{animation:none}}
+.hpg{display:none}.hpg.on{display:block}
+.hhead{display:flex;align-items:flex-end;justify-content:space-between;gap:14px;flex-wrap:wrap;margin:0 0 14px}
+.hhead .H{font-size:44px}.hhead p{margin:6px 0 0;color:var(--mute)}
+.bignext{min-height:56px;padding:12px 26px;font-size:17px;background:var(--or);border-color:var(--or);color:#1a0d00;border-radius:999px}
+.bignext:disabled{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.2);color:var(--dim)}
+.hneeds{border-radius:14px;padding:12px 16px;margin-bottom:12px;border:1.5px solid rgba(243,147,37,.6);background:rgba(243,147,37,.08);display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.hneeds.ok{border-color:rgba(134,239,172,.45);background:rgba(34,197,94,.07)}
+.hneeds .it2{font:600 14px Inter,sans-serif;color:#fff}.hneeds .it2 b{color:var(--or)}
+.hneeds button{min-height:32px;padding:2px 12px;font-size:12px}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px}
+@media(max-width:820px){.g2{grid-template-columns:1fr}.htabs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.hpanel{margin-bottom:12px}
+.hpanel h2{margin:0 0 10px;font:900 20px Archivo,sans-serif;font-stretch:62%;text-transform:uppercase;letter-spacing:.06em}
+.hpanel .row2{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:10px}
+.pf{display:grid;gap:8px;margin-top:10px}.pf div{display:flex;gap:10px;align-items:center;font:600 14px Inter,sans-serif}
+.pf i{flex:none;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font:900 12px Inter,sans-serif;font-style:normal;background:#22C55E;color:#001A33}
+.pf i.w{background:var(--or)}.pf i.x{background:var(--red)}.pf i.p{background:transparent;border:2px solid rgba(255,255,255,.3);color:transparent}
+.pf em{font-style:normal;color:var(--dim);font-weight:500}
+.ppl{display:grid;gap:6px;margin-top:10px}
+.ppl .pr{display:grid;grid-template-columns:18px minmax(0,1fr) auto auto;gap:10px;align-items:center;padding:8px 10px;border-radius:10px;background:rgba(255,255,255,.04);font:600 14px Inter,sans-serif}
+.ppl .pr i{width:12px;height:12px;border-radius:50%}
+.ppl .pr .nt{font:500 12px Inter,sans-serif;color:var(--dim)}
+.chip{font:800 9px Inter,sans-serif;letter-spacing:.14em;text-transform:uppercase;border-radius:999px;padding:3px 8px;border:1px solid rgba(255,255,255,.25);color:var(--mute);white-space:nowrap}
+.chip.g{color:#86EFAC;border-color:rgba(134,239,172,.6)}.chip.o{color:var(--or);border-color:rgba(243,147,37,.6)}.chip.r{color:#FF9A9A;border-color:rgba(255,154,154,.6)}
+.prgs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:6px}
+.prgs>div{border-radius:12px;padding:10px 12px;border:1.5px solid color-mix(in srgb,var(--c) 45%,transparent);background:rgba(255,255,255,.03)}
+.prgs b{font:900 30px Archivo,sans-serif;font-stretch:62%;color:var(--c)}
+.hstat{display:flex;gap:12px;flex-wrap:wrap}.hstat>div{flex:1;min-width:110px;border-radius:12px;padding:10px 14px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12)}
+.hstat b{display:block;font:900 32px Archivo,sans-serif;font-stretch:62%;color:var(--or)}
+.choice{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:8px}
+.choice button{flex-direction:column;align-items:flex-start;text-align:left;border-radius:14px;padding:12px 16px;gap:4px;min-height:72px}
+.choice button small{font:500 12px/1.35 Inter,sans-serif;color:var(--mute);letter-spacing:0}
+.choice button.on{background:rgba(243,147,37,.18);color:#fff;border-color:var(--or)}
+.steps3{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:12px;font:700 13px Inter,sans-serif;color:var(--mute)}
+.steps3 span.s{border-radius:999px;padding:5px 12px;border:1px solid rgba(255,255,255,.2)}.steps3 span.s.on{border-color:var(--or);color:#fff;background:rgba(243,147,37,.14)}
+.tmctl{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:8px}.tmctl .tmr .tt{font-size:28px}.tmctl .tring{width:34px;height:34px}.tmctl .tring b{width:22px;height:22px}
+.hsave{font:700 11px Inter,sans-serif;color:var(--mute)}.hsave button{min-height:28px;padding:2px 10px;font-size:11px}
+.hsave.bad{color:#FF9A9A}
+.hcard{margin:0 0 6px}.hcard .ctl button.sp{border-color:var(--or);color:var(--or)}
+.read3{display:grid;gap:8px;margin-top:8px}.read3 div{display:flex;gap:12px;align-items:center;padding:8px 12px;border-radius:10px;background:rgba(255,255,255,.04);font:600 14px Inter,sans-serif}
+.read3 .nm3{font:800 11px Inter,sans-serif;color:var(--or);letter-spacing:.12em}
+
 /* ---------- SETUP ---------- */
 .setup{max-width:880px;margin:0 auto;padding:40px 20px}
 .setup .H{font-size:clamp(44px,8vw,80px)}
@@ -363,6 +487,27 @@ label{display:block;margin:0 0 6px}
 @media(max-width:600px){.two{grid-template-columns:1fr}.link{grid-template-columns:1fr}}
 .qrbig{background:#fff;border-radius:12px;padding:10px;width:200px;height:200px}.qrbig svg{width:100%;height:100%;display:block}
 .note{color:var(--dim);font-size:13px}
+
+.htabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.htabs button{flex:1;min-width:104px;text-align:left;padding:8px 12px;border-radius:12px;border:1.5px solid var(--line,rgba(255,255,255,.2));background:rgba(255,255,255,.04);color:#fff;cursor:pointer;font:700 13px Inter,sans-serif}
+.htabs button span{display:block;font:600 10px Inter,sans-serif;opacity:.65;margin-top:2px}
+.htabs button.on{border-color:var(--sc);background:rgba(255,255,255,.1)}
+.htabs button.cur{box-shadow:0 0 0 2px var(--sc) inset}
+.hpg{margin-bottom:12px;display:grid;gap:10px}
+.hpg .panel{padding:12px 14px}
+.hpg .bign{width:100%;min-height:64px;font:800 20px Inter,sans-serif;border-radius:14px;border:0;background:var(--or,#F39325);color:#001A33;cursor:pointer}
+.hpg .bign:disabled{opacity:.5}
+.hpg .bign.alt{background:rgba(255,255,255,.1);color:#fff;border:1.5px solid rgba(255,255,255,.3)}
+.hpg .two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.hpg .needs{border-left:4px solid var(--or,#F39325);font:700 15px Inter,sans-serif}
+.hpg .ppl{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.hpg .ppl span{padding:4px 10px;border-radius:99px;background:rgba(255,255,255,.08);font:600 12px Inter,sans-serif}
+.hpg .ppl span.away{opacity:.5}.hpg .ppl span.q{outline:1.5px solid #FBBF24}
+.hpg input.mi{width:100%;padding:10px 12px;border-radius:10px;border:1.5px solid rgba(255,255,255,.25);background:rgba(0,0,0,.25);color:#fff;font:600 14px Inter,sans-serif}
+.hpg .pf li{list-style:none;margin:4px 0;font:600 14px Inter,sans-serif}
+.hpg .pf{margin:8px 0 0;padding:0}
+.hpg .nb{border-left-color:#22D3EE;display:flex;gap:10px;align-items:center;flex-wrap:wrap;font:700 14px Inter,sans-serif}
+@media(max-width:560px){.hpg .two{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -403,7 +548,7 @@ label{display:block;margin:0 0 6px}
 <!-- SCREEN -->
 <div id="screen" hidden>
  <div class="stage" id="stage" data-v="1">
-  <nav class="prog" id="sProg" aria-label="Session progress"></nav>
+  <nav class="prog" id="sProg" aria-label="Session progress"></nav><div id="sTimer" class="js-timer js-timer-box" hidden></div>
   <div class="view v1">
    <div class="grid"><div id="sCols" style="display:contents"></div>
     <div class="rail">
@@ -419,11 +564,13 @@ label{display:block;margin:0 0 6px}
    <div class="grid" style="margin-top:14px;grid-template-columns:repeat(3,minmax(0,1fr))" id="t3Cols"></div>
   </div>
   <div class="gobar" id="goBar" hidden></div>
+  <div class="vbar" id="vBar" hidden></div>
   <div class="view v3">
    <div class="v3live">
     <div class="vhead"><div><h1 class="H" style="font-size:44px">Clear for <span class="o">take-off</span></h1><p class="vsub" style="font-size:15px">What could stop each idea, and what would supercharge it? <b style="color:#fff" id="xCount"></b></p></div>
      <div style="display:flex;align-items:center;gap:14px"><div class="xqr"><div class="qrbox js-qr"></div><span class="lt" style="color:var(--or);font-size:10px;line-height:1.4">Scan<br>to add</span></div><span class="livepill off js-live"><span class="livedot"></span><span>LIVE</span></span></div></div>
     <div class="xcards" id="xCards"></div>
+    <div class="xfocus" id="xFocus" hidden></div>
    </div>
    <div class="v3sort">
     <div class="vhead"><div><h1 class="H" style="font-size:40px">What needs to be <span class="o">true</span></h1>
@@ -438,15 +585,20 @@ label{display:block;margin:0 0 6px}
   <aside class="smc" id="smc" aria-label="Smithers facilitator" hidden></aside>
   <button class="hostin" id="hostIn" type="button">Host sign in</button>
   <div class="beta"><i></i><span class="F bF"></span><span class="bw">LIVEBOARDS</span><span class="bp">BETA</span><i></i></div>
+  <div class="welcome" id="welcome" hidden></div>
   <div id="ovs"></div>
  </div>
 </div>
 
 <!-- PHONE -->
 <main id="phone" class="phone" hidden>
- <div class="ptop"><span class="F"></span><span class="fw">Future Factory</span><span class="livepill off" id="pLive" style="margin-left:auto;padding:5px 12px;font-size:11px;gap:7px"><span class="livedot" style="width:8px;height:8px"></span><span>LIVE</span></span></div>
+ <div class="ptop"><span class="F"></span><span class="fw">Future Factory</span><span class="srv js-srv ok" data-short style="margin-left:auto"><i class="sdot"></i><b>Online</b></span><span class="livepill off" id="pLive" style="padding:5px 12px;font-size:11px;gap:7px"><span class="livedot" style="width:8px;height:8px"></span><span>LIVE</span></span></div>
+ <div class="ptimer js-timer-box" hidden><span class="js-timer"></span></div>
+ <div class="pmsg" id="pMsg" role="status" hidden></div>
  <div class="seg"><button id="t1" type="button">1 · Plot your course</button><button id="t2" type="button">2 · Clear for take-off</button></div>
- <div class="panel" id="meBox" style="padding:12px 14px;margin-bottom:16px"><label class="lt" for="myN">Your first name</label><div style="display:flex;gap:10px;align-items:center"><span id="myDot" style="width:16px;height:16px;border-radius:50%;flex:none;background:#8FA3BF"></span><input id="myN" maxlength="24" placeholder="First name" autocomplete="given-name"><button type="button" id="myOk" class="pri" style="flex:none">Done</button></div></div>
+ <div class="psub"><button type="button" id="t3">Mine <em id="mineN">0</em></button><button type="button" id="t4" class="votebtn" hidden>Room votes are open: vote now</button></div>
+ <section id="pWelcome" hidden><h1 class="H">You are <span class="o">in</span></h1><p class="lead" style="margin:8px 0 0">Add your first name above. Posting opens when the host starts the session.</p></section>
+ <div class="panel" id="meBox" style="padding:12px 14px;margin-bottom:16px"><label class="lt" for="myN">Your first name</label><div style="display:flex;gap:10px;align-items:center"><span id="myDot" style="width:16px;height:16px;border-radius:50%;flex:none;background:#8FA3BF"></span><input id="myN" maxlength="24" placeholder="First name" autocomplete="given-name"><button type="button" id="myOk" class="pri" style="flex:none">Done</button></div><div class="nmerr" id="nmErr" role="alert" hidden></div></div>
  <div class="pme" id="meLine" hidden><span id="myDot2" style="width:12px;height:12px;border-radius:50%;background:#8FA3BF"></span><span>Posting as <b id="myNm"></b></span><button type="button" id="myCh">Change</button></div>
  <section id="r1">
   <h1 class="H">Plot your <span class="o">course</span></h1>
@@ -461,6 +613,17 @@ label{display:block;margin:0 0 6px}
   <div class="pprog" id="r2P"><span class="lt" style="color:#7FD4E8">You've helped</span><div class="bar"><i id="r2Bar"></i></div><b id="r2N">0 of 3</b></div>
   <div id="xPhone"></div>
  </section>
+ <section id="r3" hidden>
+  <h1 class="H">Mine</h1>
+  <p class="lead" style="margin:8px 0 0">Everything you have posted. You can fix a typo for one minute after posting.</p>
+  <div id="mineL"></div>
+ </section>
+ <section id="r4" hidden>
+  <h1 class="H">Room <span class="o">votes</span></h1>
+  <p class="lead" style="margin:8px 0 6px" id="vLead">Back the ideas you most want to see go forward. You have 3 votes.</p>
+  <div class="vleft" id="vLeft"></div>
+  <div id="voteL" style="margin-top:12px"></div>
+ </section>
  <section id="pClosed" hidden style="margin-top:28px"><div class="lt" id="pClT" style="color:#7FD4E8"></div><h1 class="H">Board <span class="o">closed</span></h1><p class="lead" id="pClM" style="margin:10px 0 0"></p></section>
  <p class="status" id="pStat">Connecting...</p>
  <div class="beta pbeta"><i></i><span class="F bF"></span><span class="bw">LIVEBOARDS</span><span class="bp">BETA</span><i></i></div>
@@ -471,35 +634,39 @@ label{display:block;margin:0 0 6px}
  <div class="hbar">
   <span class="F"></span>
   <div class="grow"><div class="lt" id="hSes"></div><h1 class="H">Host <span class="o">controls</span></h1></div>
-  <span class="livepill off" id="hLive"><span class="livedot"></span><span>LIVE</span></span>
+  <span class="srv js-srv ok" id="hSrvL"><i class="sdot"></i><b>Server online</b></span><span class="livepill off" id="hLive"><span class="livedot"></span><span>LIVE</span></span>
   <div class="panel" style="padding:8px 14px;text-align:center"><div class="count" id="hCount" style="font-size:34px">0</div><div class="lt" style="font-size:9px">Ideas</div></div>
  </div>
- <div class="tools panel" style="margin-bottom:12px">
+ <nav class="htabs" id="hTabs" aria-label="Host pages"></nav>
+ <section id="hPg" class="hpg"></section>
+ <div class="tools panel" data-pg="04" style="margin-bottom:12px">
   <span class="lab">Round</span><button data-r="1" type="button">1 · Plot your course</button><button data-r="2" type="button">2 · Clear for take-off</button><button data-r="0" type="button">Pause</button><button id="hClose" type="button">Close board</button>
   <span style="flex:1"></span>
   <a class="btn" id="hScr" target="_blank" rel="noopener">Open big screen (signed in)</a>
   <button id="hCp" type="button">Copy phone link</button>
   <button id="hShow" type="button">Show hidden</button>
  </div>
- <section class="smh panel" id="smh">
+ <section class="smh panel" id="smh" data-pg="23">
   <div class="smhh"><span class="sm" aria-hidden="true">S</span><span class="smn">Smithers</span><span class="note" id="smSt" role="status"></span></div>
   <div class="tools" id="smStage" style="margin-top:10px"></div>
   <div class="tools" id="smAct" style="margin-top:10px"></div>
   <div id="smT3"></div>
  </section>
- <div class="tools panel" style="margin-bottom:12px">
+ <div class="tools panel" data-pg="4" style="margin-bottom:12px">
   <span class="lab">Export</span><button id="xCsv" type="button">Spreadsheet (CSV)</button><button id="xMd" type="button">Copy for Pulse</button><button id="xJson" type="button">Backup (JSON)</button><button id="xQr" type="button">QR (SVG)</button>
   <span class="note" id="hMsg" style="margin-left:6px"></span>
  </div>
- <div class="tools panel" style="margin-bottom:12px">
+ <div class="tools panel" data-pg="0" style="margin-bottom:12px">
   <span class="lab">Smithers</span>
   <label class="note" for="hSrv" style="margin:0">Server address</label><input id="hSrv" maxlength="200" placeholder="Not set up yet: Smithers uses rules" style="width:min(340px,100%);padding:8px 12px" inputmode="url"><button id="hSrvSave" type="button">Save</button>
   <span style="flex:1"></span><span class="note" id="hPass"></span><button id="hOut" type="button">Sign this device out</button>
  </div>
+ <div data-pg="12">
  <div class="banner" id="mBan" hidden><span>Merge: tap the idea to merge into</span><button type="button" id="mX">Cancel</button></div>
  <p class="note" style="margin:0 0 10px">Drag a card to another column to move it, or onto another card to merge. Buttons do the same on a phone. Starred ideas go to the top and weigh most with Smithers.</p>
  <div class="hgrid" id="hCols"></div>
- <section class="clr" id="clrBox" style="margin-top:20px">
+ </div>
+ <section class="clr" id="clrBox" data-pg="4" style="margin-top:20px">
   <div style="display:flex;align-items:baseline;gap:14px;flex-wrap:wrap"><span class="lt" style="color:#FF9A9A">Clear the board</span><span class="note">Same QR code and links afterwards. A backup always downloads first.</span></div>
   <div class="opts">
    <label class="opt"><input type="radio" name="clrM" value="ideas"><div><div class="ot">Clear ideas</div><div style="font:600 13px Inter,sans-serif;color:#86EFAC;margin-top:4px">Best mid-session, or after a test run with the same people</div><ul><li>Removes every idea, star, top 3 pick and stop / supercharge line</li><li>Phones keep their names</li><li>Everyone goes back to Plot your course</li></ul></div></label>
@@ -2841,7 +3008,12 @@ async function unseal(s){if(typeof s!=='string'||!s.startsWith('f1.'))return nul
 
 
 /* ---------- state ---------- */
-const S={title:'',sub:'',ph:'',round:1,stage:1,sorted:false,sort:null,ideas:new Map(),order:[],people:new Map(),top3:null,dx:null,spot:null,clearAt:0,closed:false};
+const VER='v2.4';
+let SKEW=0; /* relay clock minus this device's clock, in ms: keeps timers in step across phones */
+const nowS=()=>Date.now()+SKEW;
+const tmo=ms=>{const c=new AbortController();setTimeout(()=>c.abort(),ms);return c.signal};
+const S={title:'',sub:'',ph:'',round:1,stage:1,sorted:false,sort:null,ideas:new Map(),order:[],people:new Map(),top3:null,dx:null,spot:null,clearAt:0,closed:false,
+ welcome:false,timer:null,vote:{m:null,o:false},cand:null,votes:new Map(),focus:null,msg:null,rfr:null,srv:null};
 const PAL=['#38BDF8','#A78BFA','#FACC15','#2DD4BF','#F472B6','#60A5FA','#FB923C','#E879F9','#A3E635','#F87171','#C4B5FD','#67E8F9','#FDE68A','#FDA4AF','#5EEAD4','#BEF264'];
 function person(by){if(!by||typeof by.u!=='string')return null;const u=by.u.slice(0,24);let p=S.people.get(u);if(!p){p={u,n:'',c:PAL[S.people.size%PAL.length]};S.people.set(u,p)}const n=clip(by.n,24);if(n)p.n=n;return p}
 const who=p=>p?`<span class="who"><i style="background:${p.c}"></i>${esc(p.n||'Guest')}</span>`:'';
@@ -2870,9 +3042,23 @@ function apply(e,at){
   case 'dx':S.dx={read:clip(e.read,400),src:e.src==='server'?'server':'rules',cards:Array.isArray(e.cards)?e.cards.slice(0,3):null,at};break;
   case 'spot':S.spot=e.id?String(e.id):null;break;
   case 'sorted':S.sorted=!!e.v;break;
-  case 'closed':S.closed=!!e.v;break;
+  case 'closed':S.closed=!!e.v;if(TOPIC)ls.set('cl_'+TOPIC,S.closed);break;
+  case 'welcome':S.welcome=!!e.v;break;
+  case 'timer':S.timer=e.s==='off'?null:{s:e.s==='pause'?'pause':'run',d:+e.d||0,l:Math.max(0,+e.l||0),at:at?at*1000:nowS(),lb:clip(e.lb,24)};break;
+  case 'vote':S.vote={m:e.m==='skip'?'skip':e.m==='votes'?'votes':null,o:!!e.o};break;
+  case 'cand':if(e.h&&typeof e.h==='object')S.cand={h:e.h,n:+e.n||0,at};break;
+  case 'votes':{const u=String(e.u||'').slice(0,24);if(!u||!e.v||typeof e.v!=='object')break;const v={};let tot=0;
+   Object.keys(e.v).slice(0,6).forEach(k=>{const n=Math.max(0,Math.min(3,Math.floor(+e.v[k]||0)));if(n&&tot<3){const c=Math.min(n,3-tot);v[String(k).slice(0,24)]=c;tot+=c}});
+   if(Object.keys(v).length)S.votes.set(u,v);else S.votes.delete(u);break}
+  case 'focus':S.focus=e.k?String(e.k).slice(0,24):null;break;
+  case 'srv':S.srv=e.s==='off'?'off':e.s==='online'?'online':'backup';break;
+  case 'msg':S.msg={id:String(e.id||'').slice(0,20),text:clip(e.text,140),at:at||0};break;
+  case 'rfr':S.rfr={id:String(e.id||'').slice(0,20),w:e.w==='screen'?'screen':'phones',at:at||0};break;
+  case 'edit':{const tx=clip(e.text,160);if(!tx)break;const u=String(e.u||'');const ok=x=>x&&x.by&&x.by.u===u&&(!at||!x.at||at-x.at<=75);
+   const i=I(e.id);if(i){if(ok(i)&&!i.seed)i.text=tx;break}
+   const f=needById(String(e.id));if(f&&ok(f.n))f.n.text=tx;break}
   case 'sort':S.sort={src:e.src==='server'?'server':'rules',cards:Array.isArray(e.cards)?e.cards.slice(0,3):null,at};break;
-  case 'clear':S.ideas.clear();S.order=[];S.top3=null;S.dx=null;S.spot=null;S.stage=1;S.round=1;S.sorted=false;S.sort=null;S.clearAt=Math.max(S.clearAt,at||0);if(TOPIC)ls.set('clr_'+TOPIC,S.clearAt);onClear(e,at);break;
+  case 'clear':S.ideas.clear();S.order=[];S.top3=null;S.dx=null;S.spot=null;S.stage=1;S.round=1;S.sorted=false;S.sort=null;S.cand=null;S.votes.clear();S.vote={m:null,o:false};S.focus=null;S.timer=null;S.welcome=false;S.clearAt=Math.max(S.clearAt,at||0);if(TOPIC)ls.set('clr_'+TOPIC,S.clearAt);onClear(e,at);break;
  }
 }
 /* children merged into a root (any depth) */
@@ -2889,43 +3075,130 @@ function nameLine(ns){if(!ns.length)return '';if(ns.length<=2)return ns.join(', 
 
 /* ---------- relay (ntfy.sh): poll once, then live stream; outbox with retry ---------- */
 const seen=new Set();let lastId=null,chain=Promise.resolve(),es=null,retry=1500,live=false,onChange=()=>{},onLive=()=>{};
-let cache=[];
+let cache=[],lastStream=0,lastPollOk=0,pollGap=15000,wakeFlush=null,ROLE='',ME_U='';
 function ingest(m){
  if(!m||m.event!=='message'||!m.id||seen.has(m.id))return;
  seen.add(m.id);lastId=m.id;
  chain=chain.then(async()=>{const e=await unseal(m.message);if(e&&e.t){apply(e,m.time||Date.now()/1000);const rec={id:m.id,time:m.time,event:'message',message:m.message};if(e.t==='clear')cache=[];cache.push(rec);if(cache.length%5===0||e.t!=='idea')ls.set('c_'+TOPIC,cache.slice(-600));sched()}});
 }
 let raf=0;function sched(){if(!raf)raf=setTimeout(()=>{raf=0;onChange()},40)}
+/* poll: everything after the last message we saw (cheap when nothing is new) */
 async function poll(){
- try{const r=await fetch(RELAY+TOPIC+'/json?poll=1&since=all',{cache:'no-store'});if(!r.ok)throw r.status;
-  (await r.text()).split('\n').forEach(l=>{if(l.trim())try{ingest(JSON.parse(l))}catch(e){}});return true}catch(e){return false}
+ try{const r=await fetch(RELAY+TOPIC+'/json?poll=1&since='+(lastId||'all'),{cache:'no-store',signal:tmo(8000)});
+  if(r.status===429){pollGap=60000;return false}
+  if(!r.ok)throw r.status;pollGap=15000;
+  (await r.text()).split('\n').forEach(l=>{if(l.trim())try{ingest(JSON.parse(l))}catch(e){}});lastPollOk=Date.now();return true}catch(e){return false}
 }
 function connect(){
  try{es&&es.close()}catch(e){}
- es=new EventSource(RELAY+TOPIC+'/sse?since='+(lastId||'all'));
- es.onopen=()=>{retry=1500;setLive(true)};
- es.onmessage=ev=>{try{ingest(JSON.parse(ev.data))}catch(e){}};
+ es=new EventSource(RELAY+TOPIC+'/sse?since='+(lastId||'all'));lastStream=Date.now();
+ es.onopen=()=>{retry=1500;lastStream=Date.now();setLive(true)};
+ es.onmessage=ev=>{lastStream=Date.now();try{ingest(JSON.parse(ev.data))}catch(e){}};
+ es.addEventListener('keepalive',()=>{lastStream=Date.now()});
  es.onerror=()=>{setLive(false);try{es.close()}catch(e){}setTimeout(connect,retry);retry=Math.min(retry*2,20000)};
 }
 function setLive(v){live=v;onLive(v)}
+/* the relay is answering: the live stream is open, or a check worked in the last 40 seconds */
+const relayOk=()=>live||Date.now()-lastPollOk<40000;
 let outbox=[],flushing=false,onOut=()=>{};
-function send(e){outbox.push(e);ls.set('o_'+TOPIC,outbox);onOut();flush()}
+function send(e){outbox.push(e);ls.set('o_'+TOPIC,outbox);onOut();kick()}
+const kick=()=>{if(flushing){wakeFlush&&wakeFlush()}else flush()};
 async function flush(){
  if(flushing)return;flushing=true;let wait=1500;
  while(outbox.length){
-  try{const r=await fetch(RELAY+TOPIC,{method:'POST',body:await seal(outbox[0])});if(!r.ok)throw r.status;
+  try{const r=await fetch(RELAY+TOPIC,{method:'POST',body:await seal(outbox[0]),signal:tmo(10000)});if(!r.ok)throw r.status;
+   try{const j=await r.json();if(j&&j.time)SKEW=j.time*1000-Date.now()}catch(_){}
    outbox.shift();ls.set('o_'+TOPIC,outbox);wait=1500;onOut()}
-  catch(err){onOut(true);await sleep(wait);wait=Math.min(wait*2,20000)}
+  catch(err){onOut(true);await Promise.race([sleep(wait),new Promise(ok=>wakeFlush=ok)]);wakeFlush=null;wait=Math.min(wait*2,20000)}
  }
  flushing=false;onOut();
 }
+/* wake-up: a phone that slept or lost signal reconnects, catches up and sends anything waiting, right away */
+async function refreshNow(){
+ if(!TOPIC)return;
+ if(!es||es.readyState!==1)connect();
+ await poll();kick();
+}
 async function start(){
- S.clearAt=ls.get('clr_'+TOPIC,0);
+ S.clearAt=ls.get('clr_'+TOPIC,0);S.closed=ls.get('cl_'+TOPIC,false);
  cache=ls.get('c_'+TOPIC,[]);const old=cache;cache=[];old.forEach(ingest);
  outbox=ls.get('o_'+TOPIC,[]);if(outbox.length)flush();
  await poll();await chain;connect();
- window.addEventListener('online',()=>{flush();if(!live)connect()});
+ addEventListener('online',()=>{retry=1500;refreshNow()});
+ addEventListener('pageshow',refreshNow);addEventListener('focus',refreshNow);
+ document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')refreshNow()});
+ /* backup check every 15 seconds: reconnects a stream that has gone quiet and fetches anything missed */
+ (function loop(){setTimeout(async()=>{
+   if(document.visibilityState==='visible'){
+    if(!es||es.readyState!==1||Date.now()-lastStream>75000){try{connect()}catch(e){}}
+    await poll();if(outbox.length)kick()}
+   loop()},pollGap)})();
 }
+/* ---------- presence: a separate light channel (topic + "-p") so the board history stays clean ---------- */
+const PEOPLE=new Map();let pes=null,TYPING=()=>false,MYNAME=()=>'',lastBeat=0,beatT=0,onPeople=()=>{},pfEcho=()=>{};
+async function beat(why,extra){
+ if(!TOPIC||!KEY||!ROLE)return;
+ const now=Date.now();if(now-lastBeat<8000&&why!=='force')return;lastBeat=now;
+ const e={t:'hi',u:ME_U,r:ROLE,n:MYNAME(),v:VER,q:outbox.length,st:document.visibilityState!=='visible'?'away':TYPING()?'typing':'active',x:rand(4),...extra};
+ try{const r=await fetch(RELAY+TOPIC+'-p',{method:'POST',body:await seal(e),signal:tmo(8000)});if(r.ok){try{const j=await r.json();if(j&&j.time)SKEW=j.time*1000-Date.now()}catch(_){}}}catch(_){}
+}
+const beatSoon=()=>{clearTimeout(beatT);beatT=setTimeout(()=>beat('force'),700)};
+function startBeats(role,u,nameFn,typingFn){
+ ROLE=role;ME_U=u;MYNAME=nameFn||(()=>'');TYPING=typingFn||(()=>false);
+ beat('force');setInterval(()=>{if(document.visibilityState==='visible')beat()},60000);
+ document.addEventListener('visibilitychange',()=>beat('force'));
+}
+function watchPresence(){
+ try{pes&&pes.close()}catch(e){}
+ pes=new EventSource(RELAY+TOPIC+'-p/sse?since=10m');
+ pes.onmessage=async ev=>{try{const m=JSON.parse(ev.data);if(m.event!=='message')return;const e=await unseal(m.message);if(!e||e.t!=='hi')return;
+   if(e.pf){pfEcho(e.pf);return}
+   if(!e.u)return;const u=String(e.u).slice(0,24),p=PEOPLE.get(u)||{u};
+   Object.assign(p,{r:e.r==='s'?'s':e.r==='h'?'h':'p',n:clip(e.n,24),v:clip(e.v,10),q:+e.q||0,st:['active','typing','away'].includes(e.st)?e.st:'active',seen:(m.time||Date.now()/1000)*1000});
+   PEOPLE.set(u,p);onPeople()}catch(_){}};
+ pes.onerror=()=>{try{pes.close()}catch(e){}setTimeout(watchPresence,5000)};
+}
+const ageOf=p=>nowS()-(p.seen||0);
+const phonesNow=()=>[...PEOPLE.values()].filter(p=>p.r==='p'&&ageOf(p)<4*60000);
+
+/* ---------- server status light: green online, amber on backup server, red offline ---------- */
+let SRV='backup';
+const SRVT={online:['Server online','Online','ok'],backup:['On backup server','Backup','warn'],off:['Offline, reconnecting','Offline','bad']};
+function paintSrv(state){const s=state||SRV,x=SRVT[s];document.querySelectorAll('.js-srv').forEach(el=>{el.className='srv js-srv '+x[2];el.lastElementChild.textContent=el.hasAttribute('data-short')?x[1]:x[0]})}
+async function srvCheck(){
+ let s='off';const srv=smithersServer();let up=false;
+ if(srv){try{const r=await fetch(srv+'/live-board/status',{signal:tmo(4000),cache:'no-store'});up=r.ok}catch(_){}}
+ s=relayOk()?(up?'online':'backup'):'off';
+ if(s!==SRV){SRV=s;paintSrv()}
+ return s;
+}
+const phoneSrv=()=>!live?'off':S.srv==='backup'?'backup':'online';
+function decorate(root,withSrv){root.querySelectorAll('.beta').forEach(b=>{if(b.dataset.dec)return;b.dataset.dec='1';const bp=b.querySelector('.bp');if(!bp)return;const v=document.createElement('span');v.className='bv';v.textContent=VER;bp.after(v);
+ if(withSrv){const s=document.createElement('span');s.className='srv js-srv ok';s.innerHTML='<i class="sdot"></i><b>Server online</b>';v.after(s)}})}
+
+/* ---------- round timer (host starts it, every screen follows) ---------- */
+const STC={1:'#F39325',2:'#22D3EE',3:'#FF2E88'};
+const fmt=ms=>{const s=Math.max(0,Math.ceil(ms/1000));return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
+const timerLeft=()=>{const t=S.timer;if(!t)return null;return t.s==='pause'?t.l:Math.max(0,t.at+t.l-nowS())};
+function paintTimers(){
+ document.querySelectorAll('.js-timer').forEach(e=>{
+  const t=S.timer;if(!t){if(e.dataset.k){e.innerHTML='';e.dataset.k=''}return}
+  const left=timerLeft(),end=left<=0&&t.s==='run',c=STC[S.stage]||'#F39325',key=[t.s,end,c,t.lb].join('|');
+  if(e.dataset.k!==key){e.dataset.k=key;e.innerHTML=`<span class="tmr${end?' end':''}${t.s==='pause'?' paused':''}"><i class="tring${t.s==='run'&&!end?' halo':''}" style="--hc:${c}"><b></b></i><span class="tt"></span><span class="tl">${end?'is up':t.s==='pause'?'paused':esc(t.lb||'left')}</span></span>`}
+  const f=t.d?Math.max(0,Math.min(1,left/t.d)):0;e.querySelector('.tring').style.background=`conic-gradient(${c} ${(f*100).toFixed(1)}%,rgba(255,255,255,.16) 0)`;e.querySelector('.tt').textContent=end?'Time':fmt(left)});
+ document.querySelectorAll('.js-timer-box').forEach(e=>e.hidden=!S.timer);
+ const st=$('#stage');if(st)st.classList.toggle('tm',!!S.timer);
+}
+setInterval(paintTimers,1000);
+
+/* ---------- signals from the host: refresh and message the room ---------- */
+function signals(role,onMsg){
+ const r=S.rfr;
+ if(r&&(r.w==='screen'?role==='s':role==='p')&&ls.get('rf_'+TOPIC,'')!==r.id){ls.set('rf_'+TOPIC,r.id);if(!r.at||nowS()/1000-r.at<90){location.reload();return}}
+ const m=S.msg;
+ if(onMsg&&m&&m.text&&ls.get('mg_'+TOPIC,'')!==m.id){ls.set('mg_'+TOPIC,m.id);if(!m.at||nowS()/1000-m.at<180)onMsg(m)}
+}
+
 /* the relay caps a message at 4 KB: shrink big Smithers results before sending */
 async function fits(e){return (await seal(e)).length<3800}
 
@@ -2966,7 +3239,7 @@ function colsHTML(mode,showHidden){
  return HK.map(k=>{const list=roots(k,showHidden);const n=list.filter(i=>!i.hidden&&!i.seed).length;
   return `<section class="col" data-h="${k}" style="--c:${HZ[k].c}"><div class="colh"><span class="lt" style="color:var(--c)">${HZ[k].n}</span><span class="n">${n} IDEA${n===1?'':'S'}</span></div><div class="colt">${HZ[k].t}</div><div class="cards">${list.map(i=>cardHTML(i,mode)).join('')||'<div class="empty">Waiting for ideas...</div>'}</div></section>`}).join('');
 }
-const pill=(el,v)=>{el.classList.toggle('off',!v);el.lastElementChild.textContent=v?'LIVE':'RECONNECTING'};
+const pill=(el,v)=>{const c=S.closed;el.classList.toggle('off',!v||c);el.lastElementChild.textContent=c?'CLOSED':v?'LIVE':'RECONNECTING'};
 async function passHash(p){const d=await crypto.subtle.digest('SHA-256',new TextEncoder().encode('ffldn-board:'+TOPIC+':'+String(p).trim()));return [...new Uint8Array(d)].map(b=>b.toString(16).padStart(2,'0')).join('')}
 const isAuthed=()=>!!ls.get('auth_'+TOPIC,false);
 const stamp=()=>new Date().toISOString().slice(0,10);
@@ -2984,27 +3257,27 @@ function similar(a,b){const A=words(a),B=words(b);if(!A.size||!B.size)return fal
 function oneLine(t,n=90){t=String(t).replace(/\s+/g,' ').trim();const s=t.split(/(?<=[.!?])\s/)[0];t=s.length>=20?s:t;t=t.replace(/[.!]+$/,'');if(t.length<=n)return t;const c=t.slice(0,n);return c.slice(0,c.lastIndexOf(' ')>40?c.lastIndexOf(' '):n).replace(/[,;:\s]+$/,'')+'...'}
 const groupIds=r=>[r.id,...kids(r).map(k=>k.id)];
 /* rules: stars first, then group size, then most "we need" lines */
-function rulesTop3(){
+function rulesTop3(lim=3){
  const out={};
  HK.forEach(h=>{
   let rs=roots(h,false);const real=rs.filter(r=>!r.seed);if(real.length)rs=real;
   const groups=[];
   rs.forEach(r=>{const g=groups.find(g=>g.rs.some(x=>similar(x.label||x.text,r.label||r.text)));g?g.rs.push(r):groups.push({rs:[r]})});
-  groups.forEach(g=>{g.star=g.rs.some(starred);g.size=g.rs.reduce((a,r)=>a+size(r),0);g.needs=g.rs.reduce((a,r)=>a+allNeeds(r).length,0);g.at=Math.min(...g.rs.map(r=>r.at||0));
+  groups.forEach(g=>{g.star=g.rs.some(starred);g.size=g.rs.reduce((a,r)=>a+size(r),0);g.needs=g.rs.reduce((a,r)=>a+allNeeds(r).length,0);g.votes=g.rs.reduce((a,r)=>a+tally(groupIds(r)),0);g.at=Math.min(...g.rs.map(r=>r.at||0));
    const lead=g.rs.find(starred)||[...g.rs].sort((a,b)=>size(b)-size(a))[0];g.lead=lead;
    g.ids=[...g.rs.filter(starred),...g.rs.filter(r=>!starred(r))].flatMap(groupIds)});
-  groups.sort((a,b)=>(b.star-a.star)||(b.size-a.size)||(b.needs-a.needs)||(a.at-b.at));
-  out[h]=groups.slice(0,3).map(g=>({x:oneLine(g.lead.label||g.lead.text),ids:g.ids}));
+  groups.sort((a,b)=>(b.star-a.star)||(b.votes-a.votes)||(b.size-a.size)||(b.needs-a.needs)||(a.at-b.at));
+  out[h]=groups.slice(0,lim).map(g=>({x:oneLine(g.lead.label||g.lead.text),ids:g.ids}));
  });
  return out;
 }
 /* turn a result into the shared event, trimmed to fit the relay. f = going forward to take-off, sp = Smithers' own pick */
-async function top3Event(h,src,note){
+async function top3Event(h,src,note,type='top3',max=3){
  const N=posted();
- const items=lim=>{const o={};HK.forEach(k=>{const l=(h[k]||[]).slice(0,3).map(it=>{const ids=(it.ids||[]).map(String).filter(id=>S.ideas.has(id));return {x:oneLine(it.x||it.text||'',lim.x),nm:nameLine(namesOf(ids)),s:ids.some(id=>S.ideas.get(id)?.star),ids:ids.slice(0,lim.ids),f:!!it.f,sp:!!it.sp}});
-   if(l.length&&!l.some(x=>x.f))l[0].f=true;o[k]=l});return o};
- for(const lim of [{x:90,ids:12},{x:90,ids:4},{x:80,ids:1},{x:60,ids:1}]){const e={t:'top3',src,note,n:N,h:items(lim)};if(await fits(e))return e}
- return {t:'top3',src,note,n:N,h:items({x:40,ids:1})};
+ const items=lim=>{const o={};HK.forEach(k=>{const l=(h[k]||[]).slice(0,max).map(it=>{const ids=(it.ids||[]).map(String).filter(id=>S.ideas.has(id));return {x:oneLine(it.x||it.text||'',lim.x),nm:nameLine(namesOf(ids)),s:ids.some(id=>S.ideas.get(id)?.star),ids:ids.slice(0,lim.ids),f:!!it.f,sp:!!it.sp}});
+   if(type==='top3'&&l.length&&!l.some(x=>x.f))l[0].f=true;o[k]=l});return o};
+ for(const lim of [{x:90,ids:12},{x:90,ids:4},{x:80,ids:1},{x:60,ids:1}]){const e={t:type,src,note,n:N,h:items(lim)};if(await fits(e))return e}
+ return {t:type,src,note,n:N,h:items({x:40,ids:1})};
 }
 /* live view of the stored top 3: drop deleted ideas, refresh names and stars */
 function top3View(){
@@ -3012,8 +3285,18 @@ function top3View(){
  HK.forEach(h=>{const l=(S.top3.h[h]||[]).map(it=>{const ids=(it.ids||[]).filter(id=>S.ideas.has(id));const live=ids.filter(id=>alive(S.ideas.get(id)));
   if(ids.length&&!live.length)return null;
   const st=live.length?live.some(id=>{const i=S.ideas.get(id);return i.star||starred(root(i))}):!!it.s;
-  return {x:it.x,ids:live,star:st,f:!!it.f,sp:!!it.sp,nm:live.length?nameLine(namesOf(live)):(it.nm||'')}}).filter(Boolean).slice(0,3);
+  return {x:it.x,ids:live,star:st,f:!!it.f,sp:!!it.sp,v:tally(live),nm:live.length?nameLine(namesOf(live)):(it.nm||'')}}).filter(Boolean).slice(0,3);
   if(l.length&&!l.some(x=>x.f))l[0].f=true;o[h]=l});
+ return o;
+}
+/* room votes: candidates come from the host, votes are 3 dots per person */
+const tally=ids=>{const s=new Set(ids||[]);let n=0;S.votes.forEach(v=>{for(const k in v)if(s.has(k))n+=v[k]});return n};
+const voteTotal=()=>{let n=0;S.votes.forEach(v=>{for(const k in v)n+=v[k]});return n};
+function candView(){
+ if(!S.cand)return null;const o={};
+ HK.forEach(h=>{o[h]=(S.cand.h[h]||[]).map(it=>{const all=(it.ids||[]).map(String),ids=all.filter(id=>S.ideas.has(id)),live=ids.filter(id=>alive(S.ideas.get(id)));
+  if(ids.length&&!live.length)return null;
+  return {x:it.x,key:all[0]||'',all,ids:live.length?live:ids,nm:live.length?nameLine(namesOf(live)):(it.nm||''),star:live.some(id=>starred(root(S.ideas.get(id)))),v:tally(all)}}).filter(Boolean)});
  return o;
 }
 /* the three going forward to Clear for take-off, one per horizon */
@@ -3091,7 +3374,7 @@ async function callServer(task,body,signal){
 function markSp(h){HK.forEach(k=>(h[k]||[]).forEach((it,i)=>{it.sp=i===0;it.f=i===0}));return h}
 async function smithersTop3(signal){
  const srv=smithersServer();let h=null,src='rules',note=srv?'':'Smithers server not set up';
- if(srv){try{const r=await callServer('top3',{board:S.title,ideas:[...S.ideas.values()].filter(i=>alive(i)&&!i.into&&!i.hidden).map(r=>({id:r.id,h:r.h,text:r.label||r.text,star:starred(r),group:groupIds(r),people:size(r),names:namesOf(groupIds(r)),needs:allNeeds(r).map(n=>n.text),merged:kids(r).map(k=>k.text)}))},signal);
+ if(srv){try{const r=await callServer('top3',{board:S.title,ideas:[...S.ideas.values()].filter(i=>alive(i)&&!i.into&&!i.hidden).map(r=>({id:r.id,h:r.h,text:r.label||r.text,star:starred(r),group:groupIds(r),people:size(r),names:namesOf(groupIds(r)),needs:allNeeds(r).map(n=>n.text),votes:tally(groupIds(r)),merged:kids(r).map(k=>k.text)}))},signal);
   const x=r&&r.h?r.h:r;if(x&&HK.some(k=>Array.isArray(x[k]))){h=x;src='server'}else note='Smithers server sent an unexpected answer'}catch(e){if(signal&&signal.aborted)return null;note='Smithers server not reachable'}}
  if(!h){await sleep(1200);h=rulesTop3()}
  return top3Event(markSp(h),src,note);
@@ -3124,7 +3407,9 @@ function screen(){
  const fit=()=>{const s=Math.min(innerWidth/1280,innerHeight/720);stage.style.transform=`translate(-50%,-50%) scale(${s})`};fit();addEventListener('resize',fit);
  const qr=qrSvg(linkFor('j',TOPIC,RAWKEY));document.querySelectorAll('.js-qr').forEach(e=>e.innerHTML=qr);
  let host=isAuthed(),job=null,picking=false,pend=null;
- onLive=v=>document.querySelectorAll('.js-live').forEach(el=>pill(el,v));
+ onLive=v=>{document.querySelectorAll('.js-live').forEach(el=>pill(el,v));srvCheck()};
+ let rot=0,lastLines=0;
+ const votesLine=(n,c,lead,show)=>show?`<div class="vt2"><span class="vdots" style="--vc:${c}">${'<i></i>'.repeat(Math.min(n||0,12))}</span><span class="vn2">${n||0} vote${n===1?'':'s'}</span>${lead?'<span class="lead2">Leading so far</span>':''}</div>`:'';
  const STG=[{n:'Agitate',s:'Post ideas',c:'#F39325'},{n:'Innovate',s:'Pick the top 3',c:'#22D3EE'},{n:'Excite',s:'Clear for take-off',c:'#FF2E88'}];
  const ev=e=>{send(e);apply(e);draw()};
 
@@ -3162,48 +3447,54 @@ function screen(){
   const B=(a,label,cls='')=>`<button class="fb ${cls}" type="button" data-s="${a}">${label}</button>`;
   let lab='Host only',bt='';
   if(v===1)bt=B('top3',run||IC.spark+'Smithers: top 3','pri')+B('spot',IC.spot+(picking?'Pick an idea':'Spotlight'))+B('refresh',IC.ref+'Refresh')+B('delall',IC.bin+'Delete all','pk');
-  if(v===2){lab='Your call';bt=B('wall','Back to all ideas','wh')+B('top3',run||'Run Smithers again')+B('reset','Reset to Smithers')+B('drive',IC.dl+'Save to Drive','or')}
+  if(v===2){const vt=S.vote.o&&S.cand;lab=vt?'Voting':'Your call';bt=vt?B('closevotes',run||IC.spark+'Close votes, run Smithers','pri')+B('wall','Back to all ideas','wh'):B('wall','Back to all ideas','wh')+B('top3',run||'Run Smithers again')+B('reset','Reset to Smithers')+B('drive',IC.dl+'Save to Drive','or')}
   if(v===3&&!S.sorted){lab='Excite';bt=B('sort',run||IC.spark+'Smithers: sort it','pri')+B('spot',IC.spot+(picking?'Pick a line':'Spotlight a line'))+B('back3','Back to top 3')+B('drive',IC.dl+'Save to Drive','or')}
   if(v===3&&S.sorted){lab='Sorted';bt=B('sort',run||'Sort again','pri')+B('live','Back to live lines')+B('pulse','Export to Pulse')+B('drive',IC.dl+'Save to Drive','or')}
-  c.innerHTML=`<div class="hd"><div style="display:flex;align-items:center;gap:8px"><span class="sm" aria-hidden="true">S</span><span class="smn">Smithers</span></div><span class="lt" style="color:${v===1?'var(--dim)':'var(--or)'};letter-spacing:.1em">${lab}</span></div><div class="bt">${bt}</div>`;
+  c.innerHTML=`<div class="hd"><div style="display:flex;align-items:center;gap:8px"><span class="sm${job?' halo':''}" aria-hidden="true">S</span><span class="smn">Smithers</span></div><span class="lt" style="color:${v===1?'var(--dim)':'var(--or)'};letter-spacing:.1em">${lab}</span></div><div class="bt">${bt}</div>`;
  }
 
  let swapH=null;
  const lineHTML=n=>`<div class="ln${(Date.now()/1000-(n.at||0))<12?' nw':''}" data-line="${esc(n.id)}">${esc(n.text)}<b>${esc(n.by?.n||'Guest')}</b></div>`;
  function draw(){
+  document.querySelectorAll('.js-live').forEach(el=>pill(el,live));
   stage.dataset.v=S.stage;stage.dataset.sorted=S.sorted?'1':'0';
   $('#sProg').innerHTML=STG.map((s,i)=>{const tg=host?'button':'div';return `<${tg} class="st${S.stage===i+1?' on':''}"${host?` type="button" data-stage="${i+1}" aria-label="Go to ${s.n}"`:''} style="--sc:${s.c}"><b>${s.n}</b><span>// ${s.s}</span></${tg}>`}).join('');
   $('#sFoot').innerHTML=S.stage===1?`${S.title?esc(S.title)+' &nbsp;//&nbsp; ':''}Human-led strategy. <b>AI empowered.</b>`:esc(S.title);
   document.querySelectorAll('.js-count').forEach(e=>e.textContent=posted());
   const first=[...S.ideas.values()].filter(i=>!i.seed&&alive(i)&&i.by&&i.by.n).sort((a,b)=>(a.at||0)-(b.at||0))[0];
   $('#sFirst').textContent=first?first.by.n:"Who's first?";$('#sFirst').classList.toggle('wait',!first);
-  $('#goBar').hidden=S.stage!==2||!S.top3;
+  $('#goBar').hidden=S.stage!==2||!S.top3||(S.vote.o&&!!S.cand);
+  {const vb=S.stage===2&&S.vote.o&&!!S.cand;$('#vBar').hidden=!vb;if(vb){const joined=phonesNow().length,cast=voteTotal(),voters=S.votes.size,left=Math.max(0,joined-voters);$('#vBar').innerHTML=`<div class="qrbox" style="width:46px;height:46px;padding:3px;margin:0;border-radius:6px">${qr}</div><div style="flex:1"><b>Room votes are open</b><div class="vs">${cast} vote${cast===1?'':'s'} cast${joined?` · ${left} ${left===1?'person':'people'} still to vote`:''} · scan to vote</div></div>`}}
+  const wl=$('#welcome');wl.hidden=!S.welcome;if(S.welcome){const nm=[...new Set([...phonesNow().map(p=>p.n),...[...S.people.values()].map(p=>p.n)].filter(Boolean))],k=nm.join('|');if(wl.dataset.k!==k){wl.dataset.k=k;wl.innerHTML=`<div style="max-width:600px"><div class="kick">${esc(S.title||'Live board')}</div><h1 class="H">Scan to <span class="o">join</span></h1><p class="vsub">Add your first name on your phone. We start in a moment.</p><div class="who2">${nm.map(n=>`<span>${esc(n)}</span>`).join('')||'<span style="opacity:.6">Waiting for the first person...</span>'}</div></div><div class="panel" style="text-align:center"><div class="qrbox">${qr}</div><div class="lt" style="color:var(--or);margin-top:10px">Scan to join</div></div>`}}
+  paintTimers();signals('s');
   if(S.stage===1){
    $('#sCols').innerHTML=colsHTML(host?'big':false,false);
    document.querySelectorAll('#sCols .cards').forEach(c=>{for(let d=0;d<=3;d++){c.dataset.d=d;if(c.scrollHeight<=c.clientHeight+1)break}});
   }
   if(S.stage===2){
-   const v=top3View()||{},n=S.top3?S.top3.n:posted();
-   $('#t3Sub').innerHTML=`Condensed from ${n} idea${n===1?'':'s'}. <span class="o" style="font-weight:700">Orange</span> = going forward to Clear for take-off.`;
-   $('#t3Note').textContent=S.top3&&S.top3.src==='rules'?`Sorted by rules (stars, group size, we-need lines)${S.top3.note?': '+S.top3.note:''}.`:'';
+   const showCand=!!S.cand&&(S.vote.o||!S.top3),v=(showCand?candView():top3View())||{},n=S.top3?S.top3.n:posted();
+   $('#t3Sub').innerHTML=showCand?(S.vote.o?'Room votes are open. Back the ideas you most want to go forward.':'Votes are in. Smithers is next.'):`Condensed from ${n} idea${n===1?'':'s'}. <span class="o" style="font-weight:700">Orange</span> = going forward to Clear for take-off.`;
+   $('#t3Note').textContent=showCand?'':S.top3&&S.top3.src==='rules'?`Sorted by rules (stars, group size, we-need lines)${S.top3.note?': '+S.top3.note:''}.`:'';
    $('#t3Cols').innerHTML=HK.map(h=>{const l=v[h]||[];const tot=roots(h,false).filter(i=>!i.seed).length;
+    const mx=Math.max(0,...l.map(x=>x.v||0));const showV=showCand||S.vote.m==='votes';
     const cards=l.map((it,r)=>{const tg=it.f?(it.sp?'Smithers pick · going forward':'Your pick · going forward'):(it.sp?'Smithers pick':'');
-     const ctl=host&&(!it.f||r>0)?`<div class="tctl hostonly">${!it.f?`<button type="button" data-t="fwd" data-h="${h}" data-i="${r}">Send this forward</button>`:''}${r>0?`<button type="button" data-t="up" data-h="${h}" data-i="${r}">Up</button><button type="button" data-t="grp" data-h="${h}" data-i="${r}" title="Merge with the idea above">Group with &uarr;</button>`:''}</div>`:'';
+     const ctl=!showCand&&host&&(!it.f||r>0)?`<div class="tctl hostonly">${!it.f?`<button type="button" data-t="fwd" data-h="${h}" data-i="${r}">Send this forward</button>`:''}${r>0?`<button type="button" data-t="up" data-h="${h}" data-i="${r}">Up</button><button type="button" data-t="grp" data-h="${h}" data-i="${r}" title="Merge with the idea above">Group with &uarr;</button>`:''}</div>`:'';
      const wd=wordings(it),wl=wd.slice(0,2).map(x=>`<span class="wd">${esc(x.text)} <em>· ${esc(x.by?.n||'Guest')}</em></span>`).join('')+(wd.length>2?`<span class="wd"><em>+ ${wd.length-2} more</em></span>`:'');
-     return `<div class="t3${it.star?' star':''}${it.f?' fwd':''}"><span class="rk">${r+1}</span><div style="min-width:0">${esc(it.x)}${it.nm?`<span class="by">${esc(it.nm)}</span>`:''}${wl?`<div class="wds">${wl}</div>`:''}${tg?`<span class="ttag">${tg}</span>`:''}${ctl}</div></div>`}).join('');
+     return `<div class="t3${it.star?' star':''}${it.f?' fwd':''}${it.f&&it.sp?' smp':''}"><span class="rk">${r+1}</span><div style="min-width:0">${esc(it.x)}${it.nm?`<span class="by">${esc(it.nm)}</span>`:''}${votesLine(it.v,HZ[h].c,mx>0&&it.v===mx,showV)}${wl?`<div class="wds">${wl}</div>`:''}${tg?`<span class="ttag">${tg}</span>`:''}${ctl}</div></div>`}).join('');
     let sw='';
     if(host&&swapH===h){const inT=new Set(l.flatMap(x=>x.ids));const opts=HK.flatMap(k=>roots(k,false).filter(r=>!r.seed&&!inT.has(r.id)).map(r=>({r,k}))).sort((a,b)=>(a.k===h?0:1)-(b.k===h?0:1));
      sw=`<div class="swapl hostonly"><span class="lt" style="color:#7FD4E8;font-size:10px">Swap in, and send it forward</span>${opts.map(({r,k})=>`<button type="button" data-t="swapin" data-h="${h}" data-id="${esc(r.id)}">${esc(oneLine(r.label||r.text,70))}<span>· ${esc(r.by?.n||'')}${k!==h?' · '+k:''}</span></button>`).join('')||'<span class="lnone">No other ideas to swap in.</span>'}</div>`}
-    return `<section class="col" style="--c:${HZ[h].c}"><div class="colh"><span class="lt" style="color:var(--c)">${HZ[h].n} // ${HZ[h].t}</span><span class="n">TOP ${l.length} OF ${Math.max(tot,l.length)}</span></div><div class="cards">${cards||'<div class="empty">No ideas here yet.</div>'}</div>${sw}${host?`<button type="button" class="swapb hostonly" data-t="swap" data-h="${h}">${swapH===h?'Close':'Swap in another idea'}</button>`:''}</section>`}).join('');
+    return `<section class="col" style="--c:${HZ[h].c}"><div class="colh"><span class="lt" style="color:var(--c)">${HZ[h].n} // ${HZ[h].t}</span><span class="n">${showCand?l.length+' CANDIDATES':'TOP '+l.length+' OF '+Math.max(tot,l.length)}</span></div><div class="cards">${cards||'<div class="empty">No ideas here yet.</div>'}</div>${sw}${host&&!showCand?`<button type="button" class="swapb hostonly" data-t="swap" data-h="${h}">${swapH===h?'Close':'Swap in another idea'}</button>`:''}</section>`}).join('');
    const fw=forwardItems();
    $('#goBar').innerHTML=`<span class="lt" style="color:var(--or);line-height:1.4">Going to<br>take-off</span><span class="gl">${fw.map((it,ix)=>`<b style="color:${HZ[it.h].c}">0${ix+1}</b> ${esc(oneLine(it.x,34))}`).join(' &nbsp; ')||'Nothing picked yet'}</span>${host?'<button type="button" class="pri hostonly" data-t="lock">Lock in and start take-off</button>':''}`;
   }
   if(S.stage===3&&!S.sorted){
    const fw=forwardItems();let lines=0;const ppl=new Set();
+   {const tot=fw.reduce((a,it)=>a+needsOf(it.ids).length,0);if(tot>lastLines)rot=0;lastLines=tot}
    $('#xCards').innerHTML=fw.length?fw.map((it,ix)=>{const all=needsOf(it.ids),st=all.filter(n=>n.k!=='b'),bo=all.filter(n=>n.k==='b');lines+=all.length;all.forEach(n=>n.by&&ppl.add(n.by.u));
-     const list=(l,max)=>l.slice(0,max).map(lineHTML).join('')+(l.length>max?`<div class="lmore">+ ${l.length-max} more</div>`:'')||'<div class="lnone">Nothing yet. Scan and add one.</div>';
+     const list=(l,max)=>{if(!l.length)return '<div class="lnone">Nothing yet. Scan and add one.</div>';const pages=Math.ceil(l.length/max),p=pages>1?rot%pages:0;return l.slice(p*max,p*max+max).map(lineHTML).join('')+(pages>1?`<div class="pg">${Array.from({length:pages},(_,i)=>`<i${i===p?' class="on"':''}></i>`).join('')}</div>`:'')};
      return `<section class="xc" style="--c:${HZ[it.h].c}">
-      <div class="nh" style="display:flex;align-items:center;gap:10px"><span class="num" style="font:700 13px Inter,sans-serif;letter-spacing:.14em;color:var(--c)">0${ix+1}</span><span class="lt" style="color:var(--c)">${HZ[it.h].n} // ${HZ[it.h].t}</span>${it.star?`<span style="margin-left:auto;line-height:0">${IC.sstar('#FF2E88',16)}</span>`:''}</div>
+      <div class="nh" style="display:flex;align-items:center;gap:10px"><span class="num" style="font:700 13px Inter,sans-serif;letter-spacing:.14em;color:var(--c)">0${ix+1}</span><span class="lt" style="color:var(--c)">${HZ[it.h].n} // ${HZ[it.h].t}</span>${it.star?`<span style="margin-left:auto;line-height:0">${IC.sstar('#FF2E88',16)}</span>`:''}${host?`<button type="button" class="hostonly" data-fx="${esc(it.key)}" style="margin-left:${it.star?'6px':'auto'};min-height:26px;padding:0 10px;font-size:10px">Focus</button>`:''}</div>
       <div class="tt">${esc(it.x)}</div>${it.nm?`<div class="from">Idea from ${esc(it.nm)}</div>`:''}
       <div class="xh" style="--kc:#FF9A9A"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#FF4D4D" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 8l8 8"/></svg><span class="lt">Could stop us</span><span class="xn">${st.length}</span></div>
       ${list(st,3)}
@@ -3213,6 +3504,14 @@ function screen(){
      </section>`}).join(''):'<p class="v3empty">Run Smithers: top 3 first, then lock in the three ideas going to take-off.</p>';
    $('#xCount').textContent=lines?`${lines} line${lines===1?'':'s'} from ${ppl.size} ${ppl.size===1?'person':'people'}, live.`:'Live as people post.';
    document.querySelectorAll('#xCards .xc').forEach(c=>{const ls=[...c.querySelectorAll('.ln')];for(let k=ls.length-1;k>=0&&c.scrollHeight>c.clientHeight+1;k--){ls[k].remove()}});
+   const fx=$('#xFocus'),fk=S.focus?fw.find(x=>x.key===S.focus):null;$('#xCards').hidden=!!fk;fx.hidden=!fk;
+   if(fk){const all=needsOf(fk.ids),st=all.filter(n=>n.k!=='b'),bo=all.filter(n=>n.k==='b');fx.style.setProperty('--c',HZ[fk.h].c);
+    const col=(l,kc,ic,lab)=>`<div class="fc"><div class="xh" style="--kc:${kc}">${ic}<span class="lt">${lab}</span><span class="xn">${l.length}</span></div>${l.map(lineHTML).join('')||'<div class="lnone">Nothing yet.</div>'}</div>`;
+    fx.innerHTML=`<div class="fh"><div class="lt" style="color:var(--c)">${HZ[fk.h].n} // ${HZ[fk.h].t}${fk.nm?' · idea from '+esc(fk.nm):''}</div><div class="tt">${esc(fk.x)}</div></div>`+
+     col(st,'#FF9A9A','<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#FF4D4D" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 8l8 8"/></svg>','Could stop us')+
+     col(bo,'#7FE7F5','<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#22D3EE" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg>','Would supercharge it')+
+     (host?'<div class="fb2 hostonly"><button type="button" data-f="back">Back to all three</button><button type="button" class="pri" data-f="next">Next idea</button></div>':'');
+    fx.querySelectorAll('.fc').forEach(c=>{const ls=[...c.querySelectorAll('.ln')];for(let fs=16;fs>=11&&c.scrollHeight>c.clientHeight+1;fs--){ls.forEach(x=>x.style.fontSize=fs+'px')}for(let k=ls.length-1;k>=0&&c.scrollHeight>c.clientHeight+1;k--)ls[k].remove()})}
   }
   if(S.stage===3&&S.sorted){
    const cards=needsModel();
@@ -3239,13 +3538,13 @@ function screen(){
  /* stage jumps: host only */
  async function goStage(n){
   if(n===1){ev({t:'stage',s:1});if(S.round!==1)ev({t:'round',r:1});return}
-  if(n===2){if(!S.top3)return runTop3();ev({t:'stage',s:2});return}
+  if(n===2){if(!S.top3&&!(S.vote.o&&S.cand)&&S.vote.m!=='votes')return runTop3();ev({t:'stage',s:2});return}
   if(n===3){if(!S.top3){const e=await top3Event(markSp(rulesTop3()),'rules',smithersServer()?'':'Smithers server not set up');send(e);apply(e);ls.set('t3o_'+TOPIC,e)}if(S.sorted)ev({t:'sorted',v:false});ev({t:'stage',s:3});if(S.round!==2)ev({t:'round',r:2})}
  }
 
  /* Smithers working card with ETA */
  function working(title,steps,eta){
-  const d=dim();const o=ov(`<div style="display:flex;align-items:center;gap:12px"><span class="sm" aria-hidden="true">S</span><span class="wt">Smithers is working</span></div>
+  const d=dim();const o=ov(`<div style="display:flex;align-items:center;gap:12px"><span class="sm halo" aria-hidden="true">S</span><span class="wt">Smithers is working</span></div>
    <div style="display:flex;justify-content:space-between;align-items:baseline;margin-top:22px"><span class="lt" style="color:var(--or)">${title}</span><span style="font:800 14px Inter,sans-serif" class="eta"></span></div>
    <div class="bar"><i></i></div><div class="wsteps">${steps.map(s=>`<div><i></i>${s}</div>`).join('')}</div>
    <div style="display:flex;justify-content:space-between;align-items:center;margin-top:24px"><span style="font:500 13px Inter,sans-serif;color:#9FB2C6">New ideas keep arriving and join the next run.</span><button type="button" class="fb" data-x="cancel">Cancel</button></div>`,'work');
@@ -3275,8 +3574,9 @@ function screen(){
   J.done();await sleep(400);if(J.cancelled)return null;J.close();
   return {res,src,note};
  }
+ async function closeVotes(){if(job)return;ev({t:'vote',m:'votes',o:false});await runTop3()}
  async function runTop3(){
-  const body=()=>({board:S.title,ideas:[...S.ideas.values()].filter(i=>alive(i)&&!i.into&&!i.hidden).map(r=>({id:r.id,h:r.h,text:r.label||r.text,star:starred(r),group:groupIds(r),people:size(r),names:namesOf(groupIds(r)),needs:allNeeds(r).map(n=>n.text),merged:kids(r).map(k=>k.text)}))});
+  const body=()=>({board:S.title,ideas:[...S.ideas.values()].filter(i=>alive(i)&&!i.into&&!i.hidden).map(r=>({id:r.id,h:r.h,text:r.label||r.text,star:starred(r),group:groupIds(r),people:size(r),names:namesOf(groupIds(r)),needs:allNeeds(r).map(n=>n.text),votes:tally(groupIds(r)),merged:kids(r).map(k=>k.text)}))});
   const out=await runSmithers('top3',['Grouping similar ideas','Picking the top 3 per horizon','Writing the short versions','Adding the names'],'Top 3 per horizon',body,rulesTop3,3);
   if(!out)return;
   let h=out.res&&out.res.h?out.res.h:out.res;if(out.src==='server'&&!(h&&HK.some(k=>Array.isArray(h[k])))){h=rulesTop3();out.src='rules';out.note='Smithers server sent an unexpected answer'}
@@ -3369,7 +3669,7 @@ function screen(){
 
  $('#smc').addEventListener('click',e=>{const b=e.target.closest('[data-s]');if(!b)return;const a=b.dataset.s;
   if(job&&(a==='top3'||a==='dx'||a==='sort'))return;
-  ({top3:runTop3,dx:runDx,sort:runSort,spot:()=>setPicking(!picking),refresh:()=>{flush();location.reload()},delall:askDeleteAll,wall:()=>goStage(1),back3:()=>{if(S.sorted)ev({t:'sorted',v:false});goStage(2)},live:()=>ev({t:'sorted',v:false}),drive:saveDrive,pulse:exportPulse,
+  ({top3:runTop3,closevotes:closeVotes,dx:runDx,sort:runSort,spot:()=>setPicking(!picking),refresh:()=>{flush();location.reload()},delall:askDeleteAll,wall:()=>goStage(1),back3:()=>{if(S.sorted)ev({t:'sorted',v:false});goStage(2)},live:()=>ev({t:'sorted',v:false}),drive:saveDrive,pulse:exportPulse,
    reset:()=>{const o=ls.get('t3o_'+TOPIC,null);if(o&&o.h){ev(o);toast('Back to Smithers\' picks')}else runTop3()}})[a]?.()});
  /* top 3: send forward, up, swap, lock */
  $('#t3Cols').addEventListener('click',e=>{if(!host)return;const b=e.target.closest('[data-t]');if(!b)return;const t=b.dataset.t,h=b.dataset.h,i=+b.dataset.i;
@@ -3379,7 +3679,8 @@ function screen(){
   if(t==='grp'){groupTop3(h,i).then(ok=>{draw();if(ok)toast('Grouped. Both wordings now sit on one card.')})}
   if(t==='swapin'){const r=S.ideas.get(b.dataset.id);if(!r)return;swapH=null;editTop3(H=>{const l=H[h];l.forEach(it=>it.f=false);const it={x:oneLine(r.label||r.text),ids:groupIds(r),f:true,sp:false};let k=l.length-1;while(k>=0&&l[k].sp)k--;if(l.length<3)l.push(it);else l[k<0?l.length-1:k]=it})}});
  $('#goBar').addEventListener('click',e=>{if(host&&e.target.closest('[data-t=lock]')&&!job)goStage(3)});
- $('#xCards').addEventListener('click',e=>{if(!host||!picking)return;const l=e.target.closest('.ln');if(!l)return;setPicking(false);ev({t:'spot',id:l.dataset.line})});
+ $('#xCards').addEventListener('click',e=>{const f=e.target.closest('[data-fx]');if(f&&host){ev({t:'focus',k:f.dataset.fx});return}if(!host||!picking)return;const l=e.target.closest('.ln');if(!l)return;setPicking(false);ev({t:'spot',id:l.dataset.line})});
+ $('#xFocus').addEventListener('click',e=>{const b=e.target.closest('[data-f]');if(!b||!host)return;if(b.dataset.f==='back')ev({t:'focus',k:null});else{const fw=forwardItems(),i=fw.findIndex(x=>x.key===S.focus),n=fw[(i+1)%fw.length];if(n)ev({t:'focus',k:n.key})}});
  $('#sProg').addEventListener('click',e=>{const b=e.target.closest('[data-stage]');if(b&&host&&!job)goStage(+b.dataset.stage)});
  $('#sCols').addEventListener('click',e=>{if(!host)return;
   const b=e.target.closest('button[data-a]');
@@ -3410,6 +3711,10 @@ function screen(){
  addEventListener('storage',e=>{if(e.key==='auth_'+TOPIC){host=isAuthed();draw()}});
  onClear=()=>{drawn.clear()};
 
+ decorate(stage,true);paintSrv();
+ startBeats('s',ls.get('us_'+TOPIC)||(()=>{const u=rand(10);ls.set('us_'+TOPIC,u);return u})(),()=>'',()=>false);
+ watchPresence();onPeople=()=>{if(S.welcome||(S.stage===2&&S.vote.o))draw()};
+ setInterval(srvCheck,15000);setInterval(()=>{if(S.stage===3&&!S.sorted&&!S.focus&&!S.spot&&!S.welcome){rot++;draw()}},6000);
  draw();document.title=(S.title||'Live')+' · Board';
  addEventListener('keydown',e=>{if(e.target.closest&&e.target.closest('input,textarea'))return;
   if(e.key==='f')document.documentElement.requestFullscreen?.().catch(()=>{});
@@ -3440,24 +3745,28 @@ const HZP={H1:{t:'Defend the core',p:"What would make today's business work bett
  H3:{t:'Seed the future',p:'A bold bet for 3 years and beyond. What should we start exploring now?',x:'e.g. Insurance that adjusts itself as the business changes'}};
 function phone(){
  $('#phone').hidden=false;
- let tab=0,hz=null,openX=null,seeAll=new Set(),editName=false;
+ let tab=0,hz=null,openX=null,seeAll=new Set(),editName=false,nameOpen=!clip(ls.get('n_'+TOPIC,''),24),editId=null;const myV=ls.get('v_'+TOPIC,{});
  const me={u:ls.get('u_'+TOPIC,null)||rand(12)};ls.set('u_'+TOPIC,me.u);$('#myN').value=ls.get('n_'+TOPIC,'');
  const myName=()=>clip(ls.get('n_'+TOPIC,''),24);
  const myH=ls.get('mh2_'+TOPIC,{});/* horizon -> my idea text */
  onClear=(e,at)=>{const seen=ls.get('clrh_'+TOPIC,0);if(at&&at<=seen){setTimeout(drawAll,0);return}if(at)ls.set('clrh_'+TOPIC,at);
-  for(const k in myH)delete myH[k];ls.set('mh2_'+TOPIC,myH);outbox=outbox.filter(e=>e.t!=='idea'&&e.t!=='need');ls.set('o_'+TOPIC,outbox);hz=null;openX=null;
-  if(e&&e.full){try{localStorage.removeItem('n_'+TOPIC)}catch(_){}$('#myN').value='';editName=false;ptoast('Fresh start','The board has been reset. Add your first name to join.','')}
+  for(const k in myV)delete myV[k];ls.set('v_'+TOPIC,myV);for(const k in myH)delete myH[k];ls.set('mh2_'+TOPIC,myH);outbox=outbox.filter(e=>e.t!=='idea'&&e.t!=='need');ls.set('o_'+TOPIC,outbox);hz=null;openX=null;
+  if(e&&e.full){try{localStorage.removeItem('n_'+TOPIC)}catch(_){}$('#myN').value='';editName=false;nameOpen=true;ptoast('Fresh start','The board has been reset. Add your first name to join.','')}
   setTimeout(drawAll,0)};
  function ptoast(a,b,n){document.querySelectorAll('.ptoast').forEach(x=>x.remove());const d=document.createElement('div');d.className='ptoast';d.setAttribute('role','status');
   d.innerHTML=`<svg width="30" height="30" viewBox="0 0 24 24" aria-hidden="true" style="flex:none"><circle cx="12" cy="12" r="11" fill="#22C55E"/><path d="M7 12.5l3.2 3.2L17 9" stroke="#001A33" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><div style="flex:1;min-width:0"><div class="pt1">${esc(a)}</div><div class="pt2">${esc(b)}</div></div>${n?`<span class="pt3">${esc(n)}</span>`:''}<i></i>`;
   document.body.appendChild(d);setTimeout(()=>d.remove(),2900)}
  const typing=()=>{const a=document.activeElement;return a&&a.tagName==='TEXTAREA'&&a.value.length>0};
- function drawMe(){const n=myName(),show=!n||editName;$('#meBox').hidden=!show;$('#meLine').hidden=show;$('#myNm').textContent=n;
+ function drawMe(){const n=myName(),show=nameOpen||!n||editName;$('#meBox').hidden=!show;$('#meLine').hidden=show;$('#myNm').textContent=n;
   const p=S.people.get(me.u);[$('#myDot'),$('#myDot2')].forEach(d=>d.style.background=p?p.c:'#38BDF8')}
- const saveName=()=>{const v=clip($('#myN').value,24);if(!v){$('#myN').focus();return false}ls.set('n_'+TOPIC,v);editName=false;drawAll();return true};
+ /* the name is saved as it is typed, so Post never waits for Done */
+ const nmErr=t=>{const e=$('#nmErr');e.textContent=t||'';e.hidden=!t};
+ const saveName=()=>{const v=clip($('#myN').value,24);if(!v){nmErr('Add your first name to post.');$('#myN').focus();return false}ls.set('n_'+TOPIC,v);nmErr('');nameOpen=false;editName=false;drawAll();beatSoon();return true};
+ $('#myN').addEventListener('input',()=>{const v=clip($('#myN').value,24);if(v){ls.set('n_'+TOPIC,v);nmErr('');beatSoon()}else{try{localStorage.removeItem('n_'+TOPIC)}catch(_){}}});
  $('#myOk').addEventListener('click',saveName);$('#myN').addEventListener('keydown',e=>{if(e.key==='Enter')saveName()});
  $('#myCh').addEventListener('click',()=>{editName=true;drawMe();$('#myN').focus()});
- const needName=()=>{if(myName())return false;$('#meBox').hidden=false;$('#myN').focus();return true};
+ const needName=()=>{const v=clip($('#myN').value,24);if(v&&v!==myName())ls.set('n_'+TOPIC,v);if(myName())return false;
+  nameOpen=true;drawMe();nmErr('Add your first name to post.');$('#myN').focus();try{$('#meBox').scrollIntoView({block:'center',behavior:'smooth'})}catch(_){}return true};
  /* round 1 */
  function drawR1(){
   const done=HK.filter(k=>myH[k]).length;$('#r1Bar').style.width=(done/3*100)+'%';$('#r1N').textContent=done+' of 3';
@@ -3471,7 +3780,7 @@ function phone(){
    return `<button type="button" class="hc fold${d?' done':''}" data-h="${k}" style="--c:${c}"><span class="fx"><span class="lt">${HZ[k].n} // ${HZ[k].t}</span><span class="fs">${d?esc(myH[k]):esc(P.t+': '+P.p)}</span></span>${d?`<svg width="20" height="20" viewBox="0 0 24 24" aria-label="Posted"><circle cx="12" cy="12" r="10" fill="#22C55E"/><path d="M7 12l3.5 3.5L17 9" stroke="#001A33" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>`:'<span class="nx">Next</span>'}</button>`}).join('')
    +(hz?'':'<p class="lead" style="margin:4px 0 12px;color:#86EFAC;font-weight:700">All three posted. Tap a horizon to add another idea.</p>');
   const t=$('#iT');if(t){t.value=keep;const ok=()=>{$('#iN').textContent=t.value.length+' / 140'};t.addEventListener('input',ok);ok();
-   $('#iGo').addEventListener('click',()=>{if(S.closed){drawAll();return}if(needName())return;const text=clip(t.value,140);if(text.length<2){t.focus();return}
+   $('#iGo').addEventListener('click',()=>{if(S.closed){drawAll();return}if(needName())return;nameOpen=false;editName=false;const text=clip(t.value,140);if(text.length<2){t.focus();return}
     send({t:'idea',id:rand(10),h:hz,text,by:{u:me.u,n:myName()}});myH[hz]=text;ls.set('mh2_'+TOPIC,myH);t.value='';drawR1.reopen=false;
     const next=HK.find(k=>!myH[k]);ptoast('Posted','On the big screen now, with your name.',next?'Next: '+HZ[next].t:'All 3 done');hz=null;drawR1()})}
   const ideas=[...S.ideas.values()].filter(i=>alive(i)&&!i.seed&&!i.hidden&&!i.into&&i.by?.u!==me.u).sort((a,b)=>(b.at||0)-(a.at||0));
@@ -3503,25 +3812,67 @@ function phone(){
    const lines=needsOf(it.ids),ns=lines.filter(n=>n.k!=='b').length,nb=lines.length-ns,done=m.s&&m.b;
    return `<button type="button" class="xf${done?' done':''}" data-x="${esc(it.key)}" style="--c:${c}"><span class="num">0${ix+1}</span><span class="fx"><span class="ft">${esc(it.x)}</span><span class="fs">${done?'Done: you added both':`${ns} stopper${ns===1?'':'s'} · ${nb} booster${nb===1?'':'s'} · your turn`}</span></span>${done?'<svg width="20" height="20" viewBox="0 0 24 24" aria-label="Done"><circle cx="12" cy="12" r="10" fill="#22C55E"/><path d="M7 12l3.5 3.5L17 9" stroke="#001A33" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>':'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#C6CBDE" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>'}</button>`}).join('');
   if($('#xS')){$('#xS').value=keep.s;$('#xB').value=keep.b;
-   $('#xGo').addEventListener('click',()=>{if(S.closed){drawAll();return}if(needName())return;const s=clip($('#xS').value,140),b=clip($('#xB').value,140);if(s.length<2&&b.length<2){$('#xS').focus();return}
+   $('#xGo').addEventListener('click',()=>{if(S.closed){drawAll();return}if(needName())return;nameOpen=false;editName=false;const s=clip($('#xS').value,140),b=clip($('#xB').value,140);if(s.length<2&&b.length<2){$('#xS').focus();return}
     if(s.length>1)send({t:'need',id:rand(10),idea:openX,k:'s',text:s,by:{u:me.u,n:myName()}});
     if(b.length>1)send({t:'need',id:rand(10),idea:openX,k:'b',text:b,by:{u:me.u,n:myName()}});
     $('#xS').value='';$('#xB').value='';{const fw=forwardItems(),ix=fw.findIndex(x=>x.key===openX),nx=fw.slice(ix+1).concat(fw.slice(0,ix)).find(x=>{const q=mineOn(x.key);return !(q.s&&q.b)});ptoast('Posted','On the big screen now, with your name.',nx?'Next: 0'+(fw.indexOf(nx)+1):'')}
     setTimeout(()=>{const m=mineOn(openX);if(m.s&&m.b){const nx=forwardItems().find(x=>{const q=mineOn(x.key);return !(q.s&&q.b)});if(nx)openX=nx.key}drawR2()},400)})}
  }
  $('#xPhone').addEventListener('click',e=>{const f=e.target.closest('.xf');if(f){openX=f.dataset.x;drawR2();return}const a=e.target.closest('[data-all]');if(a){const k=a.dataset.all;seeAll.has(k)?seeAll.delete(k):seeAll.add(k);drawR2()}});
- function drawAll(){const c=S.closed;$('#pClosed').hidden=!c;$('#phone .seg').hidden=c;stat();
+ /* Mine: everything this phone posted, with tags and a one minute edit */
+ const needOn=i=>S.stage===3&&!S.sorted&&forwardItems().some(it=>it.ids.includes(i.id)||it.ids.includes(root(i).id));
+ const ideaOn=i=>{const r=root(i);if(S.stage===1)return !i.hidden&&!r.hidden;if(S.stage===2){const v=top3View();return !!v&&HK.some(h=>(v[h]||[]).some(it=>it.ids.includes(i.id)||it.ids.includes(r.id)))}return forwardItems().some(it=>it.ids.includes(i.id)||it.ids.includes(r.id))};
+ function mineItems(){const out=[];
+  S.order.map(id=>S.ideas.get(id)).forEach(i=>{if(!i||i.seed||!alive(i)||!i.by||i.by.u!==me.u)return;out.push({id:i.id,k:'i',text:i.text,at:i.at,h:i.h,label:HZ[i.h].n+' // '+HZ[i.h].t,star:starred(root(i)),on:ideaOn(i)})});
+  S.ideas.forEach(i=>{if(!alive(i))return;i.needs.forEach(n=>{if(n.by&&n.by.u===me.u)out.push({id:n.id,k:n.k==='b'?'b':'s',text:n.text,at:n.at,h:i.h,label:(n.k==='b'?'Would supercharge: ':'Could stop us: ')+oneLine(root(i).label||root(i).text,44),star:false,on:needOn(i)})})});
+  return out.sort((a,b)=>(b.at||0)-(a.at||0))}
+ const canEdit=x=>!!x.at&&nowS()/1000-x.at<60;
+ function drawMine(){
+  const l=mineItems();$('#mineN').textContent=l.length;if(tab!==3)return;
+  if(editId&&document.activeElement&&document.activeElement.id==='mineT')return;
+  $('#mineL').innerHTML=l.map(x=>{const c=HZ[x.h].c;
+   if(editId===x.id)return `<div class="mrow" style="--c:${c}"><div class="lt" style="color:var(--c)">${esc(x.label)}</div><textarea id="mineT" maxlength="140" aria-label="Edit your post">${esc(x.text)}</textarea><div class="mk"><button type="button" class="pri" data-m="save" data-id="${esc(x.id)}">Save</button><button type="button" data-m="cancel">Cancel</button></div></div>`;
+   return `<div class="mrow" style="--c:${c}"><div class="lt" style="color:var(--c)">${esc(x.label)}</div><div class="mt">${esc(x.text)}</div><div class="mk">${x.on?'<span class="mtag on">On screen now</span>':''}${x.star?'<span class="mtag st">Starred</span>':''}${canEdit(x)?`<button type="button" data-m="edit" data-id="${esc(x.id)}">Edit</button>`:''}</div></div>`}).join('')||'<div class="wait">Nothing posted yet. Your ideas and lines will appear here.</div>'}
+ $('#mineL').addEventListener('click',e=>{const b=e.target.closest('[data-m]');if(!b)return;const a=b.dataset.m;
+  if(a==='edit'){editId=b.dataset.id;drawMine();$('#mineT')?.focus()}
+  if(a==='cancel'){editId=null;drawMine()}
+  if(a==='save'){const x=mineItems().find(z=>z.id===b.dataset.id),v=clip($('#mineT').value,x&&x.k==='i'?140:140);if(!x||v.length<2){editId=null;drawMine();return}
+   if(canEdit(x)||true){send({t:'edit',id:x.id,u:me.u,text:v});if(x.k==='i'&&myH[x.h]===x.text){myH[x.h]=v;ls.set('mh2_'+TOPIC,myH)}}
+   editId=null;ptoast('Saved','Your change is on the big screen.','');setTimeout(drawMine,300)}});
+ setInterval(()=>{if(tab===3&&!editId)drawMine()},5000);
+ /* room votes: 3 dots each */
+ const vTot=()=>Object.values(myV).reduce((a,b)=>a+b,0);
+ let vT=0;const sendVotes=()=>{clearTimeout(vT);vT=setTimeout(()=>{const e={t:'votes',u:me.u,n:myName(),v:{...myV}};send(e);apply(e);beat('force')},600)};
+ function drawVote(){
+  const v=candView(),open=S.vote.o,left=3-vTot();
+  $('#vLeft').textContent=open?(left?`${left} vote${left===1?'':'s'} left`:'All 3 votes used. You can still change them.'):'Voting has closed. Thank you.';
+  if(!v){$('#voteL').innerHTML='<div class="wait">Votes open in a moment.</div>';return}
+  $('#voteL').innerHTML=HK.map(h=>`<div class="lt" style="color:${HZ[h].c};margin:14px 0 8px">${HZ[h].n} // ${HZ[h].t}</div>`+((v[h]||[]).map(it=>{const n=myV[it.key]||0;
+   return `<div class="vrow" style="--c:${HZ[h].c}"><div class="vt">${esc(it.x)}</div><div class="vc"><button type="button" data-v="-" data-k="${esc(it.key)}" aria-label="Take a vote off"${open&&n?'':' disabled'}>&minus;</button><span class="vn">${n}</span><button type="button" data-v="+" data-k="${esc(it.key)}" aria-label="Add a vote"${open&&left>0?'':' disabled'}>+</button></div></div>`}).join('')||'<div class="empty">No ideas here.</div>')).join('')}
+ $('#voteL').addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(!b||!S.vote.o)return;const k=b.dataset.k;
+  if(b.dataset.v==='+'&&vTot()<3)myV[k]=(myV[k]||0)+1;
+  if(b.dataset.v==='-'&&myV[k]){myV[k]--;if(!myV[k])delete myV[k]}
+  ls.set('v_'+TOPIC,myV);drawVote();sendVotes()});
+ function showMsg(m){const b=$('#pMsg');b.innerHTML='<small>Message from the host</small>'+esc(m.text);b.hidden=false;clearTimeout(showMsg.t);showMsg.t=setTimeout(()=>b.hidden=true,20000)}
+ function drawAll(){const c=S.closed,w=S.welcome&&!c;$('#pClosed').hidden=!c;$('#phone .seg').hidden=c;$('#phone .psub').hidden=c||w;$('#pWelcome').hidden=!w;$('#t4').hidden=!(S.vote.o&&S.cand&&!c);stat();
   if(c){const mine=Object.keys(myH).length>0||[...S.ideas.values()].some(i=>alive(i)&&(i.by?.u===me.u||i.needs.some(n=>n.by?.u===me.u)));
    $('#pClT').textContent=[S.title,S.sub].filter(Boolean).join(' // ');$('#pClT').hidden=!S.title;
-   $('#pClM').textContent=mine?'Thanks for taking part. Posting has finished and your ideas are on the board.':'Thanks for coming. Posting for this session has finished.';['#r1','#r2','#meBox','#meLine'].forEach(x=>$(x).hidden=true);return}
-  drawMe();if(tab===1&&!typing())drawR1();if(tab===2&&!typing())drawR2()}
- const setTab=t=>{tab=t;$('#t1').classList.toggle('on',t===1);$('#t2').classList.toggle('on',t===2);$('#r1').hidden=t!==1;$('#r2').hidden=t!==2;drawAll()};
- $('#t1').addEventListener('click',()=>setTab(1));$('#t2').addEventListener('click',()=>setTab(2));
+   $('#pClM').textContent=mine?'Thanks for taking part. Posting has finished and your ideas are on the board.':'Thanks for coming. Posting for this session has finished.';['#r1','#r2','#r3','#r4','#meBox','#meLine'].forEach(x=>$(x).hidden=true);return}
+  if(w){['#r1','#r2','#r3','#r4'].forEach(x=>$(x).hidden=true);nameOpen=true;drawMe();$('#meBox').hidden=false;return}
+  ['r1','r2','r3','r4'].forEach((id,i)=>$('#'+id).hidden=tab!==i+1);
+  drawMe();if(tab===1&&!typing())drawR1();if(tab===2&&!typing())drawR2();drawMine();if(tab===4)drawVote()}
+ const setTab=t=>{tab=t;[1,2,3,4].forEach(n=>$('#t'+n).classList.toggle('on',t===n));['r1','r2','r3','r4'].forEach((id,i)=>$('#'+id).hidden=t!==i+1);drawAll()};
+ [1,2,3,4].forEach(n=>$('#t'+n).addEventListener('click',()=>setTab(n)));
  document.addEventListener('focusout',()=>setTimeout(()=>{if(!typing())drawAll()},300));
  let lastKey=null;
  const stat=(retrying)=>{$('#pStat').hidden=S.closed;if(S.closed){$('#pLive').classList.add('off');$('#pLive').lastElementChild.textContent='CLOSED';return}pill($('#pLive'),live);$('#pStat').textContent=outbox.length?(retrying?`Waiting for signal. ${outbox.length} to send, will retry.`:'Sending...'):(live?'Connected. Your posts appear on the big screen with your name.':'Reconnecting...')};
- onOut=stat;onLive=v=>{pill($('#pLive'),v);stat()};
- onChange=()=>{const key=S.round+'|'+S.stage;if(key!==lastKey){lastKey=key;if(S.round===2||S.stage===3)tab=2;else if(S.round===1)tab=1}if(!tab)tab=1;setTab(tab)};
+ onOut=stat;onLive=v=>{pill($('#pLive'),v);stat();paintSrv(phoneSrv())};
+ let votesWas=false;
+ onChange=()=>{const key=S.round+'|'+S.stage;if(key!==lastKey){lastKey=key;if(S.round===2||S.stage===3)tab=2;else if(S.round===1)tab=1}
+  const vo=!!(S.vote.o&&S.cand);if(vo&&!votesWas&&tab!==3)tab=4;if(!vo&&votesWas&&tab===4)tab=(S.round===2||S.stage===3)?2:1;votesWas=vo;
+  if(!tab)tab=1;setTab(tab);paintTimers();paintSrv(phoneSrv());signals('p',showMsg)};
+ decorate($('#phone'),false);paintSrv(phoneSrv());
+ startBeats('p',me.u,myName,typing);document.addEventListener('input',e=>{if(e.target.tagName==='TEXTAREA')beat()});
  setTab(1);start();
 }
 
@@ -3537,7 +3888,7 @@ function host(){
  $('#hOut').addEventListener('click',()=>{try{localStorage.removeItem('auth_'+TOPIC)}catch(e){}msg('Signed out. Opening the host link again signs back in.')});
  const J=linkFor('j',TOPIC,RAWKEY);
  const msg=t=>{$('#hMsg').textContent=t;clearTimeout(msg.t);msg.t=setTimeout(()=>$('#hMsg').textContent='',4000)};
- onLive=v=>pill($('#hLive'),v);
+ onLive=v=>{pill($('#hLive'),v);srvCheck()};
  onOut=r=>{if(r)msg('Relay busy, retrying...')};
  const draw=()=>{
   $('#hSes').textContent=[S.title,S.sub].filter(Boolean).join(' // ');
@@ -3546,7 +3897,7 @@ function host(){
   $('#hCount').textContent=posted();
   $('#clrN').textContent=`${posted()} ideas · ${lineCount()} lines · ${peopleCount()} people`;
   $('#hCols').innerHTML=colsHTML('host',showHidden);
-  drawSm();
+  drawSm();drawPg();
   $('#mBan').hidden=!mergeFrom;
   if(mergeFrom)document.querySelectorAll('#hCols .card').forEach(c=>{if(c.dataset.id!==mergeFrom)c.classList.add('pickme')});
  };
@@ -3566,8 +3917,10 @@ function host(){
   $('#smT3').innerHTML=S.stage===2&&v?'<div class="smt3">'+HK.map(k=>{const l=v[k]||[];return `<label style="--c:${HZ[k].c}"><span class="lt" style="color:var(--c)">${HZ[k].n} going forward</span><select data-fh="${k}"${l.length?'':' disabled'}>${l.map((it,i)=>`<option value="${i}"${it.f?' selected':''}>${i+1}. ${esc(oneLine(it.x,60))}${it.sp?' (Smithers pick)':''}${wordings(it).length?' +'+wordings(it).length+' grouped':''}</option>`).join('')||'<option>No ideas</option>'}</select>${l.length>1?`<div class="smg">${l.slice(1).map((it,r)=>`<button type="button" data-gh="${k}" data-gi="${r+1}">Group ${r+2} with ${r+1}</button>`).join('')}</div>`:''}</label>`}).join('')+'</div>':'';
  }
  const hev=e=>{send(e);apply(e);draw()};
+ let tab=S.closed?4:(S.welcome||(posted()===0&&S.stage===1&&!S.top3))?0:Math.max(1,Math.min(3,S.stage)),autoDone=false,sentSrv='',dh=null,dState='off',dAt=0,pfRes=null,hmsg='';
+ const TABS=[['Pre-launch','Set up and test','#7FD4E8'],['Agitate','Post ideas','#F39325'],['Innovate','Pick the top 3','#22D3EE'],['Excite','Clear for take-off','#FF2E88'],['Next steps','Save and close','#86EFAC']];
  async function goSt(n){
-  if(n===1){hev({t:'stage',s:1});if(S.round!==1)hev({t:'round',r:1});return}
+  tab=n;if(n===1){hev({t:'stage',s:1});if(S.round!==1)hev({t:'round',r:1});return}
   if(n===2){if(!S.top3)return run('top3');hev({t:'stage',s:2});return}
   if(n===3){if(!S.top3){const e=await smithersTop3();send(e);apply(e);ls.set('t3o_'+TOPIC,e)}if(S.sorted)hev({t:'sorted',v:false});hev({t:'stage',s:3});if(S.round!==2)hev({t:'round',r:2})}
  }
@@ -3636,6 +3989,98 @@ function host(){
   if(!confirm((full?'Full reset':'Clear ideas')+': remove '+n+' idea'+(n===1?'':'s')+(full?' and reset every phone':'')+'?\n\nA backup downloads first. The QR code stays the same.'))return;
   download(`${stamp()} ${slug()} live board backup.json`,'application/json',backupJSON());await sleep(600);
   const ev={t:'clear',full};send(ev);apply(ev);send({t:'stage',s:1});send({t:'round',r:1});draw();msg(full?'Backup saved. Full reset done.':'Backup saved. Ideas cleared.')});
+
+ /* ---------- host pages by stage ---------- */
+ const timerCtl=()=>{const T=S.timer,left=T?timerLeft():0;return `<div class="panel"><span class="lab">Round timer</span><div class="tools" style="margin-top:8px">${[3,5,10].map(m=>`<button type="button" data-tm="${m}">${m} min</button>`).join('')}${T?`<button type="button" data-tm="${T.s==='pause'?'resume':'pause'}">${T.s==='pause'?'Resume':'Pause'}</button><button type="button" data-tm="plus">+1 minute</button><button type="button" data-tm="end">End timer</button><span class="note js-timer-host">${fmt(left)}${T.s==='pause'?' (paused)':''}</span>`:''}</div></div>`};
+ const hcount=()=>HK.map(k=>`${HZ[k].n} ${roots(k,false).length}`).join(' · ');
+ const newIdeas=()=>S.top3?Math.max(0,posted()-(S.top3.n||0)):0;
+ function drawPg(){
+  const cur=S.closed?4:S.welcome?0:Math.max(1,Math.min(3,S.stage));
+  $('#hTabs').innerHTML=TABS.map((x,i)=>`<button type="button" data-tb="${i}" class="${tab===i?'on':''}${cur===i?' cur':''}" style="--sc:${x[2]}">${x[0]}<span>${x[1]}${cur===i?' · now':''}</span></button>`).join('');
+  document.querySelectorAll('[data-pg]').forEach(e=>e.hidden=!e.dataset.pg.includes(tab));
+  const B=(a,l,c='')=>`<button type="button" class="${c}" data-hp="${a}"${busy?' disabled':''}>${l}</button>`;
+  const ph=phonesNow().length,nI=newIdeas();let h='';
+  const ban=(tab===2||tab===3)&&S.top3&&nI>0?`<div class="panel nb"><span>${nI} new idea${nI===1?'':'s'} since Smithers ran</span>${B('refresh3','Refresh top 3')}</div>`:'';
+  if(tab===0){
+   const bad=!pfRes?'':pfRes.filter(x=>!x[1]).length;
+   h=`<div class="panel needs">${ph} phone${ph===1?'':'s'} joined. ${pfRes?(bad?bad+' check'+(bad===1?'':'s')+' need a look.':'All checks passed.'):'Run the room test before you start.'}</div>`+
+   `<div class="two">${B('welcome',S.welcome?'Hide welcome on big screen':'Show welcome on big screen','alt')}${B('preflight','Test the room')}</div>`+
+   (pfRes?`<div class="panel"><ul class="pf">${pfRes.map(x=>`<li>${x[1]?'✅':'⚠️'} ${esc(x[0])}</li>`).join('')}</ul></div>`:'')+
+   B('start','Start Agitate: open the board','bign');
+  }
+  if(tab===1){h=`<div class="panel needs">${posted()} ideas · ${hcount()} · ${ph} phone${ph===1?'':'s'}</div>`+timerCtl()+B('toInnov','Next: Innovate','bign')}
+  if(tab===2){
+   const v=S.vote;
+   if(!S.top3&&!(v.o&&S.cand)){h=`<div class="panel needs">How do you want to pick the top 3?</div><div class="two">${B('votes','Room votes, then Smithers','bign')}${B('skip','Skip votes, Smithers now','bign alt')}</div>`}
+   else if(v.o&&S.cand){const left=Math.max(0,ph-S.votes.size);h=`<div class="panel needs">Room votes open: ${voteTotal()} vote${voteTotal()===1?'':'s'} cast${ph?`, ${left} still to vote`:''}</div>`+timerCtl()+B('closevotes','Close votes, run Smithers','bign')}
+   else h=`<div class="panel needs">${busy?'Smithers is working...':'Top 3 ready. Check the big screen, then lock it in.'}</div>`+B('toExcite','Lock in and start Excite','bign')+`<div class="two">${B('refresh3','Run Smithers again','alt')}${B('votesagain','Open room votes again','alt')}</div>`;
+   h+=ban}
+  if(tab===3){h=`<div class="panel needs">${lineCount()} lines from ${peopleCount()} people</div>`+timerCtl()+B('toNext','Next steps','bign')+ban}
+  if(tab===4){h=`<div class="panel needs">${S.closed?'Board closed. Phones can\'t post.':'Ready to wrap up.'}</div>`+B('closeb',S.closed?'Reopen board':'Close board','bign')+`<div class="two">${B('resend','Send closed screen again','alt')}${B('drivebtn',dState==='on'?'Change Drive backup file':'Set up Drive backup','alt')}</div>`}
+  /* backup + server + people + message + refresh live on every page */
+  const pp=[...new Map([...phonesNow().map(p=>[p.u,{n:p.n||'Joined',st:p.st,q:p.q,v:p.v}])]).values()];
+  const dtxt=dState==='on'&&dAt?'Saved to Drive '+new Date(dAt).toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'}):dState==='ask'?'Drive backup paused: tap Set up':dState==='fail'?'Drive save failed':'Drive backup is off';
+  h+=`<div class="panel"><div style="display:flex;gap:10px;flex-wrap:wrap;align-items:baseline"><span class="lab">People</span><span class="note">${pp.length} on phones · ${dtxt} · ${VER}</span></div><div class="ppl">${pp.map(p=>`<span class="${p.st==='away'?'away':''}${p.q?' q':''}" title="${esc(p.v||'')}">${esc(p.n)}${p.st==='typing'?' ...':''}${p.q?' · '+p.q+' queued':''}</span>`).join('')||'<span class="away">Nobody yet</span>'}</div>
+  <div class="tools" style="margin-top:10px"><input class="mi" id="hMi" maxlength="140" placeholder="Message the room (shows on every phone)" style="flex:1;min-width:200px"><button type="button" data-hp="msg">Message the room</button></div>
+  <div class="tools" style="margin-top:8px"><button type="button" data-hp="rfrS">Refresh big screen</button><button type="button" data-hp="rfrP">Refresh all phones</button>${S.stage>=1&&tab>0&&tab<4?B('spot','Spotlight','alt'):''}<span class="note">${esc(hmsg)}</span></div></div>`;
+  const keep=document.activeElement&&document.activeElement.id==='hMi'?$('#hMi').value:null;
+  const pg=$('#hPg');if(pg.dataset.k===h)return;pg.dataset.k=h;pg.innerHTML=h;
+  if(keep!==null){const m=$('#hMi');m.value=keep;m.focus()}
+ }
+ const hm=t=>{hmsg=t;drawPg();setTimeout(()=>{if(hmsg===t){hmsg='';drawPg()}},4000)};
+ async function hp(a){
+  if(a==='welcome'){hev({t:'welcome',v:!S.welcome});return}
+  if(a==='start'){if(S.welcome)hev({t:'welcome',v:false});tab=1;hev({t:'stage',s:1});if(S.round!==1)hev({t:'round',r:1});return}
+  if(a==='toInnov'){tab=2;hev({t:'timer',s:'off'});hev({t:'stage',s:2});return}
+  if(a==='votes'||a==='votesagain'){const e=await top3Event(rulesTop3(5),'rules','','cand',5);e.n=posted();send(e);apply(e);autoDone=false;hev({t:'vote',m:'votes',o:true});hev({t:'stage',s:2});return}
+  if(a==='skip'){hev({t:'vote',m:'skip',o:false});run('top3');return}
+  if(a==='closevotes'){autoDone=true;hev({t:'timer',s:'off'});hev({t:'vote',m:'votes',o:false});await run('top3');return}
+  if(a==='refresh3'){await run('top3');return}
+  if(a==='toExcite'){tab=3;hev({t:'timer',s:'off'});await goSt(3);return}
+  if(a==='toNext'){tab=4;hev({t:'timer',s:'off'});return}
+  if(a==='closeb'){$('#hClose').click();return}
+  if(a==='resend'){const ev={t:'closed',v:true};send(ev);apply(ev);hm('Closed screen sent again');return}
+  if(a==='msg'){const v=clip(($('#hMi')||{}).value,140);if(!v)return;const e={t:'msg',id:rand(6),text:v};send(e);apply(e);$('#hMi').value='';hm('Sent to every phone');return}
+  if(a==='rfrS'||a==='rfrP'){const e={t:'rfr',id:rand(6),w:a==='rfrS'?'screen':'phones'};send(e);apply(e);hm(a==='rfrS'?'Big screen refreshing':'Phones refreshing');return}
+  if(a==='spot'){hm('Use Spotlight from the big screen');return}
+  if(a==='drivebtn'){await driveChoose();return}
+  if(a==='preflight'){await preflight();return}
+ }
+ async function preflight(){
+  hm('Testing...');const r=[];
+  const rl=relayOk();r.push(['Message relay is reachable',rl]);
+  let up=false;const srv=smithersServer();if(srv){try{up=(await fetch(srv+'/live-board/status',{signal:tmo(4000),cache:'no-store'})).ok}catch(_){}}
+  r.push([srv?(up?'Smithers server is online':'Smithers server not answering: rules backup will be used'):'No Smithers server set: rules backup will be used',up||!srv&&true]);
+  const sc=[...PEOPLE.values()].some(p=>p.r==='s'&&ageOf(p)<4*60000);r.push([sc?'Big screen is connected':'Big screen not seen yet: open the big screen link',sc]);
+  const ph=phonesNow().length;r.push([ph?ph+' phone'+(ph===1?'':'s')+' joined':'No phones joined yet: scan the QR code with yours',ph>0]);
+  r.push([dState==='on'?'Drive backup is on':'Drive backup is off (optional): tap Set up Drive backup',dState==='on']);
+  r.push(['Board version '+VER,true]);
+  try{const id=rand(6);const e={t:'rfr',id,w:'none'};r.push(['Test message sent and read back',await fits(e)])}catch(_){r.push(['Test message failed',false])}
+  pfRes=r;hm('');drawPg();
+ }
+ $('#hPg').addEventListener('click',e=>{const b=e.target.closest('[data-hp]');if(b&&!b.disabled){hp(b.dataset.hp);return}
+  const m=e.target.closest('[data-tm]');if(!m)return;const k=m.dataset.tm,T=S.timer;
+  if(+k>0){hev({t:'timer',s:'run',d:k*60000,l:k*60000,lb:'left'});return}
+  if(!T)return;const left=timerLeft();
+  if(k==='pause')hev({t:'timer',s:'pause',d:T.d,l:left,lb:T.lb});
+  if(k==='resume')hev({t:'timer',s:'run',d:T.d,l:left,lb:T.lb});
+  if(k==='plus')hev({t:'timer',s:T.s,d:T.d+60000,l:left+60000,lb:T.lb});
+  if(k==='end')hev({t:'timer',s:'off'})});
+ $('#hTabs').addEventListener('click',e=>{const b=e.target.closest('[data-tb]');if(b){tab=+b.dataset.tb;pfRes=tab===0?pfRes:pfRes;drawPg()}});
+ $('#hPg').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='hMi')hp('msg')});
+ /* Drive auto backup every 3 minutes */
+ const IDB=(m,k,v)=>new Promise(res=>{try{const r=indexedDB.open('ffldn-board',1);r.onupgradeneeded=()=>r.result.createObjectStore('h');r.onsuccess=()=>{const st=r.result.transaction('h',m==='get'?'readonly':'readwrite').objectStore('h'),q=m==='get'?st.get(k):st.put(v,k);q.onsuccess=()=>res(q.result);q.onerror=()=>res(null)};r.onerror=()=>res(null)}catch(e){res(null)}});
+ async function driveChoose(){if(!window.showSaveFilePicker){hm('Drive backup needs Chrome or Edge on a laptop');return}try{dh=await showSaveFilePicker({suggestedName:`${stamp()} ${slug()} live board autosave.json`,types:[{description:'JSON',accept:{'application/json':['.json']}}]});await IDB('put','dh_'+TOPIC,dh);dState='on';await driveSave()}catch(e){}}
+ async function driveSave(){if(!dh)return;try{if((await dh.queryPermission({mode:'readwrite'}))!=='granted'){dState='ask';drawPg();return}const w=await dh.createWritable();await w.write(backupJSON());await w.close();dAt=Date.now();dState='on'}catch(e){dState='fail'}drawPg()}
+ IDB('get','dh_'+TOPIC).then(async v=>{if(!v)return;dh=v;try{dState=(await dh.queryPermission({mode:'readwrite'}))==='granted'?'on':'ask'}catch(e){dh=null}drawPg()});
+ setInterval(()=>{if(dh&&dState==='on')driveSave()},180000);
+ /* server light: tell every screen, and auto-run Smithers when the vote timer ends */
+ setInterval(async()=>{const s=await srvCheck();if(s!==sentSrv&&s){sentSrv=s;const e={t:'srv',s:s==='off'?'off':s};send(e);apply(e)}
+  if(S.vote.o&&S.cand&&S.timer&&S.timer.s==='run'&&timerLeft()<=0&&!busy&&!autoDone){autoDone=true;hp('closevotes')}
+  const th=document.querySelector('.js-timer-host');if(th&&S.timer)th.textContent=fmt(timerLeft())+(S.timer.s==='pause'?' (paused)':'')},1000);
+ decorate($('#host'),false);paintSrv();
+ startBeats('h',ls.get('uh_'+TOPIC)||(()=>{const u=rand(10);ls.set('uh_'+TOPIC,u);return u})(),()=>'',()=>false);
+ watchPresence();onPeople=()=>drawPg();
  draw();start().then(()=>setTimeout(()=>booted=true,800));
 }
 
