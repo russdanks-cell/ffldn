@@ -25,7 +25,7 @@ window.__log=[];
 const _p=HTMLMediaElement.prototype.play;HTMLMediaElement.prototype.play=function(){window.__log.push('audio.play:'+(this.currentSrc||this.src));return Promise.resolve()};
 const _pa=HTMLMediaElement.prototype.pause;HTMLMediaElement.prototype.pause=function(){window.__log.push('audio.pause');};
 try{const sp=window.speechSynthesis;sp.speak=u=>window.__log.push('say:'+u.text);}catch(e){}
-(function(){const A=window.AudioBufferSourceNode;if(A){const s=A.prototype.start;A.prototype.start=function(){window.__log.push('buf');return s.apply(this,arguments)}}})();
+(function(){const O=window.OscillatorNode;if(O){const s=O.prototype.start;O.prototype.start=function(){window.__log.push('buf');return s.apply(this,arguments)}}const A=window.AudioBufferSourceNode;if(A){const s=A.prototype.start;A.prototype.start=function(){window.__log.push('buf');return s.apply(this,arguments)}}})();
 """
 
 def wait(page, js, timeout=20000):
@@ -135,11 +135,20 @@ with sync_playwright() as p:
     for sid in ['attention', 'naughty', 'concentrate', 'looser', 'drumroll', 'applause']:
         host.click(f'[data-snd="{sid}"]'); time.sleep(0.6)
         lg = scr.evaluate("window.__log.slice()")
-        if sid in ('attention', 'naughty', 'concentrate', 'looser'):
+        if sid == 'looser':
+            ok('T6 looser plays on big screen (trombone, then voice)', 'buf' in lg, len(lg))
+            time.sleep(3.0); lg2 = scr.evaluate("window.__log.slice()")
+            ok('T6 looser voice follows the trombone', any(x.startswith('say:') for x in lg2), lg2[-1:])
+        elif sid in ('attention', 'naughty', 'concentrate'):
             ok(f'T6 {sid} plays on big screen', any(x.startswith('say:') for x in lg), lg[-1:] )
         else:
             ok(f'T6 {sid} plays on big screen', 'buf' in lg, len(lg))
         scr.evaluate("window.__log.length=0")
+    for sid in ['whoopee', 'airhorn', 'boing', 'cheeky']:
+        host.click(f'[data-snd="{sid}"]'); time.sleep(0.6)
+        lg = scr.evaluate("window.__log.slice()")
+        ok(f'T6 {sid} plays on big screen', 'buf' in lg or any(x.startswith('say:') for x in lg), len(lg))
+        scr.evaluate("window.__log.length=0"); time.sleep(0.4)
     time.sleep(3.2)
     host.click('[data-snd="attention"]'); time.sleep(0.5); wait(scr, "document.querySelector('.flash')", 4000)
     ok('T6 words flash on the big screen', 'ATTENTION' in scr.inner_text('.flash').upper())

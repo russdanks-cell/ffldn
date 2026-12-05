@@ -2575,19 +2575,44 @@ function awards(){
  return {fin,fast,come,hum}}
 /* ---------------- audio (big screen) ---------------- */
 let AC=null,SOUND_ON=false,HAVE={},MUS=null,lastSndN=0,lastMusN=0;
-const SND={attention:{say:'Attention please!',words:'Attention please!'},naughty:{say:'Stop being naughty children!',words:'Stop being naughty children!'},concentrate:{say:'Concentrate now!',words:'Concentrate now!'},looser:{say:'Looooser!',words:'Looooser!',pitch:.5,rate:.6},drumroll:{words:'Drumroll...'},applause:{words:'Applause!'}};
+const SND={
+ attention:{say:'Oi! Attention please! Put your sprouts down!',words:'Oi! Attention please!',pitch:1.5,rate:1.1,fx:'airhorn'},
+ naughty:{say:"Stop being naughty children! Santa is watching, and he has a list!",words:'Stop being naughty children!',pitch:.55,rate:.85,fx:'ooh'},
+ concentrate:{say:'Concentrate! This is not a drill. It is a quiz, which is much worse!',words:'Concentrate now!',pitch:1.25,rate:1.15,fx:'boing'},
+ looser:{say:'Looooser! Wah wah wahhh!',words:'Looooser!',pitch:1.9,rate:.7,fx:'trombone',after:true},
+ drumroll:{words:'Drumroll...',fx:'drumroll'},
+ applause:{say:'Yaaay! Whoop whoop!',words:'Applause!',pitch:1.6,rate:1.1,fx:'applause'},
+ whoopee:{say:'Who did that?',words:'Who did THAT?',pitch:.7,rate:.9,fx:'whoopee',after:true},
+ airhorn:{words:'PARP PARP PARP!',fx:'airhorn'},
+ boing:{words:'Boing!',fx:'boing'},
+ cheeky:{say:'Ooh, you cheeky monkeys!',words:'Ooh, you cheeky monkeys!',pitch:1.7,rate:1,fx:'slide'}
+};
 function noiseBurst(t,dur,gain,freq){const len=Math.max(1,Math.floor(AC.sampleRate*dur)),buf=AC.createBuffer(1,len,AC.sampleRate),d=buf.getChannelData(0);for(let i=0;i<len;i++)d[i]=(Math.random()*2-1)*(1-i/len);
  const s=AC.createBufferSource();s.buffer=buf;const f=AC.createBiquadFilter();f.type='bandpass';f.frequency.value=freq;f.Q.value=.7;const g=AC.createGain();g.gain.value=gain;s.connect(f);f.connect(g);g.connect(AC.destination);s.start(t)}
+function tone(t,f0,f1,dur,type,gain,vib,lp){const o=AC.createOscillator(),g=AC.createGain();o.type=type||'sine';o.frequency.setValueAtTime(f0,t);o.frequency.exponentialRampToValueAtTime(Math.max(20,f1),t+dur);
+ let n=o;if(lp){const f=AC.createBiquadFilter();f.type='lowpass';f.frequency.value=lp;o.connect(f);n=f}
+ if(vib){const l=AC.createOscillator(),lg=AC.createGain();l.frequency.value=vib;lg.gain.value=f0*.08;l.connect(lg);lg.connect(o.frequency);l.start(t);l.stop(t+dur+.05)}
+ g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(gain,t+.02);g.gain.setValueAtTime(gain,t+dur*.8);g.gain.linearRampToValueAtTime(0,t+dur);n.connect(g);g.connect(AC.destination);o.start(t);o.stop(t+dur+.05)}
 function synth(id){
  if(!AC)return;const t=AC.currentTime;
- if(id==='drumroll'){for(let i=0;i<60;i++){noiseBurst(t+i*(0.07-i*0.0004),.06,.25+i*.008,220)}noiseBurst(t+3.2,.5,.9,120)}
- else if(id==='applause'){for(let i=0;i<150;i++)noiseBurst(t+Math.random()*4,.05+Math.random()*.05,.25*(1-i/260),1800+Math.random()*2500)}
+ if(id==='drumroll'){for(let i=0;i<60;i++){noiseBurst(t+i*(0.07-i*0.0004),.06,.25+i*.008,220)}noiseBurst(t+3.2,.5,.9,120);noiseBurst(t+3.2,1.2,.5,5000);
+  /* ba dum tss */noiseBurst(t+3.9,.12,.6,300);noiseBurst(t+4.1,.12,.6,300);noiseBurst(t+4.3,.9,.5,7000)}
+ else if(id==='applause'){for(let i=0;i<150;i++)noiseBurst(t+Math.random()*4,.05+Math.random()*.05,.25*(1-i/260),1800+Math.random()*2500);
+  for(let k=0;k<5;k++)tone(t+.3+k*.55,500+k*60,900+k*120,.35,'triangle',.07,9)}
+ else if(id==='whoopee'){tone(t,170,55,.55,'sawtooth',.35,32,420);tone(t+.62,130,50,.35,'sawtooth',.3,38,380);tone(t+1.0,110,40,.25,'sawtooth',.25,45,350)}
+ else if(id==='airhorn'){for(let k=0;k<3;k++){const s0=t+k*.55;tone(s0,440,430,.42,'sawtooth',.25,0,2600);tone(s0,554,545,.42,'sawtooth',.2,0,2600);tone(s0,659,650,.42,'sawtooth',.18,0,2600)}}
+ else if(id==='boing'){tone(t,180,700,.14,'sine',.4,0);tone(t+.14,700,120,.7,'sine',.4,16)}
+ else if(id==='trombone'){[[311,.5],[294,.5],[277,.5]].forEach(([f,d],i)=>tone(t+i*.55,f,f*.97,d,'sawtooth',.28,6,900));tone(t+1.65,262,150,1.3,'sawtooth',.28,9,800)}
+ else if(id==='ooh'){tone(t,300,520,.5,'triangle',.25,5);tone(t+.5,520,300,.5,'triangle',.25,5)}
+ else if(id==='slide'){tone(t,300,1900,.7,'sine',.28,0);tone(t+.8,1500,500,.4,'sine',.22,0)}
 }
 function say(txt,pitch,rate){try{const u=new SpeechSynthesisUtterance(txt);u.lang='en-GB';u.pitch=pitch||1;u.rate=rate||1;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}}
 function playSound(id){
  if(!SOUND_ON)return;const d=SND[id];if(!d)return;
  if(HAVE[id]){try{const a=new Audio('sounds/'+id+'.mp3');a.play().catch(()=>{});return}catch(e){}}
- if(d.say)say(d.say,d.pitch,d.rate);else synth(id)}
+ const fxLen={trombone:3000,whoopee:1300,airhorn:0,applause:0,drumroll:0}[d.fx]||0;
+ if(d.fx)synth(d.fx);
+ if(d.say){const go=()=>say(d.say,d.pitch,d.rate);if(d.after&&fxLen)setTimeout(go,fxLen);else go()}}
 async function unlockSound(){
  try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();await AC.resume()}catch(e){}
  SOUND_ON=true;ls.set('fq_sound',1);
@@ -2757,7 +2782,7 @@ function hostRender(){
   <div class="row"><label style="font-size:13px">Seconds per question <select class="sel" id="dur">${[10,15,20,30,45].map(d=>`<option ${d===S.dur?'selected':''}>${d}</option>`).join('')}</select></label><label style="font-size:13px"><input type="checkbox" id="autoRev" ${AUTOREV?'checked':''}> Reveal when time is up</label></div>
   <div class="status" style="text-align:left">${S.phase==='q'?`${locked} of ${S.pairs.size} pairs locked in. <span class="sec">--</span>`:''}</div>
   <div class="row"><label style="font-size:13px">Jump to <select class="sel" id="jump"><option value="">question...</option>${Q.map((x,i)=>`<option value="${i}">R${x.r+1} Q${i%6+1}</option>`).join('')}</select></label><button class="btn ghost sm" id="goaw">Awards</button><button class="btn ghost sm" id="golb">Leaderboard</button><button class="btn ghost sm" id="golobby">Lobby</button></div></div>
- <div class="hcard"><h2>Soundboard (plays on the big screen)</h2><div class="sb">${[['attention','Attention please'],['naughty','Stop being naughty children'],['concentrate','Concentrate now'],['looser','Looooser!'],['drumroll','Drumroll'],['applause','Applause']].map(([id,l])=>`<button class="btn ghost" data-snd="${id}">${l}</button>`).join('')}</div>
+ <div class="hcard"><h2>Soundboard (plays on the big screen)</h2><div class="sb">${[['attention','Oi! Attention please'],['naughty','Stop being naughty children'],['concentrate','Concentrate now'],['looser','Looooser!'],['drumroll','Drumroll + rimshot'],['applause','Applause + whoops'],['whoopee','Whoopee cushion'],['airhorn','Air horn'],['boing','Boing'],['cheeky','Cheeky monkeys']].map(([id,l])=>`<button class="btn ghost" data-snd="${id}">${l}</button>`).join('')}</div>
   <label style="font-size:13px"><input type="checkbox" id="flash" ${ls.get('fq_flash',true)?'checked':''}> Flash the words on the big screen</label>
   <div class="row"><button class="btn" id="musOn">Countdown tune: play</button><button class="btn ghost" id="musOff">Stop</button></div>
   <div class="status" style="text-align:left">The big screen needs one tap on "Tap to turn sound on". Countdown tune: countdown-theme.mp3 beside this page, or load it on the big screen.</div></div>
