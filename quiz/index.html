@@ -2832,8 +2832,8 @@ addEventListener('resize',fitStage);
  if(ROLE==='h'&&!CFGSEEN){const t=S.title||'Festive Edition',u=S.sub||'Festive Family Quiz';send({t:'cfg',title:t,sub:u})}
  render()})();
 addEventListener('hashchange',()=>location.reload());
-}
 setInterval(()=>{const e=document.getElementById('lu');if(!e)return;e.textContent=lastMsgAt?'Last update from the quiz '+Math.max(0,Math.round((Date.now()-lastMsgAt)/1000))+'s ago':'No update from the quiz yet'},1000);
+}
 </script>
 </body>
 </html>
