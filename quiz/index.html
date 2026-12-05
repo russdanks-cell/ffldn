@@ -2499,7 +2499,7 @@ function connect(){
 function setLive(v){live=v;sched()}
 function relayChanged(){const was=OWN_UP?RELAY_PUB:(smithersServer()?smithersServer()+'/relay/':'');lastId=null;lastPollOk=0;try{es&&es.close()}catch(e){}if(TOPIC){connect();poll();if(was)poll(was)}}
 const relayOk=()=>live||Date.now()-lastPollOk<40000;
-function send(e){e.at=e.at||nowS();e.i=e.i||rand(8);outbox.push(e);ls.set('fqo_'+TOPIC,outbox);kick();return e}
+function send(e){e.at=e.at||nowS();e.i=e.i||rand(8);if(e.t==='join'||e.t==='ans'||e.t==='jok')e.ep=S.ep;outbox.push(e);ls.set('fqo_'+TOPIC,outbox);kick();return e}
 const kick=()=>{if(flushing){wakeFlush&&wakeFlush()}else flush()};
 async function flush(){
  if(flushing)return;flushing=true;let wait=1500;
@@ -2526,14 +2526,15 @@ async function start(){
    loop()},pollGap)})();
 }
 /* ---------------- state: every screen replays the same events ---------------- */
-const fresh=()=>({title:'',sub:'',phase:'lobby',q:-1,r:0,pairs:new Map(),qs:{},paused:false,pauseAt:0,snd:null,mus:{on:false,at:0,n:0},dur:20,kicked:new Set(),sndN:0,lbShow:false});
+const fresh=()=>({title:'',sub:'',phase:'lobby',q:-1,r:0,pairs:new Map(),qs:{},paused:false,pauseAt:0,snd:null,mus:{on:false,at:0,n:0},dur:20,kicked:new Set(),sndN:0,lbShow:false,ep:0});
 let S=fresh();
 const DONE=new Set();
 function apply(e){
+ if((e.t==='join'||e.t==='ans'||e.t==='jok')&&e.ep!==undefined&&e.ep!==S.ep)return;/* sent before the latest reset: ignore */
  if(e.i){if(DONE.has(e.i))return;DONE.add(e.i)}
  switch(e.t){
  case 'cfg':S.title=clip(e.title,60)||S.title;S.sub=clip(e.sub,60)||S.sub;break;
- case 'reset':{const t=S.title,s=S.sub;S=fresh();S.title=t;S.sub=s;break}
+ case 'reset':{const t=S.title,s=S.sub;S=fresh();S.title=t;S.sub=s;S.ep=e.at||1;break}
  case 'join':{if(typeof e.u!=='string'||S.kicked.has(e.u))break;const u=e.u.slice(0,24);let p=S.pairs.get(u);
    if(!p){if(S.pairs.size>=MAXP)break;p={u,n:'',p:['',''],joker:null,ans:{},at:e.at||0};S.pairs.set(u,p)}
    p.n=clip(e.n,24)||p.n;if(Array.isArray(e.p))p.p=[clip(e.p[0],16),clip(e.p[1],16)];break}
