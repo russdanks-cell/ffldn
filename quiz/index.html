@@ -2419,7 +2419,6 @@ var qrcode = function() {
 }(function () {
     return qrcode;
 }));
-setInterval(()=>{const e=document.getElementById('lu');if(!e)return;e.textContent=lastMsgAt?'Last update from the quiz '+Math.max(0,Math.round((Date.now()-lastMsgAt)/1000))+'s ago':'No update from the quiz yet'},1000);
 </script>
 <script>
 {
@@ -2834,6 +2833,7 @@ addEventListener('resize',fitStage);
  render()})();
 addEventListener('hashchange',()=>location.reload());
 }
+setInterval(()=>{const e=document.getElementById('lu');if(!e)return;e.textContent=lastMsgAt?'Last update from the quiz '+Math.max(0,Math.round((Date.now()-lastMsgAt)/1000))+'s ago':'No update from the quiz yet'},1000);
 </script>
 </body>
 </html>
