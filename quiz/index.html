@@ -2419,6 +2419,7 @@ var qrcode = function() {
 }(function () {
     return qrcode;
 }));
+setInterval(()=>{const e=document.getElementById('lu');if(!e)return;e.textContent=lastMsgAt?'Last update from the quiz '+Math.max(0,Math.round((Date.now()-lastMsgAt)/1000))+'s ago':'No update from the quiz yet'},1000);
 </script>
 <script>
 {
@@ -2474,11 +2475,11 @@ const relayBase=()=>{const s=smithersServer();return s&&OWN_UP?s+'/relay/':RELAY
 async function ownCheck(){const srv=smithersServer();let up=false;if(srv){try{const r=await fetch(srv+'/live-board/status',{signal:tmo(4000),cache:'no-store'});up=r.ok&&!!(await r.json()).relay}catch(_){}/* only the v3 server has a relay; v2 answers status but has none */}ownSet(up);return up}
 function ownSet(up){if(up===OWN_UP)return;OWN_UP=up;if(TOPIC&&started)relayChanged()}
 let SKEW=0;const nowS=()=>Date.now()+SKEW;
-let es=null,lastId=null,live=false,lastStream=0,lastPollOk=0,pollGap=15000,retry=1500,outbox=[],flushing=false,wakeFlush=null,chain=Promise.resolve(),started=false;
+let lastMsgAt=0,es=null,lastId=null,live=false,lastStream=0,lastPollOk=0,pollGap=15000,retry=1500,outbox=[],flushing=false,wakeFlush=null,chain=Promise.resolve(),started=false;
 const seen=new Set(),seenM=new Set();let cache=[],CFGSEEN=false,READY=false;
 function ingest(m){
  if(!m||m.event!=='message'||!m.id||seen.has(m.id)||seenM.has(m.message))return;
- seen.add(m.id);seenM.add(m.message);lastId=m.id;
+ seen.add(m.id);seenM.add(m.message);lastId=m.id;lastMsgAt=Date.now();
  chain=chain.then(async()=>{const e=await unseal(m.message);if(e&&e.t){if(e.t==='cfg')CFGSEEN=true;apply(e);const rec={id:m.id,time:m.time,event:'message',message:m.message};if(e.t==='reset')cache=[];cache.push(rec);if(cache.length%8===0||e.t!=='ans')ls.set('fqc_'+TOPIC,cache.slice(-800));sched()}});
 }
 let raf=0;function sched(){if(!raf)raf=setTimeout(()=>{raf=0;render()},40)}
@@ -2745,9 +2746,9 @@ function phoneRender(){
   else if(S.phase==='lb')h+=`<div class="card"><div class="lbl">Leaderboard</div><div class="big arch" style="margin:10px 0">${row.rank}${ord(row.rank)}</div><div style="color:#c6cbde">of ${st.length} pairs, ${row.pts} points. See the big screen.</div></div>`;
   else if(S.phase==='awards'){const a=awards(),w=a.fin.find(r=>r.u===U)||{rank:0,pts:0};h+=`<div class="card"><div class="lbl">Final result</div><div class="big arch" style="margin:10px 0">${w.rank===1?'<span class="halo"></span> ':''}${w.rank}${ord(w.rank)} place</div><div style="color:#c6cbde">${w.pts} points. Thanks for playing.</div>${a.hum&&a.hum.n===me.n?'<p><span class="coal"></span> Bah Humbug award: lump of coal.</p>':''}${a.fast&&a.fast.n===me.n?'<p>Fastest Finger award.</p>':''}${a.come&&a.come.n===me.n?'<p>Biggest Comeback award.</p>':''}</div>`}
  }
- h+=`<div class="status"><span class="conn ${relayOk()?'ok':''}"></span>${relayOk()?'Connected':'Reconnecting...'}${outbox.length?' · sending '+outbox.length:''}</div>`;
+ h+=`<div class="status"><span class="conn ${relayOk()?'ok':''}"></span>${relayOk()?'Connected':'Reconnecting...'}${outbox.length?' · sending '+outbox.length:''}</div><div class="status" style="margin-top:4px"><span id="lu"></span> <a href="#" id="rfr" style="color:#7fd3ff">Refresh</a></div>`;
  app.innerHTML=h;
- const g=$('#jgo');if(g)g.onclick=doJoin;
+ const g=$('#jgo');if(g)g.onclick=doJoin;const rf=$('#rfr');if(rf)rf.onclick=ev=>{ev.preventDefault();location.reload()};
  app.querySelectorAll('.opt').forEach(b=>b.onclick=()=>answer(+b.dataset.o));
  const jb=$('#jkr');if(jb)jb.onclick=doJoker}
 function jokerBtn(q){const me=myPair();if(!me)return '';const used=me.joker!=null;const here=q!=null&&me.joker===q;
