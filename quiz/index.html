@@ -2471,7 +2471,7 @@ const SRV_KEY='ffldn_smithers_server';
 const smithersServer=()=>clip(ls.get(SRV_KEY,''),200).replace(/\/+$/,'');
 let OWN_UP=false;
 const relayBase=()=>{const s=smithersServer();return s&&OWN_UP?s+'/relay/':RELAY_PUB};
-async function ownCheck(){const srv=smithersServer();let up=false;if(srv){try{up=(await fetch(srv+'/live-board/status',{signal:tmo(4000),cache:'no-store'})).ok}catch(_){}}ownSet(up);return up}
+async function ownCheck(){const srv=smithersServer();let up=false;if(srv){try{const r=await fetch(srv+'/live-board/status',{signal:tmo(4000),cache:'no-store'});up=r.ok&&!!(await r.json()).relay}catch(_){}/* only the v3 server has a relay; v2 answers status but has none */}ownSet(up);return up}
 function ownSet(up){if(up===OWN_UP)return;OWN_UP=up;if(TOPIC&&started)relayChanged()}
 let SKEW=0;const nowS=()=>Date.now()+SKEW;
 let es=null,lastId=null,live=false,lastStream=0,lastPollOk=0,pollGap=15000,retry=1500,outbox=[],flushing=false,wakeFlush=null,chain=Promise.resolve(),started=false;
