@@ -2434,8 +2434,8 @@ const b64u={enc(u8){let s='';u8.forEach(b=>s+=String.fromCharCode(b));return bto
 const tmo=ms=>{const c=new AbortController();setTimeout(()=>c.abort(),ms);return c.signal};
 const base=location.href.split('#')[0].split('?')[0];
 const tag=(t,u,p,v)=>(t||u||p||v)?'.'+b64u.enc(new TextEncoder().encode(JSON.stringify(v?[t||'',u||'',p||'',v]:p?[t||'',u||'',p]:[t||'',u||'']))):'';
-const linkFor=(m,t,k,ti,su,srv)=>base+'#'+m+'.'+t+'.'+k+(m==='j'?'':tag(ti,su,'',m==='h'?srv:''));
-const VER='q1.0';
+const linkFor=(m,t,k,ti,su,srv)=>base+'#'+m+'.'+t+'.'+k+(m==='j'?tag('','','',srv):tag(ti,su,'',srv));
+const VER='q1.1';let SRVV='';
 const MAXP=8,LASTQ=5;
 /* ---------------- quiz content (answers checked 5 Dec; see brief) ---------------- */
 const ROUNDS=[{n:'Rugby Ravers',cls:'r1',sub:'A little rugby, mostly Rugby town and Warwickshire'},{n:'Festive Faves',cls:'r2',sub:'The picture round'},{n:'Festive Farts',cls:'r3',sub:'Sprouts, crackers and pudding'}];
@@ -2474,7 +2474,7 @@ const relayBase=()=>{const s=smithersServer();return s&&OWN_UP?s+'/relay/':RELAY
 async function ownCheck(){const srv=smithersServer();let up=false;if(srv){try{const r=await fetch(srv+'/live-board/status',{signal:tmo(4000),cache:'no-store'});up=r.ok&&!!(await r.json()).relay}catch(_){}/* only the v3 server has a relay; v2 answers status but has none */}ownSet(up);return up}
 function ownSet(up){if(up===OWN_UP)return;OWN_UP=up;if(TOPIC&&started)relayChanged()}
 let SKEW=0;const nowS=()=>Date.now()+SKEW;
-let lastMsgAt=0,es=null,lastId=null,live=false,lastStream=0,lastPollOk=0,pollGap=15000,retry=1500,outbox=[],flushing=false,wakeFlush=null,chain=Promise.resolve(),started=false;
+let lastOwnTry=0,lastMsgAt=0,es=null,lastId=null,live=false,lastStream=0,lastPollOk=0,pollGap=15000,retry=1500,outbox=[],flushing=false,wakeFlush=null,chain=Promise.resolve(),started=false;
 const seen=new Set(),seenM=new Set();let cache=[],CFGSEEN=false,READY=false;
 function ingest(m){
  if(!m||m.event!=='message'||!m.id||seen.has(m.id)||seenM.has(m.message))return;
@@ -2522,7 +2522,7 @@ async function start(){
  (function loop(){setTimeout(async()=>{
    if(document.visibilityState==='visible'){
     if(!es||es.readyState!==1||Date.now()-lastStream>75000){try{connect()}catch(e){}}
-    await poll();if(outbox.length)kick()}
+    await poll();if(outbox.length)kick();if(smithersServer()&&!OWN_UP&&Date.now()-lastOwnTry>30000){lastOwnTry=Date.now();ownCheck()}}
    loop()},pollGap)})();
 }
 /* ---------------- state: every screen replays the same events ---------------- */
@@ -2745,7 +2745,7 @@ function phoneRender(){
   else if(S.phase==='lb')h+=`<div class="card"><div class="lbl">Leaderboard</div><div class="big arch" style="margin:10px 0">${row.rank}${ord(row.rank)}</div><div style="color:#c6cbde">of ${st.length} pairs, ${row.pts} points. See the big screen.</div></div>`;
   else if(S.phase==='awards'){const a=awards(),w=a.fin.find(r=>r.u===U)||{rank:0,pts:0};h+=`<div class="card"><div class="lbl">Final result</div><div class="big arch" style="margin:10px 0">${w.rank===1?'<span class="halo"></span> ':''}${w.rank}${ord(w.rank)} place</div><div style="color:#c6cbde">${w.pts} points. Thanks for playing.</div>${a.hum&&a.hum.n===me.n?'<p><span class="coal"></span> Bah Humbug award: lump of coal.</p>':''}${a.fast&&a.fast.n===me.n?'<p>Fastest Finger award.</p>':''}${a.come&&a.come.n===me.n?'<p>Biggest Comeback award.</p>':''}</div>`}
  }
- h+=`<div class="status"><span class="conn ${relayOk()?'ok':''}"></span>${relayOk()?'Connected':'Reconnecting...'}${outbox.length?' · sending '+outbox.length:''}</div><div class="status" style="margin-top:4px"><span id="lu"></span> <a href="#" id="rfr" style="color:#7fd3ff">Refresh</a></div>`;
+ h+=`<div class="status"><span class="conn ${relayOk()?'ok':''}"></span>${relayOk()?'Connected':'Reconnecting...'}${smithersServer()?(OWN_UP?' · own server':' · backup relay'):''}${outbox.length?' · sending '+outbox.length:''}</div><div class="status" style="margin-top:4px"><span id="lu"></span> <a href="#" id="rfr" style="color:#7fd3ff">Refresh</a></div>`;
  app.innerHTML=h;
  const g=$('#jgo');if(g)g.onclick=doJoin;const rf=$('#rfr');if(rf)rf.onclick=ev=>{ev.preventDefault();location.reload()};
  app.querySelectorAll('.opt').forEach(b=>b.onclick=()=>answer(+b.dataset.o));
@@ -2808,13 +2808,13 @@ function setup(){
  $('#fv').value=smithersServer();
  $('#nf').onsubmit=async e=>{e.preventDefault();const t='ffldn-'+rand(14),k=b64u.enc(crypto.getRandomValues(new Uint8Array(16)));const title=clip($('#ft').value,60),sub=clip($('#fs').value,60),srv=clip($('#fv').value,200);
   if(srv&&/^https?:\/\//i.test(srv))ls.set(SRV_KEY,srv);
-  const L={S:linkFor('s',t,k,title,sub),H:linkFor('h',t,k,title,sub,srv),J:linkFor('j',t,k)};
+  const L={S:linkFor('s',t,k,title,sub,srv),H:linkFor('h',t,k,title,sub,srv),J:linkFor('j',t,k,'','',srv)};
   const m=$('#made');m.style.display='block';m.hidden=false;m.innerHTML=`<div class="lbl">Created</div><p>Big screen:<br><a href="${esc(L.S)}" target="_blank" class="link">${esc(L.S)}</a></p><p>Host:<br><a href="${esc(L.H)}" target="_blank" class="link">${esc(L.H)}</a></p><p>Phone join:<br><span class="link">${esc(L.J)}</span></p><div style="width:220px;background:#fff;padding:8px">${qrSvg(L.J)}</div>`}}
 /* ---------------- render dispatch ---------------- */
 function render(){
  handleSignals();
  if(ROLE==='s'){$('#stage').hidden=false;screenRender()}else if(ROLE==='j')phoneRender();else if(ROLE==='h')hostRender()}
-window.FQ={get S(){return S},apply,Q,standings,awards,qScore,eff,render,nowS,get ROLE(){return ROLE},get U(){return U},rollSkew:v=>{SKEW=v}};
+window.FQ={get S(){return S},apply,Q,standings,awards,qScore,eff,render,nowS,get ROLE(){return ROLE},get OWN(){return OWN_UP},get JOIN(){return joinURL},get U(){return U},rollSkew:v=>{SKEW=v}};
 addEventListener('resize',fitStage);
 /* ---------------- boot ---------------- */
 (async()=>{
@@ -2822,8 +2822,8 @@ addEventListener('resize',fitStage);
  if(!m){setup();return}
  ROLE=m[1];TOPIC=m[2];await useKey(m[3]);
  document.body.classList.add({j:'phone',s:'screen',h:'host'}[ROLE]);
- if(m[4])try{const [t,u,,v]=JSON.parse(new TextDecoder().decode(b64u.dec(m[4])));apply({t:'cfg',title:t,sub:u});if(m[1]==='h'&&typeof v==='string'&&/^https?:\/\//i.test(v))ls.set(SRV_KEY,clip(v,200).replace(/\/+$/,''))}catch(e){}
- const jl=base+'#j.'+TOPIC+'.'+m[3];joinURL=jl;
+ if(m[4])try{const [t,u,,v]=JSON.parse(new TextDecoder().decode(b64u.dec(m[4])));apply({t:'cfg',title:t,sub:u});if(typeof v==='string'&&/^(https:\/\/|http:\/\/(localhost|127\.0\.0\.1)(:\d+)?\/)/i.test(v)){ls.set(SRV_KEY,clip(v,200).replace(/\/+$/,''));SRVV=clip(v,200).replace(/\/+$/,'')}}catch(e){}
+ const jl=base+'#j.'+TOPIC+'.'+m[3]+tag('','','',SRVV);joinURL=jl;
  if(ROLE==='h')HOSTLINKS={S:base+'#s.'+TOPIC+'.'+m[3]+(m[4]?'.'+m[4]:''),J:jl};
  if(ROLE==='j'){U=ls.get('fqu_'+TOPIC,'')||('u'+rand(10));ls.set('fqu_'+TOPIC,U)}
  if(ROLE==='s'){fitStage();if(ls.get('fq_sound',0)){/* sound needs a tap after every page load */}}
