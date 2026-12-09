@@ -3015,9 +3015,12 @@ const cl=(v,n)=>String(v==null?'':v).replace(/[\u0000-\u001f]/g,' ').trim().slic
 function cleanL(L){if(!L||typeof L!=='object')return null;const o={hz:[],w:{},hd:cl(L.hd,60),sh:cl(L.sh,60)};
  for(let i=0;i<3;i++){const z=(L.hz||[])[i]||{};const c=/^#[0-9a-f]{6}$/i.test(z.c||'')?z.c:HZ[HK[i]].c;o.hz.push({n:cl(z.n,20),t:cl(z.t,30),c,q:cl(z.q,140),x:cl(z.x,80)})}
  ['st','sc','ty'].forEach(k=>{o.w[k]=cl((L.w||{})[k],140)});return o}
-function applyL(L){L=cleanL(L);if(!L)return;
+/* links carry a short form: {h:[[n,t,c,q],..],w:[st,sc,ty] (only if not default),d:hd,s:sh}; the starter placeholder is not sent */
+function compL(L){L=cleanL(L);if(!L)return null;const o={h:L.hz.map(z=>[z.n,z.t,z.c,z.q])};const w=[L.w.st,L.w.sc,L.w.ty];if(w.some(x=>x)&&!(w[0]===W0.st&&w[1]===W0.sc&&!w[2]))o.w=w;if(L.hd)o.d=L.hd;if(L.sh)o.s=L.sh;return o}
+function expL(a){if(!a||typeof a!=='object')return null;if(a.hz)return a;return {hz:(a.h||[]).map(z=>({n:z[0],t:z[1],c:z[2],q:z[3],x:''})),w:{st:(a.w||[])[0],sc:(a.w||[])[1],ty:(a.w||[])[2]},hd:a.d,sh:a.s}}
+function applyL(L){L=cleanL(expL(L));if(!L)return;
  HK.forEach((k,i)=>{const z=L.hz[i];if(!z.t&&!z.n)return;HZ[k].n=z.n;HZ[k].t=z.t;HZ[k].c=z.c});
- if(L.hz.some(z=>z.q)){HZPC={};HK.forEach((k,i)=>{const z=L.hz[i];HZPC[k]={t:z.t||z.n,p:z.q||('What belongs in '+(z.t||z.n)+'?'),x:z.x||'Your idea'}})}
+ if(L.hz.some(z=>z.q)){HZPC={};HK.forEach((k,i)=>{const z=L.hz[i];HZPC[k]={t:z.t||z.n,p:z.q||('What belongs in '+(z.t||z.n)+'?'),x:z.x||(HZP0[k]&&z.q===HZP0[k].p?HZP0[k].x:'Your idea')}})}
  W={st:L.w.st||W0.st,sc:L.w.sc||W0.sc,ty:L.w.ty||''};LCUR=L}
 let LCUR=null;
 const topicW=s=>String(s||'').replace(/\{topic\}/gi,(S&&(S.sub||S.title))||'this');
@@ -3037,7 +3040,7 @@ const ls={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}
 const b64u={enc(u8){let s='';u8.forEach(b=>s+=String.fromCharCode(b));return btoa(s).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')},
  dec(s){s=s.replace(/-/g,'+').replace(/_/g,'/');while(s.length%4)s+='=';return Uint8Array.from(atob(s),c=>c.charCodeAt(0))}};
 const base=location.href.split('#')[0];
-const tag=(t,u,p,L)=>(t||p||L)?'.'+b64u.enc(new TextEncoder().encode(JSON.stringify(L?[t||'',u||'',p||'','',L]:p?[t||'',u||'',p]:[t,u||'']))):'';
+const tag=(t,u,p,L0)=>{const L=L0&&compL(L0);return (t||p||L)?'.'+b64u.enc(new TextEncoder().encode(JSON.stringify(L?[t||'',u||'',p||'','',L]:p?[t||'',u||'',p]:[t,u||'']))):''};
 /* host link carries the passcode; screen link never does; phone link carries neither */
 const linkFor=(m,t,k,ti,su,pw,L)=>base+'#'+m+'.'+t+'.'+k+(m==='j'?'':tag(ti,su,m==='h'?pw:'',L));
 function toast(t){const st=$('#screen');if(st&&!st.hidden){stoast(t);return}const e=$('#toast');e.textContent=t;e.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(()=>e.hidden=true,2600)}
