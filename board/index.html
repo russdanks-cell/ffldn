@@ -548,7 +548,7 @@ label{display:block;margin:0 0 6px}
    <div class="panel link"><div><div class="lt" style="color:var(--or)">Host controls, signs this device in (keep private)</div><code id="lH"></code></div><a class="btn" id="oH" target="_blank" rel="noopener">Open</a></div>
    <div class="panel link"><div><div class="lt" style="color:var(--or)">Phone join link (in the QR)</div><code id="lJ"></code></div><a class="btn" id="oJ" target="_blank" rel="noopener">Open</a></div>
   </div>
-  <div class="panel" style="display:flex;gap:18px;align-items:center;margin-top:12px;flex-wrap:wrap"><div class="qrbig" id="qrS"></div><div><p style="margin:0 0 10px">Save all three links somewhere safe. The board lives in these links. Host passcode: <b id="mPass"></b></p><button type="button" id="cpAll">Copy all links</button> <button type="button" id="dlQ">Download QR (SVG)</button></div></div>
+  <div class="panel" style="display:flex;gap:18px;align-items:center;margin-top:12px;flex-wrap:wrap"><div class="qrbig" id="qrS"></div><div><p style="margin:0 0 10px">Save all three links somewhere safe. The board lives in these links. Host passcode: <b id="mPass"></b></p><button type="button" id="cpAll">Copy all links</button> <button type="button" id="cpHost" class="pri">Copy host link for Pulse Sessions</button> <button type="button" id="dlQ">Download QR (SVG)</button></div></div>
  </section>
  <section id="recent" hidden style="margin-top:28px"><div class="lt">Boards made on this device<span id="recentN"></span></div><div id="recentL" class="links"></div></section>
  <div class="beta pbeta"><i></i><span class="F bF"></span><span class="bw">LIVEBOARDS</span><span class="bp">BETA</span><i></i></div>
@@ -4178,6 +4178,7 @@ function setup(){
   $('#made').scrollIntoView({behavior:'smooth'});
  });
  $('#cpAll').addEventListener('click',async()=>{if(cur)toast(await copy(`${cur.title} live board\nBig screen: ${cur.S}\nHost (signs in): ${cur.H}\nHost passcode: ${cur.pw}\nPhone join: ${cur.J}`)?'Links copied':'Copy failed')});
+ $('#cpHost').addEventListener('click',async()=>{if(cur)toast(await copy(cur.H)?'Host link copied. In Pulse, open Sessions and paste it under Add a board':'Copy failed')});
  $('#dlQ').addEventListener('click',()=>cur&&download('join QR.svg','image/svg+xml',qrSvg(cur.J)));
 }
 
