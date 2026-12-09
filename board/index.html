@@ -520,16 +520,25 @@ label{display:block;margin:0 0 6px}
  <p style="color:var(--mute);max-width:60ch">Creates a fresh, private board. People scan the QR code and post from their phones. No sign in, no app.</p>
  <form id="newf" class="panel" style="margin-top:22px">
   <div class="two">
-   <div><label class="lt" for="ft">Client or session</label><input id="ft" maxlength="60" value="Simply Business" required></div>
-   <div><label class="lt" for="fs">Session theme (exports only, never on screen)</label><input id="fs" maxlength="60" value="The Agentic Era"></div>
+   <div><label class="lt" for="fpre">Start from</label><select id="fpre" style="width:100%;font:600 15px Inter,sans-serif;color:#fff;background:rgba(0,15,31,.6);border:1.5px solid rgba(255,255,255,.22);border-radius:12px;padding:12px 14px"></select></div>
+   <div style="display:flex;align-items:flex-end;gap:8px;flex-wrap:wrap"><button type="button" id="fpSave">Save my edits as a preset</button><button type="button" id="fpDel" hidden>Delete this preset</button></div>
+   <div><label class="lt" for="ft">Client or session (private, never on screen)</label><input id="ft" maxlength="60" value="Simply Business" required></div>
+   <div><label class="lt" for="fs">Main header (shown on screen, fills in {topic})</label><input id="fs" maxlength="60" value="The Agentic Era"></div>
+   <div><label class="lt" for="fsh">Sub header (optional)</label><input id="fsh" maxlength="60"></div>
    <div><label class="lt" for="fp">Host passcode</label><input id="fp" maxlength="40" required autocomplete="off"></div>
    <div><label class="lt" for="fv">Smithers server address (optional)</label><input id="fv" maxlength="200" placeholder="Not set up yet" inputmode="url"></div>
   </div>
-  <div class="lt" style="margin-top:16px">Starter ideas (optional, one per horizon)</div>
+  <div class="lt" style="margin-top:16px">The three boxes (small label, name, colour, starter idea, question people see)</div>
+  <div id="fbox" style="display:grid;gap:12px;margin-top:8px">
+   <div class="panel" style="padding:12px"><div class="two"><input id="bn1" maxlength="20" placeholder="Small label (optional)" aria-label="Box 1 small label"><input id="bt1" maxlength="30" placeholder="Name" aria-label="Box 1 name"></div><div class="two" style="margin-top:8px"><select id="bc1" aria-label="Box 1 colour" style="width:100%;font:600 15px Inter,sans-serif;color:#fff;background:rgba(0,15,31,.6);border:1.5px solid rgba(255,255,255,.22);border-radius:12px;padding:12px 14px"></select><input id="fs1" maxlength="140" placeholder="Starter idea (optional)" aria-label="Box 1 starter idea"></div><input id="bq1" maxlength="140" style="margin-top:8px" placeholder="Question people see on their phone" aria-label="Box 1 question"></div>
+   <div class="panel" style="padding:12px"><div class="two"><input id="bn2" maxlength="20" placeholder="Small label (optional)" aria-label="Box 2 small label"><input id="bt2" maxlength="30" placeholder="Name" aria-label="Box 2 name"></div><div class="two" style="margin-top:8px"><select id="bc2" aria-label="Box 2 colour" style="width:100%;font:600 15px Inter,sans-serif;color:#fff;background:rgba(0,15,31,.6);border:1.5px solid rgba(255,255,255,.22);border-radius:12px;padding:12px 14px"></select><input id="fs2" maxlength="140" placeholder="Starter idea (optional)" aria-label="Box 2 starter idea"></div><input id="bq2" maxlength="140" style="margin-top:8px" placeholder="Question people see on their phone" aria-label="Box 2 question"></div>
+   <div class="panel" style="padding:12px"><div class="two"><input id="bn3" maxlength="20" placeholder="Small label (optional)" aria-label="Box 3 small label"><input id="bt3" maxlength="30" placeholder="Name" aria-label="Box 3 name"></div><div class="two" style="margin-top:8px"><select id="bc3" aria-label="Box 3 colour" style="width:100%;font:600 15px Inter,sans-serif;color:#fff;background:rgba(0,15,31,.6);border:1.5px solid rgba(255,255,255,.22);border-radius:12px;padding:12px 14px"></select><input id="fs3" maxlength="140" placeholder="Starter idea (optional)" aria-label="Box 3 starter idea"></div><input id="bq3" maxlength="140" style="margin-top:8px" placeholder="Question people see on their phone" aria-label="Box 3 question"></div>
+  </div>
+  <div class="lt" style="margin-top:16px">Wording people see (use {topic} to drop in the main header)</div>
   <div style="display:grid;gap:8px;margin-top:8px">
-   <input id="fs1" maxlength="140" placeholder="Horizon 1 · The core" aria-label="Horizon 1 starter idea">
-   <input id="fs2" maxlength="140" placeholder="Horizon 2 · Next" aria-label="Horizon 2 starter idea">
-   <input id="fs3" maxlength="140" placeholder="Horizon 3 · Future" aria-label="Horizon 3 starter idea">
+   <input id="wst" maxlength="140" aria-label="Stopper prompt" placeholder="What would get in the way of {topic}?">
+   <input id="wsc" maxlength="140" aria-label="Supercharge prompt" placeholder="How would you supercharge {topic}?">
+   <input id="wty" maxlength="140" aria-label="Thank you message" placeholder="Thank you message (optional)">
   </div>
   <div style="margin-top:14px"><button class="pri" type="submit">Create board</button></div>
  </form>
@@ -560,7 +569,7 @@ label{display:block;margin:0 0 6px}
    </div>
   </div>
   <div class="view v2">
-   <div class="vhead"><div><div class="vk" style="margin-bottom:8px">Top 3 per horizon</div><p class="vsub" style="margin:0;font-size:16px"><span id="t3Sub"></span><span class="rnote" id="t3Note"></span></p></div><span class="livepill off js-live"><span class="livedot"></span><span>LIVE</span></span></div>
+   <div class="vhead"><div><div class="vk" style="margin-bottom:8px">Top 3 per box</div><p class="vsub" style="margin:0;font-size:16px"><span id="t3Sub"></span><span class="rnote" id="t3Note"></span></p></div><span class="livepill off js-live"><span class="livedot"></span><span>LIVE</span></span></div>
    <div class="grid" style="margin-top:14px;grid-template-columns:repeat(3,minmax(0,1fr))" id="t3Cols"></div>
   </div>
   <div class="gobar" id="goBar" hidden></div>
@@ -602,7 +611,7 @@ label{display:block;margin:0 0 6px}
  <div class="pme" id="meLine" hidden><span id="myDot2" style="width:12px;height:12px;border-radius:50%;background:#8FA3BF"></span><span>Posting as <b id="myNm"></b></span><button type="button" id="myCh">Change</button></div>
  <section id="r1">
   <h1 class="H">Plot your <span class="o">course</span></h1>
-  <p class="lead" style="margin:8px 0 0">Your single most important idea for each horizon. One idea each, in a sentence.</p>
+  <p class="lead" style="margin:8px 0 0">Your single most important idea for each box. One idea each, in a sentence.</p>
   <div class="pprog"><span class="lt" style="color:#7FD4E8">You've posted</span><div class="bar"><i id="r1Bar"></i></div><b id="r1N">0 of 3</b></div>
   <div id="hzCards"></div>
   <div class="bnow" id="bNow" hidden></div>
@@ -655,6 +664,10 @@ label{display:block;margin:0 0 6px}
  <div class="tools panel" data-pg="4" style="margin-bottom:12px">
   <span class="lab">Export</span><button id="xCsv" type="button">Spreadsheet (CSV)</button><button id="xMd" type="button">Copy for Pulse</button><button id="xJson" type="button">Backup (JSON)</button><button id="xQr" type="button">QR (SVG)</button>
   <span class="note" id="hMsg" style="margin-left:6px"></span>
+ </div>
+ <div class="tools panel" data-pg="0" style="margin-bottom:12px">
+  <span class="lab">Box names</span>
+  <input id="hbn1" maxlength="30" aria-label="Box 1 name" style="width:150px;padding:8px 12px"><input id="hbn2" maxlength="30" aria-label="Box 2 name" style="width:150px;padding:8px 12px"><input id="hbn3" maxlength="30" aria-label="Box 3 name" style="width:150px;padding:8px 12px"><button id="hbnSave" type="button">Update on all screens</button>
  </div>
  <div class="tools panel" data-pg="0" style="margin-bottom:12px">
   <span class="lab">Smithers</span>
@@ -2982,6 +2995,33 @@ var qrcode = function() {
 const $=s=>document.querySelector(s);
 const HZ={H1:{n:'Horizon 1',t:'The core',c:'#22C55E'},H2:{n:'Horizon 2',t:'Next',c:'#86EFAC'},H3:{n:'Horizon 3',t:'Future',c:'#F59E0B'}};
 const HK=Object.keys(HZ);
+/* C62: per-session wording. Defaults match the old board exactly, so old boards open unchanged. */
+const HZP0={H1:{t:'Defend the core',p:"What would make today's business work better, starting now?",x:'e.g. Cut manual document checks'},
+ H2:{t:"Build what's emerging",p:"What's starting to work, or about to, that we should grow in the next 1 to 3 years?",x:'e.g. A partner API so brokers can build on us'},
+ H3:{t:'Seed the future',p:'A bold bet for 3 years and beyond. What should we start exploring now?',x:'e.g. Insurance that adjusts itself as the business changes'}};
+const W0={st:'One thing that would stop us',sc:'One thing that would supercharge it',ty:''};
+let W={...W0};let HZPC=null;/* HZPC: custom phone prompts, null = old Horizon wording */
+const hzl=k=>{const z=HZ[k];return z.t?(z.n||'0'+(HK.indexOf(k)+1))+' // '+z.t:z.n};
+const hzs=k=>HZ[k].n||'0'+(HK.indexOf(k)+1);
+const COLS={green:'#22C55E',lime:'#86EFAC',teal:'#2DD4BF',blue:'#3B82F6',orange:'#F59E0B',purple:'#A78BFA'};
+const PRESETS={
+ horizons:{name:'Horizons (Horizon 1, 2, 3)',hz:[['Horizon 1','The core','#22C55E'],['Horizon 2','Next','#86EFAC'],['Horizon 3','Future','#F59E0B']],old:true},
+ cnf:{name:'Core, Next, Future',hz:[['','Core','#22C55E'],['','Next','#2DD4BF'],['','Future','#A78BFA']]},
+ nnl:{name:'Now, Next, Later',hz:[['','Now','#22C55E'],['','Next','#3B82F6'],['','Later','#A78BFA']]},
+ ssc:{name:'Stop, Start, Continue',hz:[['','Stop','#F59E0B'],['','Start','#22C55E'],['','Continue','#3B82F6']]},
+ ttb:{name:'Today, Tomorrow, Beyond',hz:[['','Today','#22C55E'],['','Tomorrow','#2DD4BF'],['','Beyond','#A78BFA']]}};
+/* L = {hz:[{n,t,c,q,x}x3], w:{st,sc,ty}, hd, sh}. Validated here, used for cfg events, links and exports. */
+const cl=(v,n)=>String(v==null?'':v).replace(/[\u0000-\u001f]/g,' ').trim().slice(0,n);
+function cleanL(L){if(!L||typeof L!=='object')return null;const o={hz:[],w:{},hd:cl(L.hd,60),sh:cl(L.sh,60)};
+ for(let i=0;i<3;i++){const z=(L.hz||[])[i]||{};const c=/^#[0-9a-f]{6}$/i.test(z.c||'')?z.c:HZ[HK[i]].c;o.hz.push({n:cl(z.n,20),t:cl(z.t,30),c,q:cl(z.q,140),x:cl(z.x,80)})}
+ ['st','sc','ty'].forEach(k=>{o.w[k]=cl((L.w||{})[k],140)});return o}
+function applyL(L){L=cleanL(L);if(!L)return;
+ HK.forEach((k,i)=>{const z=L.hz[i];if(!z.t&&!z.n)return;HZ[k].n=z.n;HZ[k].t=z.t;HZ[k].c=z.c});
+ if(L.hz.some(z=>z.q)){HZPC={};HK.forEach((k,i)=>{const z=L.hz[i];HZPC[k]={t:z.t||z.n,p:z.q||('What belongs in '+(z.t||z.n)+'?'),x:z.x||'Your idea'}})}
+ W={st:L.w.st||W0.st,sc:L.w.sc||W0.sc,ty:L.w.ty||''};LCUR=L}
+let LCUR=null;
+const topicW=s=>String(s||'').replace(/\{topic\}/gi,(S&&(S.sub||S.title))||'this');
+const hzp=k=>{const z=HZPC?HZPC[k]:HZP0[k];return {...z,p:topicW(z.p)}};
 const RELAY_PUB=(location.hostname==='localhost'&&new URLSearchParams(location.search).get('relay'))||'https://ntfy.sh/';
 /* our own relay on the Smithers server is used while the server answers; ntfy.sh is the automatic fallback (no key needed) */
 let OWN_UP=false;
@@ -2997,9 +3037,9 @@ const ls={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}
 const b64u={enc(u8){let s='';u8.forEach(b=>s+=String.fromCharCode(b));return btoa(s).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')},
  dec(s){s=s.replace(/-/g,'+').replace(/_/g,'/');while(s.length%4)s+='=';return Uint8Array.from(atob(s),c=>c.charCodeAt(0))}};
 const base=location.href.split('#')[0];
-const tag=(t,u,p)=>(t||p)?'.'+b64u.enc(new TextEncoder().encode(JSON.stringify(p?[t||'',u||'',p]:[t,u||'']))):'';
+const tag=(t,u,p,L)=>(t||p||L)?'.'+b64u.enc(new TextEncoder().encode(JSON.stringify(L?[t||'',u||'',p||'','',L]:p?[t||'',u||'',p]:[t,u||'']))):'';
 /* host link carries the passcode; screen link never does; phone link carries neither */
-const linkFor=(m,t,k,ti,su,pw)=>base+'#'+m+'.'+t+'.'+k+(m==='j'?'':tag(ti,su,m==='h'?pw:''));
+const linkFor=(m,t,k,ti,su,pw,L)=>base+'#'+m+'.'+t+'.'+k+(m==='j'?'':tag(ti,su,m==='h'?pw:'',L));
 function toast(t){const st=$('#screen');if(st&&!st.hidden){stoast(t);return}const e=$('#toast');e.textContent=t;e.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(()=>e.hidden=true,2600)}
 function stoast(t){let e=$('#stoast');if(!e){e=document.createElement('div');e.id='stoast';e.className='stoast';e.setAttribute('role','status');$('#stage').appendChild(e)}e.textContent=t;e.hidden=false;clearTimeout(stoast.t);stoast.t=setTimeout(()=>e.hidden=true,3200)}
 function qrSvg(text){const q=qrcode(0,'M');q.addData(text);q.make();return q.createSvgTag({cellSize:4,margin:2,scalable:true})}
@@ -3032,7 +3072,7 @@ function apply(e,at){
  if(S.clearAt&&at&&at<S.clearAt&&e.t!=='cfg'&&e.t!=='clear')return; /* cleared marker: older messages never come back */
  if(S.closed&&(e.t==='idea'||e.t==='need'))return; /* closed board: nothing new from phones */
  switch(e.t){
-  case 'cfg':S.title=clip(e.title,60);S.sub=clip(e.sub,60);if(typeof e.ph==='string'&&/^[0-9a-f]{64}$/.test(e.ph))S.ph=e.ph;break;
+  case 'cfg':S.title=clip(e.title,60);S.sub=clip(e.sub,60);if(e.L)applyL(e.L);if(typeof e.ph==='string'&&/^[0-9a-f]{64}$/.test(e.ph))S.ph=e.ph;break;
   case 'round':if([0,1,2].includes(e.r))S.round=e.r;break;
   case 'stage':if([1,2,3].includes(e.s))S.stage=e.s;break;
   case 'idea':{const id=String(e.id);if(!S.ideas.has(id)&&HZ[e.h]){const text=clip(e.text,160);if(text){S.ideas.set(id,{id,h:e.h,text,at,hidden:false,into:null,needs:[],seed:!!e.seed,star:false,del:false,by:person(e.by)});S.order.push(id)}}break}
@@ -3246,7 +3286,7 @@ function cardHTML(i,mode){
 let booted=false;
 function colsHTML(mode,showHidden){
  return HK.map(k=>{const list=roots(k,showHidden);const n=list.filter(i=>!i.hidden&&!i.seed).length;
-  return `<section class="col" data-h="${k}" style="--c:${HZ[k].c}"><div class="colh"><span class="lt" style="color:var(--c)">${HZ[k].n}</span><span class="n">${n} IDEA${n===1?'':'S'}</span></div><div class="colt">${HZ[k].t}</div><div class="cards">${list.map(i=>cardHTML(i,mode)).join('')||'<div class="empty">Waiting for ideas...</div>'}</div></section>`}).join('');
+  return `<section class="col" data-h="${k}" style="--c:${HZ[k].c}"><div class="colh"><span class="lt" style="color:var(--c)">${hzs(k)}</span><span class="n">${n} IDEA${n===1?'':'S'}</span></div><div class="colt">${HZ[k].t}</div><div class="cards">${list.map(i=>cardHTML(i,mode)).join('')||'<div class="empty">Waiting for ideas...</div>'}</div></section>`}).join('');
 }
 const pill=(el,v)=>{const c=S.closed;el.classList.toggle('off',!v||c);el.lastElementChild.textContent=c?'CLOSED':v?'LIVE':'RECONNECTING'};
 async function passHash(p){const d=await crypto.subtle.digest('SHA-256',new TextEncoder().encode('ffldn-board:'+TOPIC+':'+String(p).trim()));return [...new Uint8Array(d)].map(b=>b.toString(16).padStart(2,'0')).join('')}
@@ -3434,13 +3474,13 @@ function screen(){
   const i=S.ideas.get(S.spot);
   if(i&&alive(i)){
    const r=root(i);const ids=groupIds(r);const ks=kids(r).filter(k=>!k.hidden);
-   html=`<div style="display:flex;justify-content:space-between"><span class="lt" style="color:#7FD4E8">Spotlight</span><span class="lt" style="color:${HZ[r.h].c}">${HZ[r.h].n} · ${HZ[r.h].t}</span></div>
+   html=`<div style="display:flex;justify-content:space-between"><span class="lt" style="color:#7FD4E8">Spotlight</span><span class="lt" style="color:${HZ[r.h].c}">${hzs(r.h)} · ${HZ[r.h].t}</span></div>
    <div class="tx">${esc(r.label||r.text)}</div>
    ${ks.length?`<div class="mg">${ks.slice(0,3).map(k=>`&ldquo;${esc(k.text)}&rdquo;`).join(' &nbsp; ')}</div>`:''}
    <div class="nm" style="margin-top:12px">${esc(nameLine(namesOf(ids)))}</div>`;
   }else{
    const f=needById(S.spot);if(!f)return;const r=root(f.i),b=f.n.k==='b';
-   html=`<div style="display:flex;justify-content:space-between"><span class="kd" style="color:${b?'#7FE7F5':'#FF9A9A'}">${b?'Would supercharge it':'Could stop us'}</span><span class="lt" style="color:${HZ[r.h].c}">${HZ[r.h].n} · ${esc(oneLine(r.label||r.text,60))}</span></div>
+   html=`<div style="display:flex;justify-content:space-between"><span class="kd" style="color:${b?'#7FE7F5':'#FF9A9A'}">${b?'Would supercharge it':'Could stop us'}</span><span class="lt" style="color:${HZ[r.h].c}">${hzs(r.h)} · ${esc(oneLine(r.label||r.text,60))}</span></div>
    <div class="tx">${esc(f.n.text)}</div><div class="nm" style="margin-top:12px">${esc(f.n.by?.n||'Guest')}</div>`;
   }
   dim('spotdim');
@@ -3468,7 +3508,7 @@ function screen(){
   document.querySelectorAll('.js-live').forEach(el=>pill(el,live));
   stage.dataset.v=S.stage;stage.dataset.sorted=S.sorted?'1':'0';
   $('#sProg').innerHTML=STG.map((s,i)=>{const tg=host?'button':'div';return `<${tg} class="st${S.stage===i+1?' on':''}"${host?` type="button" data-stage="${i+1}" aria-label="Go to ${s.n}"`:''} style="--sc:${s.c}"><b>${s.n}</b><span>// ${s.s}</span></${tg}>`}).join('');
-  $('#sFoot').innerHTML=S.stage===1?`${S.title?esc(S.title)+' &nbsp;//&nbsp; ':''}Human-led strategy. <b>AI empowered.</b>`:esc(S.title);
+  const hd0=S.sub||S.title;$('#sFoot').innerHTML=S.stage===1?`${hd0?esc(hd0)+(S.title&&S.sub&&LCUR&&LCUR.sh?' &nbsp;//&nbsp; '+esc(LCUR.sh):'')+' &nbsp;//&nbsp; ':''}Human-led strategy. <b>AI empowered.</b>`:esc(hd0)+(LCUR&&LCUR.sh?' &nbsp;//&nbsp; '+esc(LCUR.sh):'');
   document.querySelectorAll('.js-count').forEach(e=>e.textContent=posted());
   const first=[...S.ideas.values()].filter(i=>!i.seed&&alive(i)&&i.by&&i.by.n).sort((a,b)=>(a.at||0)-(b.at||0))[0];
   $('#sFirst').textContent=first?first.by.n:"Who's first?";$('#sFirst').classList.toggle('wait',!first);
@@ -3493,7 +3533,7 @@ function screen(){
     let sw='';
     if(host&&swapH===h){const inT=new Set(l.flatMap(x=>x.ids));const opts=HK.flatMap(k=>roots(k,false).filter(r=>!r.seed&&!inT.has(r.id)).map(r=>({r,k}))).sort((a,b)=>(a.k===h?0:1)-(b.k===h?0:1));
      sw=`<div class="swapl hostonly"><span class="lt" style="color:#7FD4E8;font-size:10px">Swap in, and send it forward</span>${opts.map(({r,k})=>`<button type="button" data-t="swapin" data-h="${h}" data-id="${esc(r.id)}">${esc(oneLine(r.label||r.text,70))}<span>· ${esc(r.by?.n||'')}${k!==h?' · '+k:''}</span></button>`).join('')||'<span class="lnone">No other ideas to swap in.</span>'}</div>`}
-    return `<section class="col" style="--c:${HZ[h].c}"><div class="colh"><span class="lt" style="color:var(--c)">${HZ[h].n} // ${HZ[h].t}</span><span class="n">${showCand?l.length+' CANDIDATES':'TOP '+l.length+' OF '+Math.max(tot,l.length)}</span></div><div class="cards">${cards||'<div class="empty">No ideas here yet.</div>'}</div>${sw}${host&&!showCand?`<button type="button" class="swapb hostonly" data-t="swap" data-h="${h}">${swapH===h?'Close':'Swap in another idea'}</button>`:''}</section>`}).join('');
+    return `<section class="col" style="--c:${HZ[h].c}"><div class="colh"><span class="lt" style="color:var(--c)">${hzl(h)}</span><span class="n">${showCand?l.length+' CANDIDATES':'TOP '+l.length+' OF '+Math.max(tot,l.length)}</span></div><div class="cards">${cards||'<div class="empty">No ideas here yet.</div>'}</div>${sw}${host&&!showCand?`<button type="button" class="swapb hostonly" data-t="swap" data-h="${h}">${swapH===h?'Close':'Swap in another idea'}</button>`:''}</section>`}).join('');
    const fw=forwardItems();
    $('#goBar').innerHTML=`<span class="lt" style="color:var(--or);line-height:1.4">Going to<br>take-off</span><span class="gl">${fw.map((it,ix)=>`<b style="color:${HZ[it.h].c}">0${ix+1}</b> ${esc(oneLine(it.x,34))}`).join(' &nbsp; ')||'Nothing picked yet'}</span>${host?'<button type="button" class="pri hostonly" data-t="lock">Lock in and start take-off</button>':''}`;
   }
@@ -3503,7 +3543,7 @@ function screen(){
    $('#xCards').innerHTML=fw.length?fw.map((it,ix)=>{const all=needsOf(it.ids),st=all.filter(n=>n.k!=='b'),bo=all.filter(n=>n.k==='b');lines+=all.length;all.forEach(n=>n.by&&ppl.add(n.by.u));
      const list=(l,max)=>{if(!l.length)return '<div class="lnone">Nothing yet. Scan and add one.</div>';const pages=Math.ceil(l.length/max),p=pages>1?rot%pages:0;return l.slice(p*max,p*max+max).map(lineHTML).join('')+(pages>1?`<div class="pg">${Array.from({length:pages},(_,i)=>`<i${i===p?' class="on"':''}></i>`).join('')}</div>`:'')};
      return `<section class="xc" style="--c:${HZ[it.h].c}">
-      <div class="nh" style="display:flex;align-items:center;gap:10px"><span class="num" style="font:700 13px Inter,sans-serif;letter-spacing:.14em;color:var(--c)">0${ix+1}</span><span class="lt" style="color:var(--c)">${HZ[it.h].n} // ${HZ[it.h].t}</span>${it.star?`<span style="margin-left:auto;line-height:0">${IC.sstar('#FF2E88',16)}</span>`:''}${host?`<button type="button" class="hostonly" data-fx="${esc(it.key)}" style="margin-left:${it.star?'6px':'auto'};min-height:26px;padding:0 10px;font-size:10px">Focus</button>`:''}</div>
+      <div class="nh" style="display:flex;align-items:center;gap:10px"><span class="num" style="font:700 13px Inter,sans-serif;letter-spacing:.14em;color:var(--c)">0${ix+1}</span><span class="lt" style="color:var(--c)">${hzl(it.h)}</span>${it.star?`<span style="margin-left:auto;line-height:0">${IC.sstar('#FF2E88',16)}</span>`:''}${host?`<button type="button" class="hostonly" data-fx="${esc(it.key)}" style="margin-left:${it.star?'6px':'auto'};min-height:26px;padding:0 10px;font-size:10px">Focus</button>`:''}</div>
       <div class="tt">${esc(it.x)}</div>${it.nm?`<div class="from">Idea from ${esc(it.nm)}</div>`:''}
       <div class="xh" style="--kc:#FF9A9A"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#FF4D4D" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 8l8 8"/></svg><span class="lt">Could stop us</span><span class="xn">${st.length}</span></div>
       ${list(st,3)}
@@ -3516,7 +3556,7 @@ function screen(){
    const fx=$('#xFocus'),fk=S.focus?fw.find(x=>x.key===S.focus):null;$('#xCards').hidden=!!fk;fx.hidden=!fk;
    if(fk){const all=needsOf(fk.ids),st=all.filter(n=>n.k!=='b'),bo=all.filter(n=>n.k==='b');fx.style.setProperty('--c',HZ[fk.h].c);
     const col=(l,kc,ic,lab)=>`<div class="fc"><div class="xh" style="--kc:${kc}">${ic}<span class="lt">${lab}</span><span class="xn">${l.length}</span></div>${l.map(lineHTML).join('')||'<div class="lnone">Nothing yet.</div>'}</div>`;
-    fx.innerHTML=`<div class="fh"><div class="lt" style="color:var(--c)">${HZ[fk.h].n} // ${HZ[fk.h].t}${fk.nm?' · idea from '+esc(fk.nm):''}</div><div class="tt">${esc(fk.x)}</div></div>`+
+    fx.innerHTML=`<div class="fh"><div class="lt" style="color:var(--c)">${hzl(fk.h)}${fk.nm?' · idea from '+esc(fk.nm):''}</div><div class="tt">${esc(fk.x)}</div></div>`+
      col(st,'#FF9A9A','<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#FF4D4D" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 8l8 8"/></svg>','Could stop us')+
      col(bo,'#7FE7F5','<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#22D3EE" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg>','Would supercharge it')+
      (host?'<div class="fb2 hostonly"><button type="button" data-f="back">Back to all three</button><button type="button" class="pri" data-f="next">Next idea</button></div>':'');
@@ -3526,7 +3566,7 @@ function screen(){
    const cards=needsModel();
    $('#sortSub').textContent=S.sort&&S.sort.src==='rules'?'The biggest stoppers, sorted by rules (Smithers server not set up). Plus the best booster.':'The biggest stoppers, sorted. Plus the best booster.';
    $('#nCards').innerHTML=cards.length?cards.map((k,ix)=>`<section class="nc" style="--c:${HZ[k.h].c}">
-    <div class="nh"><span class="num">0${ix+1}</span><span class="lt" style="color:var(--c)">${HZ[k.h].n} // ${HZ[k.h].t}</span>${!k.sp?'<span class="yp">YOUR PICK</span>':k.star?`<span style="margin-left:auto;line-height:0" title="Starred">${IC.sstar('#FF2E88',18)}</span>`:''}</div>
+    <div class="nh"><span class="num">0${ix+1}</span><span class="lt" style="color:var(--c)">${hzl(k.h)}</span>${!k.sp?'<span class="yp">YOUR PICK</span>':k.star?`<span style="margin-left:auto;line-height:0" title="Starred">${IC.sstar('#FF2E88',18)}</span>`:''}</div>
     <div class="tt">${esc(k.x)}</div>
     ${k.themes.length?k.themes.slice(0,3).map(t=>`<div class="nl th"><span class="tag">${esc(t.n)} · ${t.l.length}</span><span class="tx">${esc(t.top.text)}<b>${esc(t.top.by?.n||'')}</b></span></div>`).join('')+(k.themes.length>3?`<div class="thm">+ ${k.themes.slice(3).map(t=>esc(t.n)).join(', ')}</div>`:''):'<div class="nl miss" style="--tc:#8FA3BF"><span class="tag">Stoppers</span><span class="tx">Nobody has said what could stop it yet</span></div>'}
     ${k.lens.find(x=>x.k==='H').ok?'':'<div class="nl miss" style="--tc:#FF2E88"><span class="tag">Gap</span><span class="tx">Nobody has said who runs it after the pilot</span></div>'}
@@ -3586,7 +3626,7 @@ function screen(){
  async function closeVotes(){if(job)return;ev({t:'vote',m:'votes',o:false});await runTop3()}
  async function runTop3(){
   const body=()=>({board:S.title,ideas:[...S.ideas.values()].filter(i=>alive(i)&&!i.into&&!i.hidden).map(r=>({id:r.id,h:r.h,text:r.label||r.text,star:starred(r),group:groupIds(r),people:size(r),names:namesOf(groupIds(r)),needs:allNeeds(r).map(n=>n.text),votes:tally(groupIds(r)),merged:kids(r).map(k=>k.text)}))});
-  const out=await runSmithers('top3',['Grouping similar ideas','Picking the top 3 per horizon','Writing the short versions','Adding the names'],'Top 3 per horizon',body,rulesTop3,3);
+  const out=await runSmithers('top3',['Grouping similar ideas','Picking the top 3 per box','Writing the short versions','Adding the names'],'Top 3 per horizon',body,rulesTop3,3);
   if(!out)return;
   let h=out.res&&out.res.h?out.res.h:out.res;if(out.src==='server'&&!(h&&HK.some(k=>Array.isArray(h[k])))){h=rulesTop3();out.src='rules';out.note='Smithers server sent an unexpected answer'}
   const e=await top3Event(markSp(h),out.src,out.note);send(e);apply(e);ls.set('t3o_'+TOPIC,e);swapH=null;ev({t:'stage',s:2});
@@ -3615,7 +3655,7 @@ function screen(){
  /* delete one, with a 5 second undo */
  function askDelete(id){
   const i=S.ideas.get(id);if(!i)return;const r=root(i);
-  const d=dim('mdim');const o=ov(`<div class="lt" style="color:#7FD4E8">Delete one idea</div><div class="pv">${esc(r.label||r.text)}<small>${esc(r.by?.n||'Guest')} · ${HZ[r.h].n}</small></div>
+  const d=dim('mdim');const o=ov(`<div class="lt" style="color:#7FD4E8">Delete one idea</div><div class="pv">${esc(r.label||r.text)}<small>${esc(r.by?.n||'Guest')} · ${hzs(r.h)}</small></div>
    <div class="H" style="font-size:34px;line-height:1;margin-top:22px">Delete this <span style="color:var(--red)">idea?</span></div>
    <p>It disappears from the big screen and every phone. This can't be undone.</p>
    <div class="mb"><button type="button" data-x="keep">Keep it</button><button type="button" class="del" data-x="go">Delete idea</button></div>`,'modal');
@@ -3665,10 +3705,10 @@ function screen(){
   const cards=needsModel();
   let t=`${S.title||'Live board'}: what needs to be true\n${new Date().toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'})}. ${posted()} ideas posted.\n`;
   const nm=n=>n.by&&n.by.n?' ('+n.by.n+')':'';
-  cards.forEach((k,ix)=>{t+=`\n0${ix+1} ${k.x} (${HZ[k.h].n}: ${HZ[k.h].t})${k.star?' [starred]':''}${k.sp?'':' [host pick]'}\n`;k.themes.forEach(th=>t+=`- ${th.n} (${th.l.length}): ${th.top.text}${nm(th.top)}\n`);t+=`- Funding / Alignment / Handover covered: ${k.lens.map(x=>x.n+' '+(x.ok?'yes':'no')).join(', ')}\n`;t+=`- Best booster: ${k.boost?k.boost.text+nm(k.boost):'none yet'}\n- Smithers flags: ${k.flags.map(f=>FLAGS[f].t).join('; ')}\n- Next step: ${k.prod.join(' + ')}\n`;
+  cards.forEach((k,ix)=>{t+=`\n0${ix+1} ${k.x} (${hzl(k.h)})${k.star?' [starred]':''}${k.sp?'':' [host pick]'}\n`;k.themes.forEach(th=>t+=`- ${th.n} (${th.l.length}): ${th.top.text}${nm(th.top)}\n`);t+=`- Funding / Alignment / Handover covered: ${k.lens.map(x=>x.n+' '+(x.ok?'yes':'no')).join(', ')}\n`;t+=`- Best booster: ${k.boost?k.boost.text+nm(k.boost):'none yet'}\n- Smithers flags: ${k.flags.map(f=>FLAGS[f].t).join('; ')}\n- Next step: ${k.prod.join(' + ')}\n`;
    if(k.needs.length)t+=`  All stoppers: ${k.needs.map(n=>n.text+nm(n)).join(' | ')}\n`;if(k.boosts.length)t+=`  All boosters: ${k.boosts.map(n=>n.text+nm(n)).join(' | ')}\n`});
   if(S.dx)t+=`\nQuick diagnosis (beta): ${S.dx.read}\n`;
-  const v=top3View();if(v){t+='\nTop 3 per horizon\n';HK.forEach(h=>{t+=`${HZ[h].n}: ${HZ[h].t}\n`;(v[h]||[]).forEach((it,r)=>t+=`${r+1}. ${it.x}${it.nm?' ('+it.nm+')':''}\n`)})}
+  const v=top3View();if(v){t+=LCUR?'\nTop 3 per box\n':'\nTop 3 per horizon\n';HK.forEach(h=>{t+=`${hzl(h)}\n`;(v[h]||[]).forEach((it,r)=>t+=`${r+1}. ${it.x}${it.nm?' ('+it.nm+')':''}\n`)})}
   toast(await copy(t)?'Copied. Paste into Pulse.':'Copy failed');
  }
 
@@ -3749,9 +3789,6 @@ async function driveFolder(){
  return h;
 }
 /* ---------- PHONE ---------- */
-const HZP={H1:{t:'Defend the core',p:"What would make today's business work better, starting now?",x:'e.g. Cut manual document checks'},
- H2:{t:"Build what's emerging",p:"What's starting to work, or about to, that we should grow in the next 1 to 3 years?",x:'e.g. A partner API so brokers can build on us'},
- H3:{t:'Seed the future',p:'A bold bet for 3 years and beyond. What should we start exploring now?',x:'e.g. Insurance that adjusts itself as the business changes'}};
 function phone(){
  $('#phone').hidden=false;
  let tab=0,hz=null,openX=null,seeAll=new Set(),editName=false,nameOpen=!clip(ls.get('n_'+TOPIC,''),24),editId=null;const myV=ls.get('v_'+TOPIC,{});
@@ -3781,12 +3818,12 @@ function phone(){
   const done=HK.filter(k=>myH[k]).length;$('#r1Bar').style.width=(done/3*100)+'%';$('#r1N').textContent=done+' of 3';
   if(!hz||(myH[hz]&&!drawR1.reopen))hz=HK.find(k=>!myH[k])||null;
   const keep=$('#iT')?$('#iT').value:'';
-  $('#hzCards').innerHTML=HK.map(k=>{const c=HZ[k].c,P=HZP[k];
-   if(k===hz)return `<section class="hc open" style="--c:${c}"><div class="lt">${HZ[k].n} // ${HZ[k].t}</div><div class="H">${P.t}</div><p>${P.p}</p>
+  $('#hzCards').innerHTML=HK.map(k=>{const c=HZ[k].c,P=hzp(k);
+   if(k===hz)return `<section class="hc open" style="--c:${c}"><div class="lt">${hzl(k)}</div><div class="H">${P.t}</div><p>${P.p}</p>
     <label class="lt" for="iT" style="color:#fff">Your idea</label><textarea id="iT" maxlength="140" placeholder="${esc(P.x)}"></textarea>
     <div class="row"><span id="iN">0 / 140</span><button class="pri" id="iGo" type="button">Post to the board</button></div></section>`;
    const d=!!myH[k];
-   return `<button type="button" class="hc fold${d?' done':''}" data-h="${k}" style="--c:${c}"><span class="fx"><span class="lt">${HZ[k].n} // ${HZ[k].t}</span><span class="fs">${d?esc(myH[k]):esc(P.t+': '+P.p)}</span></span>${d?`<svg width="20" height="20" viewBox="0 0 24 24" aria-label="Posted"><circle cx="12" cy="12" r="10" fill="#22C55E"/><path d="M7 12l3.5 3.5L17 9" stroke="#001A33" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>`:'<span class="nx">Next</span>'}</button>`}).join('')
+   return `<button type="button" class="hc fold${d?' done':''}" data-h="${k}" style="--c:${c}"><span class="fx"><span class="lt">${hzl(k)}</span><span class="fs">${d?esc(myH[k]):esc(P.t+': '+P.p)}</span></span>${d?`<svg width="20" height="20" viewBox="0 0 24 24" aria-label="Posted"><circle cx="12" cy="12" r="10" fill="#22C55E"/><path d="M7 12l3.5 3.5L17 9" stroke="#001A33" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>`:'<span class="nx">Next</span>'}</button>`}).join('')
    +(hz?'':'<p class="lead" style="margin:4px 0 12px;color:#86EFAC;font-weight:700">All three posted. Tap a horizon to add another idea.</p>');
   const t=$('#iT');if(t){t.value=keep;const ok=()=>{$('#iN').textContent=t.value.length+' / 140'};t.addEventListener('input',ok);ok();
    $('#iGo').addEventListener('click',()=>{if(S.closed){drawAll();return}if(needName())return;nameOpen=false;editName=false;const text=clip(t.value,140);if(text.length<2){t.focus();return}
@@ -3809,11 +3846,11 @@ function phone(){
   const keep={s:$('#xS')?.value||'',b:$('#xB')?.value||''};
   $('#xPhone').innerHTML=st.map(({it,m},ix)=>{const c=HZ[it.h].c;
    if(it.key===openX){const all=needsOf(it.ids);const lst=seeAll.has(it.key)?all:all.slice(0,2);
-    return `<section class="xp" style="--c:${c}"><div class="hd"><span class="num">0${ix+1}</span><span class="lt" style="color:var(--c)">${HZ[it.h].n} // ${HZ[it.h].t}</span>${it.nm?`<span class="nm">${esc(it.nm)}</span>`:''}</div>
+    return `<section class="xp" style="--c:${c}"><div class="hd"><span class="num">0${ix+1}</span><span class="lt" style="color:var(--c)">${hzl(it.h)}</span>${it.nm?`<span class="nm">${esc(it.nm)}</span>`:''}</div>
      <div class="H">${esc(it.x)}</div>
-     <label for="xS" style="color:#FF9A9A"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#FF4D4D" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 8l8 8"/></svg>One thing that would stop us</label>
+     <label for="xS" style="color:#FF9A9A"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#FF4D4D" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 8l8 8"/></svg>${esc(topicW(W.st))}</label>
      <textarea id="xS" maxlength="140" placeholder="e.g. No budget until next year"></textarea>
-     <label for="xB" style="color:#7FE7F5"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#22D3EE" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg>One thing that would supercharge it</label>
+     <label for="xB" style="color:#7FE7F5"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#22D3EE" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg>${esc(topicW(W.sc))}</label>
      <textarea id="xB" maxlength="140" placeholder="e.g. A named owner from day one"></textarea>
      <button class="pri" type="button" id="xGo" style="min-height:46px">Post to the board</button>
      ${all.length?`<div class="said"><span class="lt" style="color:#8FA3BF;font-size:10px">Already said (${all.length})</span>${lst.map(n=>`<div><b style="color:${n.k==='b'?'#7FE7F5':'#FF9A9A'}">${n.k==='b'?'Boost':'Stop'}:</b> ${esc(n.text)} <em>· ${esc(n.by?.n||'Guest')}</em></div>`).join('')}${all.length>2?`<button type="button" class="lk" data-all="${esc(it.key)}">${seeAll.has(it.key)?'Show fewer':'See all '+all.length}</button>`:''}</div>`:''}
@@ -3832,7 +3869,7 @@ function phone(){
  const needOn=i=>S.stage===3&&!S.sorted&&forwardItems().some(it=>it.ids.includes(i.id)||it.ids.includes(root(i).id));
  const ideaOn=i=>{const r=root(i);if(S.stage===1)return !i.hidden&&!r.hidden;if(S.stage===2){const v=top3View();return !!v&&HK.some(h=>(v[h]||[]).some(it=>it.ids.includes(i.id)||it.ids.includes(r.id)))}return forwardItems().some(it=>it.ids.includes(i.id)||it.ids.includes(r.id))};
  function mineItems(){const out=[];
-  S.order.map(id=>S.ideas.get(id)).forEach(i=>{if(!i||i.seed||!alive(i)||!i.by||i.by.u!==me.u)return;out.push({id:i.id,k:'i',text:i.text,at:i.at,h:i.h,label:HZ[i.h].n+' // '+HZ[i.h].t,star:starred(root(i)),on:ideaOn(i)})});
+  S.order.map(id=>S.ideas.get(id)).forEach(i=>{if(!i||i.seed||!alive(i)||!i.by||i.by.u!==me.u)return;out.push({id:i.id,k:'i',text:i.text,at:i.at,h:i.h,label:hzl(i.h),star:starred(root(i)),on:ideaOn(i)})});
   S.ideas.forEach(i=>{if(!alive(i))return;i.needs.forEach(n=>{if(n.by&&n.by.u===me.u)out.push({id:n.id,k:n.k==='b'?'b':'s',text:n.text,at:n.at,h:i.h,label:(n.k==='b'?'Would supercharge: ':'Could stop us: ')+oneLine(root(i).label||root(i).text,44),star:false,on:needOn(i)})})});
   return out.sort((a,b)=>(b.at||0)-(a.at||0))}
  const canEdit=x=>!!x.at&&nowS()/1000-x.at<60;
@@ -3856,7 +3893,7 @@ function phone(){
   const v=candView(),open=S.vote.o,left=3-vTot();
   $('#vLeft').textContent=open?(left?`${left} vote${left===1?'':'s'} left`:'All 3 votes used. You can still change them.'):'Voting has closed. Thank you.';
   if(!v){$('#voteL').innerHTML='<div class="wait">Votes open in a moment.</div>';return}
-  $('#voteL').innerHTML=HK.map(h=>`<div class="lt" style="color:${HZ[h].c};margin:14px 0 8px">${HZ[h].n} // ${HZ[h].t}</div>`+((v[h]||[]).map(it=>{const n=myV[it.key]||0;
+  $('#voteL').innerHTML=HK.map(h=>`<div class="lt" style="color:${HZ[h].c};margin:14px 0 8px">${hzl(h)}</div>`+((v[h]||[]).map(it=>{const n=myV[it.key]||0;
    return `<div class="vrow" style="--c:${HZ[h].c}"><div class="vt">${esc(it.x)}</div><div class="vc"><button type="button" data-v="-" data-k="${esc(it.key)}" aria-label="Take a vote off"${open&&n?'':' disabled'}>&minus;</button><span class="vn">${n}</span><button type="button" data-v="+" data-k="${esc(it.key)}" aria-label="Add a vote"${open&&left>0?'':' disabled'}>+</button></div></div>`}).join('')||'<div class="empty">No ideas here.</div>')).join('')}
  $('#voteL').addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(!b||!S.vote.o)return;const k=b.dataset.k;
   if(b.dataset.v==='+'&&vTot()<3)myV[k]=(myV[k]||0)+1;
@@ -3865,8 +3902,8 @@ function phone(){
  function showMsg(m){const b=$('#pMsg');b.innerHTML='<small>Message from the host</small>'+esc(m.text);b.hidden=false;clearTimeout(showMsg.t);showMsg.t=setTimeout(()=>b.hidden=true,20000)}
  function drawAll(){const c=S.closed,w=S.welcome&&!c;$('#pClosed').hidden=!c;$('#phone .seg').hidden=c;$('#phone .psub').hidden=c||w;$('#pWelcome').hidden=!w;$('#t4').hidden=!(S.vote.o&&S.cand&&!c);stat();
   if(c){const mine=Object.keys(myH).length>0||[...S.ideas.values()].some(i=>alive(i)&&(i.by?.u===me.u||i.needs.some(n=>n.by?.u===me.u)));
-   $('#pClT').textContent=[S.title,S.sub].filter(Boolean).join(' // ');$('#pClT').hidden=!S.title;
-   $('#pClM').textContent=mine?'Thanks for taking part. Posting has finished and your ideas are on the board.':'Thanks for coming. Posting for this session has finished.';['#r1','#r2','#r3','#r4','#meBox','#meLine'].forEach(x=>$(x).hidden=true);return}
+   $('#pClT').textContent=[S.sub||S.title,LCUR&&LCUR.sh].filter(Boolean).join(' // ');$('#pClT').hidden=!(S.sub||S.title);
+   $('#pClM').textContent=W.ty?topicW(W.ty):mine?'Thanks for taking part. Posting has finished and your ideas are on the board.':'Thanks for coming. Posting for this session has finished.';['#r1','#r2','#r3','#r4','#meBox','#meLine'].forEach(x=>$(x).hidden=true);return}
   if(w){['#r1','#r2','#r3','#r4'].forEach(x=>$(x).hidden=true);nameOpen=true;drawMe();$('#meBox').hidden=false;return}
   ['r1','r2','r3','r4'].forEach((id,i)=>$('#'+id).hidden=tab!==i+1);
   drawMe();if(tab===1&&!typing())drawR1();if(tab===2&&!typing())drawR2();drawMine();if(tab===4)drawVote()}
@@ -3890,9 +3927,14 @@ function host(){
  $('#host').hidden=false;
  let showHidden=false,mergeFrom=null,drag=null;
  ls.set('auth_'+TOPIC,true); /* the host link signs this device in for the big screen */
- $('#hScr').href=linkFor('s',TOPIC,RAWKEY,S.title,S.sub);
+ $('#hScr').href=linkFor('s',TOPIC,RAWKEY,S.title,S.sub,'',LCUR);
  $('#hPass').textContent=HOSTPASS?'Host passcode: '+HOSTPASS:'';
  $('#hSrv').value=smithersServer();
+ [1,2,3].forEach(i=>{$('#hbn'+i).value=HZ['H'+i].t||HZ['H'+i].n});
+ $('#hbnSave').addEventListener('click',()=>{const L=cleanL(LCUR||{hz:HK.map(k=>({n:HZ[k].n,t:HZ[k].t,c:HZ[k].c,q:'',x:''})),w:{st:W.st,sc:W.sc,ty:W.ty},hd:'',sh:''});
+  [1,2,3].forEach(i=>{const v=clip($('#hbn'+i).value,30);if(v){L.hz[i-1].t=v;if(L.hz[i-1].n&&/^horizon \d$/i.test(L.hz[i-1].n)){}}});
+  if(L.hz.some(z=>z.q)||HZPC){HK.forEach((k,i)=>{const z=L.hz[i];const o=HZPC?HZPC[k]:HZP0[k];if(!z.q)z.q=o.p;if(!z.x)z.x=o.x})}
+  hev({t:'cfg',title:S.title,sub:S.sub,L});$('#hScr').href=linkFor('s',TOPIC,RAWKEY,S.title,S.sub,'',LCUR);msg('Updated. Phones and the big screen change now.')});
  $('#hSrvSave').addEventListener('click',()=>{const v=clip($('#hSrv').value,200);if(v&&!/^https?:\/\//i.test(v)){msg('Server address must start with https://');return}ls.set(SRV_KEY,v);msg(v?'Smithers server saved on this device':'Smithers server cleared: rules will be used')});
  $('#hOut').addEventListener('click',()=>{try{localStorage.removeItem('auth_'+TOPIC)}catch(e){}msg('Signed out. Opening the host link again signs back in.')});
  const J=linkFor('j',TOPIC,RAWKEY);
@@ -3923,7 +3965,7 @@ function host(){
   if(S.stage===3&&S.sorted)h+=B('sort','Sort again','pri')+B('live','Back to live lines')+B('pulse','Export to Pulse');
   $('#smAct').innerHTML=h;
   const v=top3View();
-  $('#smT3').innerHTML=S.stage===2&&v?'<div class="smt3">'+HK.map(k=>{const l=v[k]||[];return `<label style="--c:${HZ[k].c}"><span class="lt" style="color:var(--c)">${HZ[k].n} going forward</span><select data-fh="${k}"${l.length?'':' disabled'}>${l.map((it,i)=>`<option value="${i}"${it.f?' selected':''}>${i+1}. ${esc(oneLine(it.x,60))}${it.sp?' (Smithers pick)':''}${wordings(it).length?' +'+wordings(it).length+' grouped':''}</option>`).join('')||'<option>No ideas</option>'}</select>${l.length>1?`<div class="smg">${l.slice(1).map((it,r)=>`<button type="button" data-gh="${k}" data-gi="${r+1}">Group ${r+2} with ${r+1}</button>`).join('')}</div>`:''}</label>`}).join('')+'</div>':'';
+  $('#smT3').innerHTML=S.stage===2&&v?'<div class="smt3">'+HK.map(k=>{const l=v[k]||[];return `<label style="--c:${HZ[k].c}"><span class="lt" style="color:var(--c)">${hzs(k)} going forward</span><select data-fh="${k}"${l.length?'':' disabled'}>${l.map((it,i)=>`<option value="${i}"${it.f?' selected':''}>${i+1}. ${esc(oneLine(it.x,60))}${it.sp?' (Smithers pick)':''}${wordings(it).length?' +'+wordings(it).length+' grouped':''}</option>`).join('')||'<option>No ideas</option>'}</select>${l.length>1?`<div class="smg">${l.slice(1).map((it,r)=>`<button type="button" data-gh="${k}" data-gi="${r+1}">Group ${r+2} with ${r+1}</button>`).join('')}</div>`:''}</label>`}).join('')+'</div>':'';
  }
  const hev=e=>{send(e);apply(e);draw()};
  let tab=S.closed?4:(S.welcome||(posted()===0&&S.stage===1&&!S.top3))?0:Math.max(1,Math.min(3,S.stage)),autoDone=false,sentSrv='',dh=null,dState='off',dAt=0,pfRes=null,hmsg='';
@@ -3948,7 +3990,7 @@ function host(){
   if(a==='pulse')$('#xMd').click()});
  $('#smT3').addEventListener('click',async e=>{const b=e.target.closest('[data-gh]');if(!b||busy)return;e.preventDefault();if(await groupTop3(b.dataset.gh,+b.dataset.gi)){draw();smMsg('Grouped on the big screen')}});
  $('#smT3').addEventListener('change',async e=>{const s=e.target.closest('[data-fh]');if(!s||!S.top3)return;const h=s.dataset.fh,i=+s.value;
-  const H={};HK.forEach(k=>H[k]=(S.top3.h[k]||[]).map(it=>({...it,ids:[...(it.ids||[])]})));H[h].forEach((it,k)=>it.f=k===i);const ev=await top3Event(H,S.top3.src,S.top3.note);ev.n=S.top3.n;hev(ev);smMsg(HZ[h].n+' pick updated on the big screen')});
+  const H={};HK.forEach(k=>H[k]=(S.top3.h[k]||[]).map(it=>({...it,ids:[...(it.ids||[])]})));H[h].forEach((it,k)=>it.f=k===i);const ev=await top3Event(H,S.top3.src,S.top3.note);ev.n=S.top3.n;hev(ev);smMsg(hzs(h)+' pick updated on the big screen')});
  onChange=draw;
  document.querySelectorAll('[data-r]').forEach(b=>b.addEventListener('click',()=>{send({t:'round',r:+b.dataset.r});S.round=+b.dataset.r;draw()}));
  $('#hClose').addEventListener('click',()=>{const v=!S.closed;
@@ -3982,12 +4024,12 @@ function host(){
  const status=i=>(i.into?'Merged into: '+(root(i).text):(i.hidden?'Hidden':'On wall'))+(i.star?' (starred)':'')+(i.seed?' (starter)':'');
  $('#xCsv').addEventListener('click',()=>{
   const q=v=>'"'+String(v??'').replace(/"/g,'""')+'"';
-  const rows=[['Horizon','Horizon name','Group','Idea (their words)','Posted by','Stop / supercharge lines','Status','Posted (UK time)']];
+  const rows=[[LCUR?'Box':'Horizon',LCUR?'Box name':'Horizon name','Group','Idea (their words)','Posted by','Stop / supercharge lines','Status','Posted (UK time)']];
   all().forEach(i=>{const r=root(i),h=r.h;rows.push([h,HZ[h].t,r.label||r.text,i.text,i.by?.n||'',i.needs.map(n=>(n.k==='b'?'Boost: ':'Stop: ')+n.text+(n.by?.n?' ('+n.by.n+')':'')).join(' | '),status(i),new Date(i.at*1000).toLocaleString('en-GB',{timeZone:'Europe/London'})])});
   download(`${stamp()} ${slug()} live board.csv`,'text/csv;charset=utf-8','﻿'+rows.map(r=>r.map(q).join(',')).join('\r\n'));msg('CSV downloaded. Opens in Sheets or Excel.')});
  $('#xMd').addEventListener('click',async()=>{
   let t=`${S.title||'Live board'}${S.sub?': '+S.sub:''}\nLive ideas board, ${new Date().toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'})}. ${posted()} ideas posted.\n`;
-  HK.forEach(k=>{const r=roots(k,false);t+=`\n## ${HZ[k].n}: ${HZ[k].t} (${r.length})\n`;r.forEach(i=>{const g=size(i);t+=`- ${starred(i)?'[starred] ':''}${i.label||i.text}${g>1?` (${g} people)`:''}\n`;if(i.label)t+=`  - "${i.text}"\n`;kids(i).filter(x=>!x.hidden).forEach(x=>t+=`  - "${x.text}"\n`);[...i.needs,...kids(i).flatMap(x=>x.needs)].forEach(n=>t+=`  - ${n.k==='b'?'Would supercharge it':'Could stop us'}: ${n.text}${n.by?.n?' ('+n.by.n+')':''}\n`)})});
+  HK.forEach(k=>{const r=roots(k,false);t+=`\n## ${hzl(k)} (${r.length})\n`;r.forEach(i=>{const g=size(i);t+=`- ${starred(i)?'[starred] ':''}${i.label||i.text}${g>1?` (${g} people)`:''}\n`;if(i.label)t+=`  - "${i.text}"\n`;kids(i).filter(x=>!x.hidden).forEach(x=>t+=`  - "${x.text}"\n`);[...i.needs,...kids(i).flatMap(x=>x.needs)].forEach(n=>t+=`  - ${n.k==='b'?'Would supercharge it':'Could stop us'}: ${n.text}${n.by?.n?' ('+n.by.n+')':''}\n`)})});
   const hid=all().filter(i=>i.hidden&&!i.into);if(hid.length){t+=`\n## Parked (${hid.length})\n`;hid.forEach(i=>t+=`- ${i.text}\n`)}
   msg(await copy(t)?'Copied. Paste into Pulse.':'Copy failed')});
  $('#xJson').addEventListener('click',()=>download(`${stamp()} ${slug()} live board.json`,'application/json',backupJSON()));
@@ -4001,7 +4043,7 @@ function host(){
 
  /* ---------- host pages by stage ---------- */
  const timerCtl=()=>{const T=S.timer,left=T?timerLeft():0;return `<div class="panel"><span class="lab">Round timer</span><div class="tools" style="margin-top:8px">${[3,5,10].map(m=>`<button type="button" data-tm="${m}">${m} min</button>`).join('')}${T?`<button type="button" data-tm="${T.s==='pause'?'resume':'pause'}">${T.s==='pause'?'Resume':'Pause'}</button><button type="button" data-tm="plus">+1 minute</button><button type="button" data-tm="end">End timer</button><span class="note js-timer-host">${fmt(left)}${T.s==='pause'?' (paused)':''}</span>`:''}</div></div>`};
- const hcount=()=>HK.map(k=>`${HZ[k].n} ${roots(k,false).length}`).join(' · ');
+ const hcount=()=>HK.map(k=>`${hzs(k)} ${roots(k,false).length}`).join(' · ');
  const newIdeas=()=>S.top3?Math.max(0,posted()-(S.top3.n||0)):0;
  function drawPg(){
   const cur=S.closed?4:S.welcome?0:Math.max(1,Math.min(3,S.stage));
@@ -4097,25 +4139,38 @@ function host(){
 function setup(){
  $('#setup').hidden=false;
  const rec=ls.get('boards',[]);
- const showRec=()=>{$('#recent').hidden=!rec.length;$('#recentN').textContent=rec.length>1?' ('+rec.length+')':'';$('#recentL').innerHTML=rec.map((r,i)=>[r,i]).reverse().map(([r,i])=>`<div class="panel link"><div><div class="lt" style="color:var(--or)">${esc(r.title)} · ${esc(r.made)}</div></div><div class="tools"><a class="btn" target="_blank" rel="noopener" href="${esc(linkFor('h',r.t,r.k,r.title,r.sub,r.p))}">Host</a><a class="btn" target="_blank" rel="noopener" href="${esc(linkFor('s',r.t,r.k,r.title,r.sub))}">Screen</a><button type="button" class="btn" data-cp="${esc(r.t)}" title="Copies the host link. Paste it in Pulse > Sessions > Add to Sessions">Copy for Pulse</button><button type="button" class="btn" data-del="${esc(r.t)}" style="color:#FF8FB1;border-color:rgba(255,143,177,.5)">Delete</button></div></div>`).join('')};showRec();
- $('#recentL').addEventListener('click',async e=>{const c=e.target.closest('[data-cp]');if(c){const r=rec.find(x=>x.t===c.dataset.cp);if(r)toast(await copy(linkFor('h',r.t,r.k,r.title,r.sub,r.p))?'Host link copied. Paste it in Pulse > Sessions':'Copy failed');return}
+ const showRec=()=>{$('#recent').hidden=!rec.length;$('#recentN').textContent=rec.length>1?' ('+rec.length+')':'';$('#recentL').innerHTML=rec.map((r,i)=>[r,i]).reverse().map(([r,i])=>`<div class="panel link"><div><div class="lt" style="color:var(--or)">${esc(r.title)} · ${esc(r.made)}</div></div><div class="tools"><a class="btn" target="_blank" rel="noopener" href="${esc(linkFor('h',r.t,r.k,r.title,r.sub,r.p,r.L))}">Host</a><a class="btn" target="_blank" rel="noopener" href="${esc(linkFor('s',r.t,r.k,r.title,r.sub,'',r.L))}">Screen</a><button type="button" class="btn" data-cp="${esc(r.t)}" title="Copies the host link. Paste it in Pulse > Sessions > Add to Sessions">Copy for Pulse</button><button type="button" class="btn" data-del="${esc(r.t)}" style="color:#FF8FB1;border-color:rgba(255,143,177,.5)">Delete</button></div></div>`).join('')};showRec();
+ $('#recentL').addEventListener('click',async e=>{const c=e.target.closest('[data-cp]');if(c){const r=rec.find(x=>x.t===c.dataset.cp);if(r)toast(await copy(linkFor('h',r.t,r.k,r.title,r.sub,r.p,r.L))?'Host link copied. Paste it in Pulse > Sessions':'Copy failed');return}
   const b=e.target.closest('[data-del]');if(!b)return;const i=rec.findIndex(r=>r.t===b.dataset.del);if(i<0)return;const r=rec[i];
   if(!confirm('Delete "'+(r.title||'this board')+'" ('+r.made+') from this list?\n\nThis only removes the saved links on this device. Copy the host link first if you may need it again. Anyone who already has a link can still open the board until the relay forgets it (about 12 hours).'))return;
   rec.splice(i,1);ls.set('boards',rec);showRec();toast('Board deleted from this list')});
  let cur=null;
+ const saved=()=>ls.get('lbpresets',[]);
+ const opts=()=>{const sv=saved();$('#fpre').innerHTML=Object.entries(PRESETS).map(([k,v])=>`<option value="${k}">${esc(v.name)}</option>`).join('')+sv.map((v,i)=>`<option value="my${i}">${esc(v.name)} (saved)</option>`).join('')};
+ const CO=Object.entries(COLS).map(([n,c])=>`<option value="${c}">${n[0].toUpperCase()+n.slice(1)}</option>`).join('');
+ [1,2,3].forEach(i=>{$('#bc'+i).innerHTML=CO});
+ const fill=L=>{[1,2,3].forEach(i=>{const z=L.hz[i-1];$('#bn'+i).value=z.n;$('#bt'+i).value=z.t;if(![...$('#bc'+i).options].some(o=>o.value.toLowerCase()===z.c.toLowerCase()))$('#bc'+i).insertAdjacentHTML('beforeend',`<option value="${z.c}">Custom</option>`);$('#bc'+i).value=z.c;$('#bq'+i).value=z.q;$('#bq'+i).dataset.x=z.x||''});
+  $('#wst').value=L.w.st;$('#wsc').value=L.w.sc;$('#wty').value=L.w.ty};
+ const presetL=key=>{if(key.startsWith('my'))return cleanL(saved()[+key.slice(2)].L);const P=PRESETS[key];
+  return {hz:P.hz.map((z,i)=>({n:z[0],t:z[1],c:z[2],q:P.old?HZP0['H'+(i+1)].p:'What would you put under '+z[1]+'?',x:P.old?HZP0['H'+(i+1)].x:'e.g. Your idea'})),w:{st:'What would get in the way of {topic}?',sc:'How would you supercharge {topic}?',ty:''},hd:'',sh:''}};
+ const readL=()=>({hd:$('#fs').value,sh:$('#fsh').value,hz:[1,2,3].map(i=>({n:$('#bn'+i).value,t:$('#bt'+i).value,c:$('#bc'+i).value,q:$('#bq'+i).value,x:$('#bq'+i).dataset.x||'e.g. Your idea'})),w:{st:$('#wst').value,sc:$('#wsc').value,ty:$('#wty').value}});
+ const pick=()=>{const k=$('#fpre').value;fill(presetL(k));$('#fpDel').hidden=!k.startsWith('my')};
+ opts();pick();$('#fpre').addEventListener('change',pick);
+ $('#fpSave').addEventListener('click',()=>{const nm=clip(prompt('Name this preset'),40);if(!nm)return;const sv=saved();sv.push({name:nm,L:cleanL(readL())});ls.set('lbpresets',sv);opts();$('#fpre').value='my'+(sv.length-1);$('#fpDel').hidden=false;toast('Preset saved on this device')});
+ $('#fpDel').addEventListener('click',()=>{const k=$('#fpre').value;if(!k.startsWith('my')||!confirm('Delete this saved preset?'))return;const sv=saved();sv.splice(+k.slice(2),1);ls.set('lbpresets',sv);opts();pick()});
  $('#fp').value=rand(4)+'-'+rand(4);$('#fv').value=smithersServer();
  $('#newf').addEventListener('submit',async e=>{e.preventDefault();
   const btn=e.submitter||$('#newf button');btn.disabled=true;btn.textContent='Creating...';
   await ownCheck();
   TOPIC='ffldn-'+rand(14);const k=b64u.enc(crypto.getRandomValues(new Uint8Array(16)));await useKey(k);
-  const title=clip($('#ft').value,60),sub=clip($('#fs').value,60),pw=clip($('#fp').value,40);
+  const L=cleanL(readL()),title=clip($('#ft').value,60),sub=clip($('#fs').value,60),pw=clip($('#fp').value,40);
   const srv=clip($('#fv').value,200);if(srv&&/^https?:\/\//i.test(srv))ls.set(SRV_KEY,srv);
-  send({t:'cfg',title,sub,ph:await passHash(pw)});send({t:'round',r:1});send({t:'stage',s:1});
+  send({t:'cfg',title,sub,L,ph:await passHash(pw)});send({t:'round',r:1});send({t:'stage',s:1});
   HK.forEach((h,n)=>{const text=clip($('#fs'+(n+1)).value,140);if(text.length>1)send({t:'idea',id:rand(10),h,text,seed:true})});
-  cur={J:linkFor('j',TOPIC,k),S:linkFor('s',TOPIC,k,title,sub),H:linkFor('h',TOPIC,k,title,sub,pw),title,pw};$('#mPass').textContent=pw;
+  cur={J:linkFor('j',TOPIC,k),S:linkFor('s',TOPIC,k,title,sub,'',L),H:linkFor('h',TOPIC,k,title,sub,pw,L),title,pw};$('#mPass').textContent=pw;
   [['S','lS','oS'],['H','lH','oH'],['J','lJ','oJ']].forEach(([x,l,o])=>{$('#'+l).textContent=cur[x];$('#'+o).href=cur[x]});
   $('#qrS').innerHTML=qrSvg(cur.J);$('#made').hidden=false;
-  rec.push({t:TOPIC,k,title,sub,p:pw,made:new Date().toLocaleDateString('en-GB')});ls.set('boards',rec);showRec();
+  rec.push({t:TOPIC,k,title,sub,L,p:pw,made:new Date().toLocaleDateString('en-GB')});ls.set('boards',rec);showRec();
   btn.disabled=false;btn.textContent='Create another board';
   $('#made').scrollIntoView({behavior:'smooth'});
  });
@@ -4126,10 +4181,10 @@ function setup(){
 /* ---------- route ---------- */
 let HOSTPASS='';
 (async()=>{
- const m=/^#([jsh])\.([a-z0-9-]{8,64})\.([A-Za-z0-9_-]{20,})(?:\.([A-Za-z0-9_-]{2,800}))?$/.exec(location.hash);
+ const m=/^#([jsh])\.([a-z0-9-]{8,64})\.([A-Za-z0-9_-]{20,})(?:\.([A-Za-z0-9_-]{2,3200}))?$/.exec(location.hash);
  if(!m){setup();return}
  TOPIC=m[2];await useKey(m[3]);
- if(m[4])try{const [t,u,p,v]=JSON.parse(new TextDecoder().decode(b64u.dec(m[4])));apply({t:'cfg',title:t,sub:u});if(m[1]==='h'&&p)HOSTPASS=clip(p,40);if(m[1]==='h'&&typeof v==='string'&&/^https?:\/\//i.test(v))ls.set(SRV_KEY,clip(v,200).replace(/\/+$/,'')) /* Pulse Sessions passes the Smithers server address in the host link */}catch(e){}
+ if(m[4])try{const [t,u,p,v,LL]=JSON.parse(new TextDecoder().decode(b64u.dec(m[4])));apply({t:'cfg',title:t,sub:u,L:LL});if(m[1]==='h'&&p)HOSTPASS=clip(p,40);if(m[1]==='h'&&typeof v==='string'&&/^https?:\/\//i.test(v))ls.set(SRV_KEY,clip(v,200).replace(/\/+$/,'')) /* Pulse Sessions passes the Smithers server address in the host link */}catch(e){}
  ({j:phone,s:screen,h:host})[m[1]]();
 })();
 addEventListener('hashchange',()=>location.reload());
