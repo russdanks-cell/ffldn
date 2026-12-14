@@ -537,6 +537,33 @@ label{display:block;margin:0 0 6px}
 .stage .beta .srv{font-size:12px}
 .stage .ffmark{bottom:14px}
 .stage .hostin{bottom:2px}
+/* Brief 3 (Russ 14 Dec): top row = session name pill + current stage pill + LIVE. One line footer like the feedback board. Smithers behind an orange S bottom right that flips out. Columns use the freed space. */
+.stage .prog{width:926px;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.stage .prog .sesp{grid-column:1;display:block;height:28px;line-height:26px;box-sizing:border-box;border-radius:999px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.3);font:800 11px/26px Inter,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#fff;padding:0 14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-align:center}
+.stage .prog .st{grid-column:2 / span 2}
+.stage .sfoot,.stage[data-v] .sfoot{display:none!important}
+.stage .ffmark,.stage .hostin{display:none!important}
+.stage .beta{left:72px;width:926px;bottom:14px;transform:none;gap:16px;color:#fff;font:800 13px/1 Inter,sans-serif;letter-spacing:.16em}
+.stage .beta>i{display:none}
+.stage .beta .bF{width:17px;height:24px}
+.stage .beta .bw{font:800 17px/1 Inter,sans-serif;letter-spacing:.24em;color:#fff}
+.stage .beta .bp{font:800 10px/1 Inter,sans-serif;letter-spacing:.2em;padding:4px 10px;border:1px solid #8FA3BF;background:transparent;color:#8FA3BF}
+.stage .beta .bv{font:600 13px/1 Inter,sans-serif;letter-spacing:.06em;color:#8FA3BF}
+.stage .beta .srv{font:800 13px/1 Inter,sans-serif;letter-spacing:.16em;text-transform:uppercase;gap:7px}
+.stage .beta .srv .sdot{width:8px;height:8px}
+.stage .beta .srv.busy{color:#86EFAC}.stage .beta .srv.busy .sdot{width:9px;height:9px;animation:smpl 1.2s ease-in-out infinite}
+@keyframes smpl{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.6);opacity:.45}}
+.stage .smbtn{position:absolute;left:1174px;top:672px;width:34px;height:34px;min-height:0;padding:0;border-radius:10px;background:var(--or);color:#001122;border:0;display:flex;align-items:center;justify-content:center;font:900 17px/1 Inter,sans-serif;box-shadow:0 0 0 4px rgba(243,147,37,.18);transition:transform .35s,opacity .35s;z-index:6;cursor:pointer}
+.stage .smbtn.flip{transform:perspective(500px) rotateY(90deg);opacity:0;pointer-events:none}
+.stage .smc{right:72px;bottom:14px;transform-origin:100% 100%;transform:perspective(500px) rotateY(-90deg) scale(.527);opacity:0;pointer-events:none;transition:transform .35s,opacity .35s;z-index:7}
+.stage .smc.open{transform:perspective(500px) rotateY(0) scale(.527);opacity:1;pointer-events:auto}
+.smc .smx{border:0;background:none;min-height:0;padding:2px 8px;color:#8FA3BF;font:400 30px/1 Inter,sans-serif;cursor:pointer}
+.stage .v1 .grid{height:594px}
+.stage[data-v="2"] .v2{height:602px}
+.stage .xc{height:510px}
+.snap .smbtn{display:none!important}
+.stage:has(.smc.open) .v1 .grid{height:552px}.stage:has(.smc.open) .v2{height:560px}.stage:has(.smc.open) .xc{height:468px}/* while the Smithers box is open the columns stop above it */
+@media (prefers-reduced-motion:reduce){.stage .smbtn,.stage .smc{transition:none}.stage .beta .srv.busy .sdot{animation:none}}
 </style>
 </head>
 <body>
@@ -621,6 +648,7 @@ label{display:block;margin:0 0 6px}
   <div class="sfoot" id="sFoot"></div>
   <div class="ffmark"><span class="F"></span><span class="fw" style="color:#fff">Future Factory</span></div>
   <aside class="smc" id="smc" aria-label="Smithers facilitator" hidden></aside>
+  <button class="smbtn" id="smBtn" type="button" aria-label="Smithers (host only)">S</button>
   <button class="hostin" id="hostIn" type="button">Host sign in</button>
   <div class="beta"><i></i><span class="F bF"></span><span class="bw">LIVEBOARDS</span><span class="bp">BETA</span><i></i></div>
   <div class="welcome" id="welcome" hidden></div>
@@ -3244,7 +3272,8 @@ const phonesNow=()=>[...PEOPLE.values()].filter(p=>p.r==='p'&&ageOf(p)<4*60000);
 /* ---------- server status light: green online, amber on backup server, red offline ---------- */
 let SRV='backup';
 const SRVT={online:['Server online','Online','ok'],backup:['On backup server','Backup','warn'],off:['Offline, reconnecting','Offline','bad']};
-function paintSrv(state){const s=state||SRV,x=SRVT[s];document.querySelectorAll('.js-srv').forEach(el=>{el.className='srv js-srv '+x[2];el.lastElementChild.textContent=el.hasAttribute('data-short')?x[1]:x[0]})}
+const SRVB={online:'Smithers online',backup:'Smithers on backup',off:'Offline, reconnecting'};/* Brief 3: big screen footer words, same as the feedback board */
+function paintSrv(state){const s=state||SRV,x=SRVT[s];document.querySelectorAll('.js-srv').forEach(el=>{if(el.hasAttribute('data-big')){if(window.SMBUSY){el.className='srv js-srv busy';el.lastElementChild.textContent='Smithers sorting';return}el.className='srv js-srv '+x[2];el.lastElementChild.textContent=SRVB[s];return}el.className='srv js-srv '+x[2];el.lastElementChild.textContent=el.hasAttribute('data-short')?x[1]:x[0]})}
 async function srvCheck(){
  let s='off';const srv=smithersServer();let up=false;
  if(srv){try{const r=await fetch(srv+'/live-board/status',{signal:tmo(4000),cache:'no-store'});up=r.ok}catch(_){}}
@@ -3522,8 +3551,9 @@ function screen(){
  }
 
  /* Smithers corner card */
+ function openSm(v){$('#smc').classList.toggle('open',!!v);$('#smBtn').classList.toggle('flip',!!v);$('#smBtn').setAttribute('aria-expanded',v?'true':'false')}
  function drawCard(){
-  const c=$('#smc');c.hidden=!host;stage.classList.toggle('isHost',host);if(!host)return;
+  const c=$('#smc');c.hidden=!host;stage.classList.toggle('isHost',host);{const b=!!job;if(window.SMBUSY!==b){window.SMBUSY=b;paintSrv()}}if(!host){openSm(false);return}
   const v=S.stage,run=job?`${IC.spark}Running, ${job.left}s left`:null;
   const B=(a,label,cls='')=>`<button class="fb ${cls}" type="button" data-s="${a}">${label}</button>`;
   let lab='Host only',bt='';
@@ -3531,7 +3561,7 @@ function screen(){
   if(v===2){const vt=S.vote.o&&S.cand;lab=vt?'Voting':'Your call';bt=vt?B('closevotes',run||IC.spark+'Close votes, run Smithers','pri')+B('wall','Back to all ideas','wh'):B('wall','Back to all ideas','wh')+B('top3',run||'Run Smithers again')+B('reset','Reset to Smithers')+B('drive',IC.dl+'Save to Drive','or')}
   if(v===3&&!S.sorted){lab='Excite';bt=B('sort',run||IC.spark+'Smithers: sort it','pri')+B('spot',IC.spot+(picking?'Pick a line':'Spotlight a line'))+B('back3','Back to top 3')+B('drive',IC.dl+'Save to Drive','or')}
   if(v===3&&S.sorted){lab='Sorted';bt=B('sort',run||'Sort again','pri')+B('live','Back to live lines')+B('pulse','Export to Pulse')+B('drive',IC.dl+'Save to Drive','or')}
-  c.innerHTML=`<div class="hd"><div style="display:flex;align-items:center;gap:8px"><span class="sm${job?' halo':''}" aria-hidden="true">S</span><span class="smn">Smithers</span></div><span class="lt" style="color:${v===1?'var(--dim)':'var(--or)'};letter-spacing:.1em">${lab}</span></div><div class="bt">${bt}</div>`;
+  c.innerHTML=`<div class="hd"><div style="display:flex;align-items:center;gap:8px"><span class="sm${job?' halo':''}" aria-hidden="true">S</span><span class="smn">Smithers</span></div><span style="display:flex;align-items:center;gap:4px"><span class="lt" style="color:${v===1?'var(--dim)':'var(--or)'};letter-spacing:.1em">${lab}</span><button type="button" class="smx" data-s="close" aria-label="Close Smithers">&times;</button></span></div><div class="bt">${bt}</div>`;
  }
 
  let swapH=null;
@@ -3539,8 +3569,8 @@ function screen(){
  function draw(){
   document.querySelectorAll('.js-live').forEach(el=>pill(el,live));
   stage.dataset.v=S.stage;stage.dataset.sorted=S.sorted?'1':'0';
-  $('#sProg').innerHTML=STG.map((s,i)=>{const tg=host?'button':'div';return `<${tg} class="st${S.stage===i+1?' on':''}"${host?` type="button" data-stage="${i+1}" aria-label="Go to ${s.n}"`:''} style="--sc:${s.c}"><b>${s.n}</b><span>// ${s.s}</span></${tg}>`}).join('');
-  const hd0=S.sub||S.title;{/* C86: one centred line, the parts joined by a small orange dot (no stray // marks) */const fp=[];if(S.stage===1){if(hd0)fp.push(esc(hd0));if(hd0&&S.title&&S.sub&&LCUR&&LCUR.sh)fp.push(esc(LCUR.sh));fp.push('Human-led strategy. <b>AI empowered.</b>')}else{if(hd0)fp.push(esc(hd0));if(LCUR&&LCUR.sh)fp.push(esc(LCUR.sh))}$('#sFoot').innerHTML=fp.map(x=>`<span>${x}</span>`).join('<i class="fsep" aria-hidden="true"></i>')}
+  const hd0=S.sub||S.title;
+  {/* Brief 3: session name pill, then only the current stage */const cs=STG[(S.stage||1)-1]||STG[0],nm=[hd0,(hd0&&LCUR&&LCUR.sh)?LCUR.sh:''].filter(Boolean).join(' · ')||'Live session';$('#sProg').innerHTML=`<div class="sesp" title="${esc(nm)}">${esc(nm)}</div><div class="st on" style="--sc:${cs.c}"><b>${cs.n}</b><span>// ${cs.s}</span></div>`}{/* C86: one centred line, the parts joined by a small orange dot (no stray // marks) */const fp=[];if(S.stage===1){if(hd0)fp.push(esc(hd0));if(hd0&&S.title&&S.sub&&LCUR&&LCUR.sh)fp.push(esc(LCUR.sh));fp.push('Human-led strategy. <b>AI empowered.</b>')}else{if(hd0)fp.push(esc(hd0));if(LCUR&&LCUR.sh)fp.push(esc(LCUR.sh))}$('#sFoot').innerHTML=fp.map(x=>`<span>${x}</span>`).join('<i class="fsep" aria-hidden="true"></i>')}
   document.querySelectorAll('.js-count').forEach(e=>e.textContent=posted());
   const first=[...S.ideas.values()].filter(i=>!i.seed&&alive(i)&&i.by&&i.by.n).sort((a,b)=>(a.at||0)-(b.at||0))[0];
   $('#sFirst').textContent=first?first.by.n:"Who's first?";$('#sFirst').classList.toggle('wait',!first);
@@ -3724,7 +3754,7 @@ function screen(){
   try{
    const lib=await loadSnap();
    stage.classList.add('snap');const tf=stage.style.transform,ps=stage.style.cssText;stage.style.transform='none';stage.style.left='0';stage.style.top='0';
-   let blob;try{blob=await lib.toBlob(stage,{width:1280,height:720,pixelRatio:2,cacheBust:true,filter:n=>!(n.classList&&(n.classList.contains('hostonly')||n.classList.contains('smc')||n.classList.contains('hostin')||n.classList.contains('utoast')||n.classList.contains('stoast')||n.classList.contains('pickbar')))})}
+   let blob;try{blob=await lib.toBlob(stage,{width:1280,height:720,pixelRatio:2,cacheBust:true,filter:n=>!(n.classList&&(n.classList.contains('hostonly')||n.classList.contains('smc')||n.classList.contains('hostin')||n.classList.contains('smbtn')||n.classList.contains('utoast')||n.classList.contains('stoast')||n.classList.contains('pickbar')))})}
    finally{stage.style.cssText=ps;stage.style.transform=tf;stage.classList.remove('snap')}
    if(!blob)throw new Error('no image');
    if(dir){const fh=await dir.getFileHandle(name,{create:true});const w=await fh.createWritable();await w.write(blob);await w.close();toast('Saved to your Drive folder: '+name)}
@@ -3748,7 +3778,8 @@ function screen(){
   if(v){const p=document.createElement('div');p.className='pickbar';p.innerHTML=`<span>Tap ${S.stage===3?'a line':'an idea'} to spotlight it</span><button type="button">Cancel</button>`;ovs.appendChild(p);p.querySelector('button').addEventListener('click',()=>setPicking(false))}
   draw()}
 
- $('#smc').addEventListener('click',e=>{const b=e.target.closest('[data-s]');if(!b)return;const a=b.dataset.s;
+ $('#smBtn').addEventListener('click',()=>{if(!host){login();return}openSm(true)});
+ $('#smc').addEventListener('click',e=>{const b=e.target.closest('[data-s]');if(!b)return;const a=b.dataset.s;if(a==='close'){openSm(false);return}
   if(job&&(a==='top3'||a==='dx'||a==='sort'))return;
   ({top3:runTop3,closevotes:closeVotes,dx:runDx,sort:runSort,spot:()=>setPicking(!picking),refresh:()=>{flush();location.reload()},delall:askDeleteAll,wall:()=>goStage(1),back3:()=>{if(S.sorted)ev({t:'sorted',v:false});goStage(2)},live:()=>ev({t:'sorted',v:false}),drive:saveDrive,pulse:exportPulse,
    reset:()=>{const o=ls.get('t3o_'+TOPIC,null);if(o&&o.h){ev(o);toast('Back to Smithers\' picks')}else runTop3()}})[a]?.()});
@@ -3792,7 +3823,7 @@ function screen(){
  addEventListener('storage',e=>{if(e.key==='auth_'+TOPIC){host=isAuthed();draw()}});
  onClear=()=>{drawn.clear()};
 
- decorate(stage,true);paintSrv();
+ decorate(stage,true);stage.querySelectorAll('.beta .js-srv').forEach(e=>e.setAttribute('data-big',''));paintSrv();
  startBeats('s',ls.get('us_'+TOPIC)||(()=>{const u=rand(10);ls.set('us_'+TOPIC,u);return u})(),()=>'',()=>false);
  watchPresence();onPeople=()=>{if(S.welcome||(S.stage===2&&S.vote.o))draw()};
  setInterval(srvCheck,15000);setInterval(()=>{if(S.stage===3&&!S.sorted&&!S.focus&&!S.spot&&!S.welcome){rot++;draw()}},6000);
