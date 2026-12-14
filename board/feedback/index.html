@@ -86,11 +86,6 @@ input:focus-visible,select:focus-visible,button:focus-visible{outline:2px solid 
 #newW{position:absolute;left:18px;right:18px;top:16px;height:50px;border:1px dashed rgba(255,255,255,.28);border-radius:12px;display:flex;align-items:center;justify-content:center;overflow:hidden;padding:0 8px}
 #newW span{font-size:30px;font-weight:900;color:#8FA3BF;line-height:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #newC .k{position:absolute;left:0;right:0;top:84px;text-align:center;font:800 11px/1 Inter,sans-serif;letter-spacing:.2em;color:var(--or)}
-#foot{position:absolute;left:48px;width:964px;bottom:14px;display:flex;align-items:center;justify-content:center;gap:16px;font:800 13px/1 Inter,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#fff}
-#foot .F{width:17px;height:24px}
-#foot .lb{font-size:17px;letter-spacing:.24em}
-#foot .bp{border:1px solid var(--mute);border-radius:999px;padding:4px 10px;font-size:10px;letter-spacing:.2em;color:var(--mute)}
-#foot .v{font-weight:600;color:var(--mute);letter-spacing:.06em}
 .sst{display:inline-flex;align-items:center;gap:7px;color:var(--gr)}
 .sst i{width:8px;height:8px;border-radius:50%;background:var(--gr);display:inline-block}
 .sst.warn{color:#FFC27A}.sst.warn i{background:var(--or)}
@@ -207,6 +202,19 @@ table.wt{width:100%;border-collapse:collapse;font:500 14px Inter,sans-serif}
 #setup h1{font-family:Archivo,sans-serif;font-stretch:68%;font-weight:900;font-size:56px;line-height:.9;text-transform:uppercase;margin:10px 0 8px}
 #setup h1 span{color:var(--or)}
 #setup .f{display:grid;gap:6px;margin-top:14px}
+/* Feedback batch (Russ 14 Dec, item 7): same small footer as the Live Board host controls page, on every page */
+.beta{display:flex;align-items:center;justify-content:center;gap:7px;white-space:nowrap;color:#8FA3BF;font:600 9px/1 Inter,sans-serif;letter-spacing:.18em;text-transform:uppercase}
+.beta>i{flex:0 0 18px;width:18px;height:1px;background:linear-gradient(90deg,transparent,rgba(143,163,191,.65))}.beta>i:last-child{background:linear-gradient(90deg,rgba(143,163,191,.65),transparent)}
+.beta .bF{width:11px;height:15px;filter:drop-shadow(0 0 3px var(--or))}
+.beta .bw{font:900 13px/1 Archivo,sans-serif;font-stretch:62%;letter-spacing:.18em;color:#C6CBDE}
+.beta .bp{font:800 8px/1 Inter,sans-serif;letter-spacing:.22em;padding:2px 7px;border-radius:999px;border:1px solid rgba(143,163,191,.45);background:rgba(143,163,191,.08)}
+.beta .bv{font:600 9px/1 Inter,sans-serif;letter-spacing:.14em}
+.pbeta{margin:22px 0 0}
+#foot.beta{position:absolute;left:48px;width:964px;bottom:20px;gap:7px;font:600 9px/1 Inter,sans-serif;letter-spacing:.18em;color:#8FA3BF}
+#foot .sst{font:700 9px/1 Inter,sans-serif;letter-spacing:.18em;text-transform:uppercase;gap:5px;margin-left:3px}
+#foot .sst i{width:6px;height:6px}#foot .sst.busy i{width:7px;height:7px}
+.pdate{margin-top:auto;padding-top:18px;text-align:center;font:600 10px/1.4 Inter,sans-serif;letter-spacing:.04em;color:var(--dim)}
+.pdate+.pbeta{margin-top:8px}
 </style>
 </head>
 <body class="bg">
@@ -234,6 +242,7 @@ table.wt{width:100%;border-collapse:collapse;font:500 14px Inter,sans-serif}
   <div class="srow"><button type="button" class="btn pri" id="cpHost">Copy host link for Pulse Sessions</button><button type="button" class="btn" id="cpAll">Copy all links</button><a class="btn" id="oS" target="_blank" rel="noopener">Open big screen</a><a class="btn" id="oH" target="_blank" rel="noopener">Open host</a></div>
  </div>
  <div id="recW" class="panel" style="margin-top:16px" hidden><div class="lt">Word clouds made on this device</div><div id="rec" class="links"></div></div>
+ <div class="beta pbeta"><i></i><span class="F bF" role="img" aria-label="Future Factory"></span><span class="bw">LIVEBOARDS</span><span class="bp">BETA</span><span class="bv">V2.4</span><i></i></div>
 </main>
 
 <!-- big screen -->
@@ -249,7 +258,7 @@ table.wt{width:100%;border-collapse:collapse;font:500 14px Inter,sans-serif}
   <div class="card" id="qrC"><div id="qrBox"></div><div class="k">SCAN TO JOIN</div><div class="s">Add a word from your phone</div></div>
   <div class="card" id="addC"><div class="d" id="addN">0</div><div class="k">WORDS ADDED</div></div>
   <div class="card" id="newC"><div id="newW" class="d"><span id="newT">&nbsp;</span></div><div class="k">NEWEST WORD</div></div>
-  <div id="foot"><span class="F" role="img" aria-label="Future Factory"></span><span class="lb">LiveBoards</span><span class="bp">Beta</span><span class="v">V2.4</span><span class="sst" id="sst"><i></i><span>Smithers online</span></span></div>
+  <div id="foot" class="beta"><i></i><span class="F bF" role="img" aria-label="Future Factory"></span><span class="bw">LIVEBOARDS</span><span class="bp">BETA</span><span class="bv">V2.4</span><span class="sst" id="sst"><i></i><span>Smithers online</span></span><i></i></div>
    <button type="button" id="sBtn" aria-label="Open Smithers (host only)">S</button>
   <div id="sBox" role="dialog" aria-label="Smithers">
    <div class="hd"><span class="s">S</span>SMITHERS<span class="ho">HOST ONLY</span><button type="button" class="x" id="sX" aria-label="Close Smithers">×</button></div>
@@ -311,7 +320,7 @@ table.wt{width:100%;border-collapse:collapse;font:500 14px Inter,sans-serif}
     </section>
    </div>
   </div>
-  <div class="hfoot"><b>LiveBoards</b> (beta) V2.4 by Future Factory LDN</div>
+  <div class="beta pbeta"><i></i><span class="F bF" role="img" aria-label="Future Factory"></span><span class="bw">LIVEBOARDS</span><span class="bp">BETA</span><span class="bv">V2.4</span><i></i></div>
  </div>
 </div>
 
@@ -334,7 +343,8 @@ table.wt{width:100%;border-collapse:collapse;font:500 14px Inter,sans-serif}
   <div><div class="d" id="pW" style="color:var(--gr)">0</div><div class="lt" style="margin-top:4px">Words</div></div>
   <div><div class="d" id="pJ" style="color:var(--pu)">0</div><div class="lt" style="margin-top:4px">Joined</div></div>
  </section>
- <div class="pfoot"><span><b>LiveBoards</b> (beta) by Future Factory LDN<br><span id="pDate"></span></span><span class="F" role="img" aria-label="Future Factory"></span></div>
+ <div class="pdate" id="pDate"></div>
+ <div class="beta pbeta"><i></i><span class="F bF" role="img" aria-label="Future Factory"></span><span class="bw">LIVEBOARDS</span><span class="bp">BETA</span><span class="bv">V2.4</span><i></i></div>
 </main>
 
 <div class="toast" id="toast" role="status" hidden></div>

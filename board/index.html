@@ -564,6 +564,43 @@ label{display:block;margin:0 0 6px}
 .snap .smbtn{display:none!important}
 .stage:has(.smc.open) .v1 .grid{height:552px}.stage:has(.smc.open) .v2{height:560px}.stage:has(.smc.open) .xc{height:468px}/* while the Smithers box is open the columns stop above it */
 @media (prefers-reduced-motion:reduce){.stage .smbtn,.stage .smc{transition:none}.stage .beta .srv.busy .sdot{animation:none}}
+/* Feedback batch (Russ 14 Dec, items 1 to 9) */
+/* 6: LIVE pill outline stays still on every page; only the dot pulses */
+.livepill,.stage .livepill{animation:none!important;box-shadow:none}
+.livepill:not(.off) .livedot{animation:haloT 2s ease-out infinite}
+/* 1: Agitate box headings take two lines in every box, so the first card starts on the same line */
+.stage .v1 .colt{height:1.9em;overflow:hidden;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow-wrap:anywhere}
+/* 2 + 3: Innovate box label gets two lines in every box; Top x of y has its own space on the right, one line */
+.stage .v2 .colh{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;height:28px;margin-bottom:10px}
+.stage .v2 .colh .lt{flex:1 1 auto;min-width:0;line-height:14px;height:28px;max-height:28px;overflow:hidden;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2}
+.stage .v2 .colh .n{flex:none;white-space:nowrap;line-height:14px;padding-left:4px}
+/* 4: Smithers pick pill smaller */
+.stage .t3 .ttag{font:800 7.5px/1 Inter,sans-serif;letter-spacing:.12em;padding:2px 6px;margin-top:5px}
+/* 5: Going to take-off bar in its own row under the boxes; boxes shorten to make room */
+.stage:has(#goBar:not([hidden]))[data-v="2"] .v2{height:546px}
+.stage .gobar{top:604px;bottom:auto;left:72px;right:72px;height:46px;box-sizing:border-box;padding:0 6px 0 16px;gap:14px}
+.stage .gobar>.lt{flex:none;white-space:nowrap;line-height:1}
+.stage .gobar button{min-height:34px;height:34px;padding:0 16px;font-size:13px;flex:none}
+.stage:has(.smc.open):has(#goBar:not([hidden]))[data-v="2"] .v2{height:504px}
+.stage:has(.smc.open) .gobar{top:562px;right:72px}
+/* 8 + 9: Excite label gets two lines in every card; idea title sentence case, smaller and lighter (like Innovate), two lines in every card */
+.stage .xc .nh{align-items:flex-start!important;min-height:28px}
+.stage .xc .nh .num{line-height:14px}
+.stage .xc .nh .lt{line-height:14px;max-height:28px;overflow:hidden;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;min-width:0}
+.stage .xc .tt,.stage .nc .tt{font:700 17px/1.3 Inter,sans-serif;font-stretch:100%;text-transform:none;letter-spacing:0;height:2.6em;overflow:hidden;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;flex:none}
+.stage .xc .from{min-height:14px}
+.stage .nc .nh{align-items:flex-start;min-height:28px}.stage .nc .nh .lt{line-height:14px;max-height:28px;overflow:hidden;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;min-width:0}
+.stage .xfocus .fh .tt{font:700 24px/1.25 Inter,sans-serif;font-stretch:100%;text-transform:none}
+/* 7: big screen footer at the host controls page size: thin lines, small F, LIVEBOARDS, BETA, V2.4, then Smithers status */
+.stage .beta{left:72px;width:926px;bottom:20px;transform:none;gap:7px;color:#8FA3BF;font:600 9px/1 Inter,sans-serif;letter-spacing:.18em}
+.stage .beta>i,.stage .beta>i:first-child,.stage .beta>i:last-child{display:block;flex:0 0 18px;width:18px;height:1px}
+.stage .beta .bF{width:11px;height:15px}
+.stage .beta .bw{font:900 13px/1 Archivo,sans-serif;font-stretch:62%;letter-spacing:.18em;color:#C6CBDE}
+.stage .beta .bp{font:800 8px/1 Inter,sans-serif;letter-spacing:.22em;padding:2px 7px;border:1px solid rgba(143,163,191,.45);background:rgba(143,163,191,.08);color:#8FA3BF}
+.stage .beta .bv{font:600 9px/1 Inter,sans-serif;letter-spacing:.14em;color:#8FA3BF}
+.stage .beta .srv{font:700 9px/1 Inter,sans-serif;letter-spacing:.18em;text-transform:uppercase;gap:5px;margin-left:3px}
+.stage .beta .srv .sdot{width:6px;height:6px}
+.stage .beta .srv.busy .sdot{width:7px;height:7px}
 </style>
 </head>
 <body>
@@ -3551,7 +3588,7 @@ function screen(){
  }
 
  /* Smithers corner card */
- function openSm(v){$('#smc').classList.toggle('open',!!v);$('#smBtn').classList.toggle('flip',!!v);$('#smBtn').setAttribute('aria-expanded',v?'true':'false')}
+ function openSm(v){$('#smc').classList.toggle('open',!!v);$('#smBtn').classList.toggle('flip',!!v);$('#smBtn').setAttribute('aria-expanded',v?'true':'false');/* columns change height: refit the cards so none is cut off at the top */document.querySelectorAll('#sCols .cards').forEach(c=>{c.scrollTop=0;for(let d=0;d<=3;d++){c.dataset.d=d;if(c.scrollHeight<=c.clientHeight+1)break}c.scrollTop=0})}
  function drawCard(){
   const c=$('#smc');c.hidden=!host;stage.classList.toggle('isHost',host);{const b=!!job;if(window.SMBUSY!==b){window.SMBUSY=b;paintSrv()}}if(!host){openSm(false);return}
   const v=S.stage,run=job?`${IC.spark}Running, ${job.left}s left`:null;
@@ -3597,7 +3634,7 @@ function screen(){
      sw=`<div class="swapl hostonly"><span class="lt" style="color:#7FD4E8;font-size:10px">Swap in, and send it forward</span>${opts.map(({r,k})=>`<button type="button" data-t="swapin" data-h="${h}" data-id="${esc(r.id)}">${esc(oneLine(r.label||r.text,70))}<span>· ${esc(r.by?.n||'')}${k!==h?' · '+k:''}</span></button>`).join('')||'<span class="lnone">No other ideas to swap in.</span>'}</div>`}
     return `<section class="col" style="--c:${HZ[h].c}"><div class="colh"><span class="lt" style="color:var(--c)">${hzl(h)}</span><span class="n">${showCand?l.length+' CANDIDATES':'TOP '+l.length+' OF '+Math.max(tot,l.length)}</span></div><div class="cards">${cards||'<div class="empty">No ideas here yet.</div>'}</div>${sw}${host&&!showCand?`<button type="button" class="swapb hostonly" data-t="swap" data-h="${h}">${swapH===h?'Close':'Swap in another idea'}</button>`:''}</section>`}).join('');
    const fw=forwardItems();
-   $('#goBar').innerHTML=`<span class="lt" style="color:var(--or);line-height:1.4">Going to<br>take-off</span><span class="gl">${fw.map((it,ix)=>`<b style="color:${HZ[it.h].c}">0${ix+1}</b> ${esc(oneLine(it.x,34))}`).join(' &nbsp; ')||'Nothing picked yet'}</span>${host?'<button type="button" class="pri hostonly" data-t="lock">Lock in and start take-off</button>':''}`;
+   $('#goBar').innerHTML=`<span class="lt" style="color:var(--or)">Going to take-off</span><span class="gl">${fw.map((it,ix)=>`<b style="color:${HZ[it.h].c}">0${ix+1}</b> ${esc(oneLine(it.x,34))}`).join(' &nbsp; ')||'Nothing picked yet'}</span>${host?'<button type="button" class="pri hostonly" data-t="lock">Lock in and start take-off</button>':''}`;
   }
   if(S.stage===3&&!S.sorted){
    const fw=forwardItems();let lines=0;const ppl=new Set();
@@ -4200,7 +4237,7 @@ function host(){
 
 /* ---------- SETUP ---------- */
 function setup(){
- $('#setup').hidden=false;
+ $('#setup').hidden=false;decorate($('#setup'),false);
  const rec=ls.get('boards',[]);
  const showRec=()=>{$('#recent').hidden=!rec.length;$('#recentN').textContent=rec.length>1?' ('+rec.length+')':'';$('#recentL').innerHTML=rec.map((r,i)=>[r,i]).reverse().map(([r,i])=>`<div class="panel link"><div><div class="lt" style="color:var(--or)">${esc(r.title)} · ${esc(r.made)}</div></div><div class="tools"><a class="btn" target="_blank" rel="noopener" href="${esc(linkFor('h',r.t,r.k,r.title,r.sub,r.p,r.L))}">Host</a><a class="btn" target="_blank" rel="noopener" href="${esc(linkFor('s',r.t,r.k,r.title,r.sub,'',r.L))}">Screen</a><button type="button" class="btn" data-cp="${esc(r.t)}" title="Copies the host link. Paste it in Pulse > Sessions > Add to Sessions">Copy for Pulse</button><button type="button" class="btn" data-del="${esc(r.t)}" style="color:#FF8FB1;border-color:rgba(255,143,177,.5)">Delete</button></div></div>`).join('')};showRec();
  $('#recentL').addEventListener('click',async e=>{const c=e.target.closest('[data-cp]');if(c){const r=rec.find(x=>x.t===c.dataset.cp);if(r)toast(await copy(linkFor('h',r.t,r.k,r.title,r.sub,r.p,r.L))?'Host link copied. Paste it in Pulse > Sessions':'Copy failed');return}
